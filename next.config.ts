@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Hostinger blocks the loopback sockets used by Turbopack's loader processes.
+  experimental: { turbopackPluginRuntimeStrategy: "workerThreads" },
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
