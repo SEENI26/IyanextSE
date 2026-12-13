@@ -4,7 +4,7 @@
  * analytics, the client portal or payments go live, and have them reviewed
  * by a legal professional before launch.
  */
-export const LEGAL_UPDATED = "2026-12-08";
+export const LEGAL_UPDATED = "2026-12-13";
 
 export const privacyPolicy = `
 This policy explains what personal information IYANEXT collects through this website, why, and what you can ask us to do with it. IYANEXT is the independent practice of Seenivasan Iyappan ("I", "me").
@@ -14,7 +14,7 @@ This policy explains what personal information IYANEXT collects through this web
 **When you send an enquiry** through the contact form, I receive:
 
 - Your name and email address
-- Your company name and project budget, if you choose to give them
+- Your company name, if you choose to share it
 - Your country, the service you're interested in, and your project description
 
 **Automatically:** like most websites, the hosting provider keeps basic technical logs (such as IP address, browser type and the pages requested) to run the site securely and diagnose problems.

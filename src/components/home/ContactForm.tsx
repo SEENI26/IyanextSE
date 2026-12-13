@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { BUDGET_OPTIONS, SERVICE_OPTIONS, contactSchema } from "@/lib/contact-schema";
+import { ServiceSelect, type Service } from "./ServiceSelect";
+import { contactSchema } from "@/lib/contact-schema";
 
 type Errors = Partial<Record<string, string>>;
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 const fieldBase =
-  "mt-2 block w-full rounded-control border bg-ink-800/80 px-4 py-3 text-[0.98rem] text-paper placeholder:text-fog/70 transition-colors outline-none focus:border-teal focus:ring-2 focus:ring-teal/25";
+  "mt-2 block w-full rounded-control border bg-ink-800/80 px-4 py-3 text-base leading-6 text-paper placeholder:text-fog transition-colors outline-none focus:border-teal focus:ring-2 focus:ring-teal/25";
 
 function Field({
   id,
@@ -44,6 +45,7 @@ function Field({
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const [service, setService] = useState<Service | "">("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
@@ -51,11 +53,10 @@ export function ContactForm() {
     let lastBrief = "";
     function prefill(event: Event) {
       const form = formRef.current;
-      const service = form?.querySelector<HTMLSelectElement>("#cf-service");
       const description = form?.querySelector<HTMLTextAreaElement>("#cf-description");
-      if (!service || !description || !(event instanceof CustomEvent)) return;
+      if (!description || !(event instanceof CustomEvent)) return;
       if (description.value && description.value !== lastBrief) return;
-      service.value = "AI & Business Automation";
+      setService("AI & Business Automation");
       description.value = lastBrief = event.detail;
       setErrors((previous) => ({ ...previous, service: undefined, description: undefined }));
     }
@@ -71,7 +72,6 @@ export function ContactForm() {
       company: String(fd.get("company") ?? ""),
       country: String(fd.get("country") ?? ""),
       service: String(fd.get("service") ?? ""),
-      budget: String(fd.get("budget") ?? ""),
       description: String(fd.get("description") ?? ""),
       consent: fd.get("consent") === "on",
       website: String(fd.get("website") ?? ""),
@@ -103,7 +103,7 @@ export function ContactForm() {
     setErrors(res.errors);
     if (!res.ok) {
       const first = Object.keys(res.errors)[0];
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      form.querySelector<HTMLElement>(first === "service" ? "#cf-service" : `[name="${first}"]`)?.focus();
       return;
     }
     setStatus({ kind: "sending" });
@@ -120,6 +120,7 @@ export function ContactForm() {
         return;
       }
       form.reset();
+      setService("");
       setStatus({ kind: "sent" });
     } catch {
       setStatus({ kind: "error", message: "Your enquiry couldn't be sent. Check your connection and try again." });
@@ -131,7 +132,7 @@ export function ContactForm() {
     id: `cf-${name}`,
     "aria-invalid": errors[name] ? true : undefined,
     "aria-describedby": errors[name] ? `cf-${name}-error` : undefined,
-    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => onBlur(name, e.currentTarget.form),
+    onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => onBlur(name, e.currentTarget.form),
     className: `${fieldBase} ${errors[name] ? "border-danger/70" : "border-line"}`,
   });
 
@@ -165,23 +166,15 @@ export function ContactForm() {
         <Field id="cf-country" label="Country" error={errors.country}>
           <input type="text" autoComplete="country-name" {...a11y("country")} />
         </Field>
-        <Field id="cf-service" label="Service required" error={errors.service}>
-          <select defaultValue="" {...a11y("service")}>
-            <option value="" disabled>
-              Choose a service
-            </option>
-            {SERVICE_OPTIONS.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </Field>
-        <Field id="cf-budget" label="Project budget" optional error={errors.budget}>
-          <select defaultValue="" {...a11y("budget")}>
-            <option value="">Choose a range</option>
-            {BUDGET_OPTIONS.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
+        <Field id="cf-service" label="Service required" error={errors.service} className="min-w-0 sm:col-span-2">
+          <ServiceSelect
+            value={service}
+            error={errors.service}
+            onChange={(next) => {
+              setService(next);
+              setErrors((previous) => ({ ...previous, service: undefined }));
+            }}
+          />
         </Field>
         <Field id="cf-description" label="Project description" error={errors.description} className="sm:col-span-2">
           <textarea rows={5} placeholder="What are you building, who is it for, and is there a deadline?" {...a11y("description")} />
