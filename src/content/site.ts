@@ -11,7 +11,7 @@ export const site = {
   founder: "Seenivasan Iyappan",
   title: "Independent Developer & Digital Solutions Specialist",
   description:
-    "IYANEXT is the independent practice of Seenivasan Iyappan: websites, software, AI automation and digital growth for businesses in India and worldwide.",
+    "IYANEXT builds business websites, custom software and AI automation to streamline operations and reach more customers.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_IN",
   contact: {

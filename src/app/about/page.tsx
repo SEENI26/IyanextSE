@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About",
-  description: `${site.founder} is an independent developer and digital solutions specialist building websites, software and automation for businesses in India and worldwide.`,
+  description: "Learn how IYANEXT helps businesses plan, build and maintain websites, custom software and automated workflows.",
   path: "/about",
 });
 

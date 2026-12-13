@@ -16,6 +16,5 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return renderOg({
     label: post ? categoryName(post.category) : "Insights",
     title: post?.title ?? "IYANEXT Insights",
-    footer: post ? `By ${post.author}` : undefined,
   });
 }

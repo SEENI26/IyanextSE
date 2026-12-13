@@ -24,13 +24,13 @@ const newsreader = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.founder}, ${site.title}`,
+    default: `${site.name} | Web Development, Custom Software & AI Automation`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.founder }],
-  creator: site.founder,
+  authors: [{ name: site.name }],
+  creator: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

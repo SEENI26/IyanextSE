@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
   const meta = pageMetadata({ title: post.title, description: post.excerpt, path: `/blog/${post.slug}`, type: "article" });
   return {
     ...meta,
-    authors: [{ name: post.author }],
     keywords: post.tags,
     ...(post.status === "draft" && { robots: { index: false, follow: false } }),
     openGraph: {
@@ -34,7 +33,6 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">) {
       type: "article" as const,
       ...(post.publishedAt && { publishedTime: post.publishedAt }),
       ...(post.updatedAt && { modifiedTime: post.updatedAt }),
-      authors: [post.author],
       section: post.categoryName,
       tags: post.tags,
     },
