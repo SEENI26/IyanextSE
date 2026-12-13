@@ -50,6 +50,8 @@ export const projects: Project[] = [
       "School management and education technology product work, including the website, product positioning and marketing materials.",
     scope: ["Product website", "Positioning", "Marketing materials"],
     cover: "gleedesks",
+    image: "/projects/gleedesks.webp",
+    liveUrl: "https://www.gleedesks.com/",
     featured: true,
   },
   {
@@ -61,6 +63,8 @@ export const projects: Project[] = [
       "Digital presence, promotional creative and marketing content for a computer hardware and custom gaming PC business.",
     scope: ["Promotional creative", "Social content", "Digital presence"],
     cover: "nsk",
+    image: "/projects/nsk.webp",
+    liveUrl: "https://nskcomputerzone.com/",
     featured: true,
   },
   {
