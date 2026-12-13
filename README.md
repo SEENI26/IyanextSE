@@ -16,7 +16,7 @@ npm run lint
 |---|---|
 | `src/content/site.ts` | Brand info, navigation, **contact details (fill these in)** |
 | `src/content/projects.ts` | Portfolio entries and their engagement type |
-| `src/content/home.ts` | Services, tech stack, process, **experience (empty until verified)**, article previews |
+| `src/content/home.ts` | Services, process, **experience (empty until verified)**, article previews |
 | `src/components/` | `brand/`, `layout/`, `ui/`, `home/`, `illustrations/` |
 | `src/lib/contact-schema.ts` | Contact validation shared by the form and the API |
 | `src/app/api/contact/route.ts` | Node.js endpoint for validating and saving enquiries |

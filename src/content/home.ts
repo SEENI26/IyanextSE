@@ -1,5 +1,5 @@
 /**
- * Homepage content: services, technology stack, process, experience, articles.
+ * Homepage content: services, process, experience, articles.
  */
 
 export type ServiceIcon = "web" | "software" | "automation" | "growth" | "qa" | "ui";
@@ -64,23 +64,6 @@ export const serviceStrip: { label: string; icon: ServiceIcon }[] = [
   { label: "AI Automation", icon: "automation" },
   { label: "Digital Growth", icon: "growth" },
   { label: "QA Automation", icon: "qa" },
-];
-
-export const techStack: { group: string; note: string; items: string[] }[] = [
-  {
-    group: "Frontend",
-    note: "Interfaces that load fast and work on every screen",
-    items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
-  },
-  { group: "Backend", note: "APIs and business logic", items: ["Java", "Python", "FastAPI", "PHP"] },
-  { group: "Database", note: "Structured, reliable data", items: ["MySQL", "PostgreSQL"] },
-  {
-    group: "Automation & Testing",
-    note: "Quality checked before it ships",
-    items: ["Selenium", "TestNG", "Cucumber", "Playwright", "Postman", "Rest-Assured"],
-  },
-  { group: "AI & Automation", note: "Practical AI inside everyday work", items: ["OpenAI API", "Claude", "Ollama", "n8n"] },
-  { group: "Tools", note: "Daily workbench", items: ["Git", "GitHub", "IntelliJ IDEA", "VS Code"] },
 ];
 
 export const processSteps: { title: string; description: string }[] = [
