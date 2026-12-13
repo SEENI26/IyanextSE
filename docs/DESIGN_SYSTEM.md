@@ -33,7 +33,7 @@ Manrope and Newsreader Italic are variable fonts hosted in `src/app/fonts` with 
 
 | Component | File | Notes |
 |---|---|---|
-| Logo / LogoMark | `components/brand/Logo.tsx` | Use iyanext.svg in the header and iyanext-full.png in the footer |
+| Logo / LogoMark | `components/brand/Logo.tsx` | Use the transparent iyanext.svg in the header and footer |
 | Button / ButtonLink | `components/ui/Button.tsx` | `primary`, `outline`, `ghost` · `md` 44px, `lg` 52px tall (tap-safe) |
 | SectionHeading | `components/ui/SectionHeading.tsx` | Kicker + H2 + lede + optional action |
 | ServiceIcon | `components/ui/ServiceIcon.tsx` | 6 custom line icons, 24px grid, 1.6 stroke |

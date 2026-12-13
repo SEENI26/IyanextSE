@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 import { InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
+import styles from "./Footer.module.css";
 import { Logo } from "@/components/brand/Logo";
 import { services } from "@/content/home";
 import { navigation, site } from "@/content/site";
@@ -11,6 +12,26 @@ async function CopyrightYear() {
   "use cache";
   cacheLife("days");
   return <>{new Date().getFullYear()}</>;
+}
+
+function FooterWave() {
+  return (
+    <svg className={styles.wave} viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="footer-current">
+          <stop stopColor="#00bda7" />
+          <stop offset=".55" stopColor="#0088cb" />
+          <stop offset="1" stopColor="#3253cf" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#footer-current)" strokeWidth=".8">
+        {Array.from({ length: 24 }, (_, i) => (
+          <path key={i} d={`M-10 ${24+i*3} C240 ${180-i*6} 385 ${-62+i*7} 694 ${62+i}
+            S1140 ${152-i*9} 1450 ${14+i*3}`} />
+        ))}
+      </g>
+    </svg>
+  );
 }
 
 export function Footer() {
@@ -23,96 +44,68 @@ export function Footer() {
   ].filter(Boolean) as { label: string; href: string; Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }> }[];
 
   return (
-    <footer className="border-t border-line bg-ink-900">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-        <div>
-          <Logo withTagline />
-          <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed">
-            The independent practice of {site.founder}. Websites, software, automation and digital growth for
-            businesses in India and worldwide.
-          </p>
-          {social.length > 0 && (
-            <ul className="mt-6 flex gap-2">
-              {social.map(({ label, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target={href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line text-mist transition-colors hover:border-teal/60 hover:text-teal"
-                  >
-                    <Icon aria-hidden="true" className="h-4 w-4" />
-                  </a>
-                </li>
+    <footer className={styles.footer} data-spotlight>
+      <div className="container-site">
+        <div className={styles.columns}>
+          <div className={styles.brand}>
+            <Logo />
+            <p>{site.description}</p>
+            {social.length > 0 && (
+              <ul className="mt-6 flex gap-2">
+                {social.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-line text-mist transition-colors hover:border-teal/60 hover:text-teal"
+                    >
+                      <Icon aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <nav aria-label="Footer" className={styles.links}>
+            <h2>Explore</h2>
+            <ul>
+              {navigation.map(({ label, href }) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
               ))}
             </ul>
-          )}
-        </div>
+          </nav>
 
-        <nav aria-label="Footer">
-          <h2 className="font-sans text-[0.85rem] font-semibold tracking-normal text-paper">Navigate</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.93rem]">
-            {navigation.map((n) => (
-              <li key={n.label}>
-                <Link href={n.href} className="hover:text-teal">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav aria-label="Services" className={styles.links}>
+            <h2>Services</h2>
+            <ul>
+              {services.map(({ id, title }) => (
+                <li key={id}><Link href={`/services#${id}`}>{title}</Link></li>
+              ))}
+            </ul>
+          </nav>
 
-        <div>
-          <h2 className="font-sans text-[0.85rem] font-semibold tracking-normal text-paper">Services</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.93rem]">
-            {services.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="hover:text-teal">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="font-sans text-[0.85rem] font-semibold tracking-normal text-paper">Contact</h2>
-          <ul className="mt-4 space-y-2.5 text-[0.93rem]">
-            {c.email && (
-              <li>
-                <a href={`mailto:${c.email}`} className="hover:text-teal">
-                  {c.email}
-                </a>
-              </li>
-            )}
-            {c.location && <li>{c.location}</li>}
-            <li>
-              <Link href="/contact" className="hover:text-teal">
-                Start a project
-              </Link>
-            </li>
-          </ul>
+          <div className={styles.contact}>
+            <h2>Let&rsquo;s <em>talk.</em></h2>
+            <Link href="/contact#cf-fullName" className={styles.cta}>
+              Start a project <ArrowUpRight size={19} aria-hidden="true" />
+            </Link>
+            {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+            {c.location && <p>{c.location}</p>}
+          </div>
         </div>
       </div>
-
-      <div className="border-t border-line">
-        <div className="container-site flex flex-col gap-3 py-6 text-[0.84rem] text-fog sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            &copy; <CopyrightYear /> {site.name}. {site.tagline}
-          </p>
-          <ul className="flex gap-6">
-            <li>
-              <Link href="/privacy" className="hover:text-teal">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="hover:text-teal">
-                Terms &amp; Conditions
-              </Link>
-            </li>
-          </ul>
+      <FooterWave />
+      <div className={styles.base}>
+        <div className={`container-site ${styles.legal}`}>
+          <p>&copy; <CopyrightYear /> {site.name}. {site.tagline}</p>
+          <Link href="/privacy">Privacy Policy</Link>
+          <Link href="/terms">Terms &amp; Conditions</Link>
+          <a href="#main" className={styles.top} aria-label="Back to top">
+            <ArrowUp size={18} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>
