@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How IYANEX collects, uses and protects personal information submitted through this website.",
+  description: "How IYANEXT collects, uses and protects personal information submitted through this website.",
   path: "/privacy",
 });
 

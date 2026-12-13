@@ -24,8 +24,7 @@ export function AboutPreview() {
             practical, reliable and growth-oriented digital products for businesses in India and worldwide.
           </p>
           <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed">
-            IYANEX is my independent practice. The name stands for <em className="text-paper not-italic">{site.meaning}</em>{" "}
-            and the work spans websites, custom software, AI automation, digital marketing and test automation.
+            IYANEXT is my independent practice. My work spans websites, custom software, AI automation, digital marketing and test automation.
           </p>
           <ButtonLink href="/about" variant="outline" className="mt-8">
             Know more about me

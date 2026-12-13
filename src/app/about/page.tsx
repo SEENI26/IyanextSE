@@ -6,7 +6,6 @@ import { CtaBand } from "@/components/shared/CtaBand";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { LogoMark } from "@/components/brand/Logo";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
-import { TechStack } from "@/components/home/TechStack";
 import { Experience } from "@/components/home/Experience";
 import { about } from "@/content/about";
 import { services } from "@/content/home";
@@ -100,7 +99,7 @@ export default function AboutPage() {
               ))}
             </div>
             <StoryBlock title="Technical background" paragraphs={about.background} />
-            <StoryBlock title="How IYANEX started" paragraphs={about.journey} />
+            <StoryBlock title="How IYANEXT started" paragraphs={about.journey} />
           </div>
 
           <aside aria-label={`${site.founder} at a glance`} className="lg:sticky lg:top-28 lg:self-start">
@@ -170,9 +169,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="border-t border-line">
-        <TechStack />
-      </div>
       <Experience />
       <CtaBand title="Let's talk about your project" />
     </>

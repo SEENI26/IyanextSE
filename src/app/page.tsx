@@ -2,7 +2,6 @@ import { Hero } from "@/components/home/Hero";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { AboutPreview } from "@/components/home/AboutPreview";
 import { Services } from "@/components/home/Services";
-import { TechStack } from "@/components/home/TechStack";
 import { Process } from "@/components/home/Process";
 import { Experience } from "@/components/home/Experience";
 import { Insights } from "@/components/home/Insights";
@@ -54,7 +53,6 @@ export default function HomePage() {
       <SelectedWork />
       <AboutPreview />
       <Services />
-      <TechStack />
       <Process />
       <Experience />
       <Insights />

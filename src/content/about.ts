@@ -2,7 +2,7 @@
  * About-page content.
  *
  * `background` and `journey` are intentionally empty: add your own verified
- * story (education, first projects, how IYANEX started). Each section renders
+ * story (education, first projects, how IYANEXT started). Each section renders
  * only when it has content. Never add qualifications or awards that can't be
  * verified.
  */
@@ -12,7 +12,7 @@ export const about = {
 
   intro: [
     "I'm Seenivasan Iyappan, an independent developer and digital solutions specialist focused on building practical, reliable and growth-oriented digital products for businesses in India and worldwide.",
-    "IYANEX is my independent practice. I work across websites, custom software, AI and business automation, digital marketing and software testing, so one person can take a project from idea to launch and keep it working afterwards.",
+    "IYANEXT is my independent practice. I work across websites, custom software, AI and business automation, digital marketing and software testing, so one person can take a project from idea to launch and keep it working afterwards.",
   ],
 
   /** Technical background: add verified details. */

@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Services",
   description:
-    "Website development, custom software, AI and business automation, digital marketing, QA and test automation, and UI design by IYANEX.",
+    "Website development, custom software, AI and business automation, digital marketing, QA and test automation, and UI design by IYANEXT.",
   path: "/services",
 });
 

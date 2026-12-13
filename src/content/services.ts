@@ -109,7 +109,7 @@ export const serviceDetails: ServiceDetail[] = [
 export const serviceFaqs: { q: string; a: string }[] = [
   {
     q: "Do you work with clients outside India?",
-    a: "Yes. IYANEX works with businesses in India and internationally. Communication is in English, and calls can be scheduled across time zones.",
+    a: "Yes. IYANEXT works with businesses in India and internationally. Communication is in English, and calls can be scheduled across time zones.",
   },
   {
     q: "How is a project priced?",

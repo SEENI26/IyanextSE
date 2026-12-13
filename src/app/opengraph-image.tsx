@@ -1,6 +1,6 @@
 import { renderOg, OG_SIZE } from "@/lib/og";
 
-export const alt = "IYANEX: websites, software and automation by Seenivasan Iyappan";
+export const alt = "IYANEXT: websites, software and automation by Seenivasan Iyappan";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

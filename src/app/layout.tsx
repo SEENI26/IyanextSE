@@ -1,14 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SpotlightTracker } from "@/components/ui/SpotlightTracker";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Sora: wide geometric display face that echoes the IYANEX wordmark. Geist: calm, precise body text.
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap" });
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
+const manrope = localFont({
+  src: "./fonts/Manrope.ttf",
+  variable: "--font-manrope",
+  weight: "200 800",
+  display: "swap",
+});
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Italic.ttf",
+  variable: "--font-newsreader",
+  weight: "200 800",
+  style: "italic",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -38,13 +49,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071315",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sora.variable} ${geist.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${newsreader.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available so scroll reveals may hide content; without JS everything stays visible. */}
         {/* Failsafe: if the app never hydrates (blocked script, slow network), drop .js after 4s so nothing stays hidden. */}

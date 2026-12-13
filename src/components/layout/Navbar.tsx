@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Menu, Send, X } from "lucide-react";
+import { ChevronDown, Menu, ArrowUpRight, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { navigation, type NavItem } from "@/content/site";
@@ -136,7 +136,7 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200 ${
-        scrolled || mobileOpen ? "border-b border-line/70 bg-ink-800/85 backdrop-blur-lg" : "border-b border-transparent"
+        scrolled || mobileOpen ? "border-b border-line/70 bg-ink-800/85 backdrop-blur-lg" : "border-b border-line bg-white"
       }`}
     >
       <a
@@ -145,10 +145,10 @@ export function Navbar() {
       >
         Skip to content
       </a>
-      <nav aria-label="Main" className="container-site flex h-[4.5rem] items-center justify-between gap-6">
+      <nav aria-label="Main" className="container-site flex h-20 items-center justify-between gap-6">
         <div className="flex items-center gap-6">
           <Logo />
-          <span aria-hidden="true" className="hidden h-9 w-px bg-line xl:block" />
+
         </div>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -170,9 +170,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:block">
-            <ButtonLink href="/contact" variant="outline">
-              <Send aria-hidden="true" className="h-4 w-4 text-teal" />
-              Let&rsquo;s talk
+            <ButtonLink href="/contact" variant="primary">
+              Let&rsquo;s talk <ArrowUpRight aria-hidden="true" size={17} />
             </ButtonLink>
           </span>
           <button
@@ -204,7 +203,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={closeMobile}
-                    className="flex items-center justify-between py-4 font-display text-[1.4rem] font-medium text-paper"
+                    className="flex items-center py-3.5 font-[family-name:var(--font-newsreader)] text-[1.75rem] leading-[1.2] font-medium tracking-[-0.02em] text-paper italic hover:text-teal sm:text-[1.875rem]"
                   >
                     {item.label}
                   </Link>
@@ -212,7 +211,7 @@ export function Navbar() {
                     <ul className="-mt-1 grid grid-cols-1 gap-1 pb-4 sm:grid-cols-2">
                       {item.children.map((c) => (
                         <li key={c.label}>
-                          <Link href={c.href} onClick={closeMobile} className="block py-1.5 text-[0.95rem] text-mist hover:text-teal">
+                          <Link href={c.href} onClick={closeMobile} className="block py-2 font-sans text-[0.9375rem] leading-6 font-[550] text-mist hover:text-teal sm:text-base">
                             {c.label}
                           </Link>
                         </li>
@@ -223,7 +222,7 @@ export function Navbar() {
               ))}
               <li className="pt-8">
                 <ButtonLink href="/contact" onClick={closeMobile} size="lg" className="w-full">
-                  <Send aria-hidden="true" className="h-4 w-4" />
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   Let&rsquo;s talk
                 </ButtonLink>
               </li>

@@ -7,7 +7,7 @@
 export const LEGAL_UPDATED = "2026-12-08";
 
 export const privacyPolicy = `
-This policy explains what personal information IYANEX collects through this website, why, and what you can ask us to do with it. IYANEX is the independent practice of Seenivasan Iyappan ("I", "me").
+This policy explains what personal information IYANEXT collects through this website, why, and what you can ask us to do with it. IYANEXT is the independent practice of Seenivasan Iyappan ("I", "me").
 
 ## What I collect
 
@@ -66,7 +66,7 @@ If this policy changes, the updated version will be posted on this page with a n
 `;
 
 export const termsOfUse = `
-These terms apply to your use of this website, operated by IYANEX, the independent practice of Seenivasan Iyappan. By using the site you agree to them.
+These terms apply to your use of this website, operated by IYANEXT, the independent practice of Seenivasan Iyappan. By using the site you agree to them.
 
 ## Using the site
 
@@ -74,7 +74,7 @@ You may browse the site and share its pages for personal or business reference. 
 
 ## Content and ownership
 
-Unless stated otherwise, the text, design, illustrations and code of this website belong to IYANEX. Project names, logos and trademarks shown in the portfolio belong to their respective owners and appear only to describe work that was done. You may not copy or republish site content for commercial use without permission.
+Unless stated otherwise, the text, design, illustrations and code of this website belong to IYANEXT. Project names, logos and trademarks shown in the portfolio belong to their respective owners and appear only to describe work that was done. You may not copy or republish site content for commercial use without permission.
 
 ## Portfolio descriptions
 
@@ -90,7 +90,7 @@ Sending an enquiry does not create a contract. Any project is governed by a sepa
 
 ## Links to other sites
 
-The site may link to external websites. IYANEX is not responsible for their content or privacy practices.
+The site may link to external websites. IYANEXT is not responsible for their content or privacy practices.
 
 ## No warranty
 
@@ -98,7 +98,7 @@ The site is provided "as is". I try to keep it accurate and available but don't 
 
 ## Limitation of liability
 
-To the extent the law allows, IYANEX is not liable for any indirect or consequential loss arising from your use of this website.
+To the extent the law allows, IYANEXT is not liable for any indirect or consequential loss arising from your use of this website.
 
 ## Governing law
 

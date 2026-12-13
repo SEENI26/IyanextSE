@@ -19,14 +19,14 @@ export function ProjectCover({ project }: { project: Project }) {
 function GleeDesksCover() {
   return (
     <div className="relative h-full w-full overflow-hidden bg-[linear-gradient(135deg,#0E2A33_0%,#11454A_55%,#1E7C74_100%)]">
-      <div className="absolute top-5 left-5 flex items-center gap-2 text-paper">
+      <div className="absolute top-5 left-5 flex items-center gap-2 text-white">
         <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
           <path d="M12 3 3 8l9 5 9-5-9-5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
           <path d="M7 10.5V15c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
         </svg>
         <span className="font-display text-[1.05rem] font-semibold">GleeDesks AI</span>
       </div>
-      <p className="absolute bottom-6 left-5 max-w-[8rem] font-display text-[0.95rem] leading-tight font-semibold text-paper">
+      <p className="absolute bottom-6 left-5 max-w-[8rem] font-display text-[0.95rem] leading-tight font-semibold text-white">
         Smart school management platform
       </p>
       {/* dashboard mock */}
@@ -63,12 +63,12 @@ function NskCover() {
       <div aria-hidden="true" className="absolute -top-10 right-10 h-[140%] w-16 rotate-[28deg] bg-gradient-to-b from-[#E3343F]/70 to-transparent" />
       <div className="absolute top-5 left-5 flex items-center gap-2">
         <span className="h-6 w-6 rounded-sm bg-[#E3343F] [clip-path:polygon(0_100%,100%_0,100%_35%,35%_100%)]" aria-hidden="true" />
-        <span className="font-display text-[0.95rem] leading-none font-semibold text-paper">
+        <span className="font-display text-[0.95rem] leading-none font-semibold text-white">
           NSK
           <span className="block text-[0.7rem] font-medium text-white/70">Computer Zone</span>
         </span>
       </div>
-      <p className="absolute bottom-6 left-5 font-display text-[1.25rem] leading-[1.05] font-semibold text-paper">
+      <p className="absolute bottom-6 left-5 font-display text-[1.25rem] leading-[1.05] font-semibold text-white">
         Build your
         <br />
         dream PC

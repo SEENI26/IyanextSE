@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact",
-  description: "Start a project with IYANEX. Tell me about your website, software, automation or marketing idea and get a direct reply.",
+  description: "Start a project with IYANEXT. Tell me about your website, software, automation or marketing idea and get a direct reply.",
   path: "/contact",
 });
 

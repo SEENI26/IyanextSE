@@ -144,7 +144,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
                 <p className="font-display text-[1.1rem] font-semibold text-paper">{post.author}</p>
                 <p className="text-[0.88rem] text-teal">{site.title}</p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed">
-                  Builds websites, software and automation for businesses in India and worldwide through IYANEX.{" "}
+                  Builds websites, software and automation for businesses in India and worldwide through IYANEXT.{" "}
                   <Link href="/about" className="text-teal hover:text-paper">
                     More about me
                   </Link>

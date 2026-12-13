@@ -7,33 +7,33 @@
    ========================================================================== */
 
 @theme {
-  /* Surfaces: a teal-black ramp on the logo's Dark Teal hue (≈190°) */
-  --color-ink-900: #050e10; /* deepest band: footer */
-  --color-ink-800: #071315; /* page background */
-  --color-ink-700: #0b1c1f; /* cards */
-  --color-ink-600: #10272a; /* raised card, hover surface */
-  --color-line: #18302f; /* dividers, quiet card edges */
-  --color-line-strong: #4d6e72; /* form-field edges: 3.2:1 on ink-700 */
-  --color-brand-900: #003f43; /* logo Dark Teal: brand bands */
-  --color-brand-800: #004f50; /* logo Deep Teal */
+  /* Surfaces: light surfaces and navy typography */
+  --color-ink-900: #f6f9fd;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #f6f9fd;
+  --color-ink-600: #e9f4fa;
+  --color-line: #dce6ee;
+  --color-line-strong: #9bafc3;
+  --color-brand-900: #e7f8fc;
+  --color-brand-800: #ebf2ff;
 
   /* Brand */
-  --color-teal: #05C7B5; /* primary: CTAs, highlights, active states */
-  --color-teal-deep: #039D91; /* teal pressed / gradient end */
-  --color-green: #72D34B; /* secondary highlight, used sparingly */
+  --color-teal: #007e87;
+  --color-teal-deep: #005ba5;
+  --color-green: #0068bf;
 
   /* Text */
-  --color-paper: #ffffff;
-  --color-mist: #b4c6c7; /* body copy: 10.6:1 on ink-800 */
-  --color-fog: #869c9e; /* captions, meta: 6.5:1 on ink-800; not on brand bands */
+  --color-paper: #071e3b;
+  --color-mist: #445872;
+  --color-fog: #536981;
 
   /* Status (dashboards, form states) */
-  --color-danger: #ff8a7a;
-  --color-warn: #f2c66d;
+  --color-danger: #bb2c36;
+  --color-warn: #805310;
 
   /* Type */
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
   /* Radius scale: small things are tight, big surfaces slightly softer */
   --radius-chip: 8px;
@@ -47,11 +47,11 @@
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
-  --container-site: 76rem; /* 1216px */
+  --container-site: 82rem;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
@@ -62,11 +62,7 @@ html {
 
 body {
   background-color: var(--color-ink-800);
-  /* Two soft pools of logo teal at the top of the page; everything else stays near-black */
-  background-image:
-    radial-gradient(60rem 36rem at 78% -8rem, color-mix(in oklab, var(--color-brand-800) 55%, transparent), transparent 70%),
-    radial-gradient(40rem 28rem at 0% 10rem, color-mix(in oklab, var(--color-brand-900) 45%, transparent), transparent 70%);
-  background-repeat: no-repeat;
+
   color: var(--color-mist);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -74,17 +70,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-}
-
-/* Fine film grain over everything: kills gradient banding and gives the dark surfaces texture */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 h1,
@@ -187,7 +172,7 @@ p {
     align-items: center;
     padding: 0.6rem 0.9rem;
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--color-mist);
     border-radius: var(--radius-control);
     transition: color 0.2s var(--ease-brand);
@@ -321,7 +306,7 @@ p {
     padding: 1.1rem 1.25rem;
     font-size: 0.88rem;
     line-height: 1.6;
-    color: #d6e2e8;
+    color: #334c62;
   }
   .prose-iyanex .table-wrap {
     overflow-x: auto;
@@ -504,4 +489,70 @@ p {
   [data-spotlight]:hover::before {
     opacity: 1;
   }
+}
+
+.masthead {
+  overflow: hidden;
+  background: radial-gradient(ellipse 48% 70% at 81% 44%, #e2f6ff 0%, transparent 95%), white;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 54% 46%;
+  align-items: center;
+  min-height: clamp(550px, 46vw, 700px);
+}
+.intro-copy { position: relative; z-index: 1; padding: 4rem 0; }
+.byline {
+  display: flex; gap: 14px; align-items: center;
+  text-transform: uppercase; letter-spacing: .145em;
+  font-size: .8rem; font-weight: 750; color: #066687;
+}
+.byline::before {
+  content: ""; width: 40px; height: 2px;
+  background: linear-gradient(90deg,#08d2b9,#005eba);
+}
+.intro h1 {
+  margin: 1.5rem 0;
+  font: 700 clamp(3rem, 5.52vw, 5rem)/1.12 var(--font-display);
+  letter-spacing: -.049em;
+}
+.intro .word-mask { display: block; width: fit-content; padding-right: .05em; }
+.intro .word-mask:last-child {
+  padding: .09em .1em .16em .035em;
+  margin: -.05em 0 -.16em -.035em;
+}
+.spectrum {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 1.16em;
+  font-style: italic;
+  font-weight: 465;
+  letter-spacing: -.034em;
+  line-height: 1;
+  padding: .08em .08em .1em .025em;
+  margin: -.08em 0 -.1em -.025em;
+  background: linear-gradient(105deg, #008981, #0076b8 50%, #1441b0);
+  background-clip: text; color: transparent; animation-delay: .2s;
+}
+.intro-description { font-size: clamp(1.1rem,1.4vw,1.245rem); line-height: 1.58; max-width: 31rem; --d: .25s; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2.1rem; --d: .36s; }
+.intro-actions svg { transition: transform .25s; }
+.intro-actions a:hover svg { transform: translateY(3px); }
+.intro-actions a:last-child:hover svg { transform: translate(2px,-2px); }
+.sculpture { position: relative; aspect-ratio: 1; }
+.sculpture canvas { position: absolute; width: 114%; max-width: none; left: -7%; top: -8%; }
+.sculpture::before {
+  content: ""; position: absolute; inset: 87% 22% 1%;
+  background: radial-gradient(ellipse, #176bba33, transparent 69%); filter: blur(10px);
+}
+@media (max-width: 880px) {
+  .intro { grid-template-columns: 1fr; }
+  .intro-copy { padding: 3.5rem 0 0; }
+  .intro h1 { font-size: clamp(2.25rem,10.9vw,4.5rem); }
+  .sculpture { width: min(100%, 470px); margin: 1rem auto; }
+  .intro-actions { gap: .6rem; }
+  .intro-actions a { padding: 0 1rem; font-size: .9rem; height: 46px; gap: .4rem; }
+  .byline { font-size: .72rem; }
+}
+@media (max-width: 360px) {
+  .intro-actions a { padding: 0 .7rem; font-size: .8rem; }
 }

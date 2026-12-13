@@ -8,14 +8,13 @@ import { projects } from "@/content/projects";
 export function SelectedWork() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
   return (
-    <section id="work" aria-labelledby="work-title" className="py-20 md:py-28">
+    <section id="work" aria-labelledby="work-title" className="py-16 md:py-20">
       <div className="container-site">
         <Reveal>
           <SectionHeading
             id="work-title"
             kicker="Portfolio"
             title="Selected work"
-            lede="A closer look at ideas turned into digital experiences. Each project is labelled with the kind of work I did on it."
             action={
               <ButtonLink href="/projects" variant="outline">
                 View all projects

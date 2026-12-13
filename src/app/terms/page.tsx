@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: "Terms for using the IYANEX website.",
+  description: "Terms for using the IYANEXT website.",
   path: "/terms",
 });
 

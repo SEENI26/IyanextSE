@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Projects",
-  description: "Selected IYANEX work across education technology, retail and manufacturing: product work, marketing and website concepts.",
+  description: "Selected IYANEXT work across education technology, retail and manufacturing: product work, marketing and website concepts.",
   path: "/projects",
 });
 

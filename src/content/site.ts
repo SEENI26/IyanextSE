@@ -6,17 +6,16 @@
  * value is set, so nothing is ever invented or shown as a dead link.
  */
 export const site = {
-  name: "IYANEX",
-  tagline: "Build. Automate. Grow.",
-  meaning: "Innovating Your Ambitions, Next.",
+  name: "IYANEXT",
+  tagline: "Innovate Today. Lead Tomorrow.",
   founder: "Seenivasan Iyappan",
   title: "Independent Developer & Digital Solutions Specialist",
   description:
-    "IYANEX is the independent practice of Seenivasan Iyappan: websites, software, AI automation and digital growth for businesses in India and worldwide.",
+    "IYANEXT is the independent practice of Seenivasan Iyappan: websites, software, AI automation and digital growth for businesses in India and worldwide.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_IN",
   contact: {
-    email: null as string | null, // e.g. "hello@iyanex.com"
+    email: null as string | null, // e.g. "hello@iyanext.com"
     whatsapp: null as string | null, // international format, digits only, e.g. "919876543210"
     linkedin: null as string | null, // full profile URL
     instagram: null as string | null, // full profile URL

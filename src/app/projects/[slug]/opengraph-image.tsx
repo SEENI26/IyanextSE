@@ -1,7 +1,7 @@
 import { getProject, projects } from "@/content/projects";
 import { renderOg, OG_SIZE } from "@/lib/og";
 
-export const alt = "IYANEX project";
+export const alt = "IYANEXT project";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
