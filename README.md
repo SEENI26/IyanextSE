@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IYANEX — website
 
-## Getting Started
-
-First, run the development server:
+Personal portfolio and platform for IYANEX (Seenivasan Iyappan).
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Framer Motion · Zod.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+|---|---|
+| `src/content/site.ts` | Brand info, navigation, **contact details (fill these in)** |
+| `src/content/projects.ts` | Portfolio entries and their engagement type |
+| `src/content/home.ts` | Services, tech stack, process, **experience (empty until verified)**, article previews |
+| `src/components/` | `brand/`, `layout/`, `ui/`, `home/`, `illustrations/` |
+| `src/lib/contact-schema.ts` | Contact validation shared by the form and the API |
+| `src/app/api/contact/route.ts` | Contact endpoint (validates; storage arrives in Phase 8) |
+| `docs/DESIGN_SYSTEM.md` | Tokens, type, components, motion, accessibility rules |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
 
-## Learn More
+`NEXT_PUBLIC_SITE_URL`: the public URL, used for canonical links, Open Graph, the sitemap and structured data.
 
-To learn more about Next.js, take a look at the following resources:
+## Build phases
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Phase 1: design system + homepage UI
+- [x] Phase 2/3: public pages (`/about`, `/services`, `/projects`, `/projects/[slug]`, `/blog`, `/blog/[slug]`, `/privacy`, `/terms`)
+- [ ] Phase 4: portfolio and blog content system
+- [ ] Phase 5: FastAPI + MySQL backend
+- [ ] Phase 6: admin dashboard
+- [ ] Phase 7: client portal
+- [ ] Phase 8: API integration
+- [ ] Phase 9: security, functional and responsive testing
+- [ ] Phase 10: production deployment

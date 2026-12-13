@@ -1,26 +1,507 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   IYANEX design tokens
+   One source of truth for colour, type, radius and motion.
+   See /docs/DESIGN_SYSTEM.md for usage rules.
+   ========================================================================== */
+
+@theme {
+  /* Surfaces: a teal-black ramp on the logo's Dark Teal hue (≈190°) */
+  --color-ink-900: #050e10; /* deepest band: footer */
+  --color-ink-800: #071315; /* page background */
+  --color-ink-700: #0b1c1f; /* cards */
+  --color-ink-600: #10272a; /* raised card, hover surface */
+  --color-line: #18302f; /* dividers, quiet card edges */
+  --color-line-strong: #4d6e72; /* form-field edges: 3.2:1 on ink-700 */
+  --color-brand-900: #003f43; /* logo Dark Teal: brand bands */
+  --color-brand-800: #004f50; /* logo Deep Teal */
+
+  /* Brand */
+  --color-teal: #05C7B5; /* primary: CTAs, highlights, active states */
+  --color-teal-deep: #039D91; /* teal pressed / gradient end */
+  --color-green: #72D34B; /* secondary highlight, used sparingly */
+
+  /* Text */
+  --color-paper: #ffffff;
+  --color-mist: #b4c6c7; /* body copy: 10.6:1 on ink-800 */
+  --color-fog: #869c9e; /* captions, meta: 6.5:1 on ink-800; not on brand bands */
+
+  /* Status (dashboards, form states) */
+  --color-danger: #ff8a7a;
+  --color-warn: #f2c66d;
+
+  /* Type */
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius scale: small things are tight, big surfaces slightly softer */
+  --radius-chip: 8px;
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+
+  /* Motion */
+  /* Motion language (premium tech): ONE signature curve for every entrance and hover.
+     Timing scale: micro 0.2s, base 0.4s, hero 0.8s. Stagger: 80ms. Travel ≤ 24px. No overshoot. */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-site: 76rem; /* 1216px */
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* clears the sticky header on anchor jumps */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-ink-800);
+  /* Two soft pools of logo teal at the top of the page; everything else stays near-black */
+  background-image:
+    radial-gradient(60rem 36rem at 78% -8rem, color-mix(in oklab, var(--color-brand-800) 55%, transparent), transparent 70%),
+    radial-gradient(40rem 28rem at 0% 10rem, color-mix(in oklab, var(--color-brand-900) 45%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--color-mist);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fine film grain over everything: kills gradient banding and gives the dark surfaces texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-paper);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-teal) 35%, transparent);
+  color: var(--color-paper);
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Faint engineering grid used behind the hero and contact band */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility text-gradient-brand {
+  background: linear-gradient(100deg, var(--color-teal) 10%, var(--color-green) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Components that need state selectors
+   -------------------------------------------------------------------------- */
+@layer components {
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-mist);
+    border-radius: var(--radius-control);
+    transition: color 0.2s var(--ease-brand);
+  }
+  .nav-link:hover {
+    color: var(--color-paper);
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-brand);
+  }
+  .nav-link.is-active {
+    color: var(--color-teal);
+  }
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reveal (progressive enhancement; see components/ui/Reveal.tsx)
+   -------------------------------------------------------------------------- */
+.js [data-reveal="rise"] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s var(--ease-brand) var(--reveal-delay, 0s),
+    transform 0.8s var(--ease-brand) var(--reveal-delay, 0s);
+}
+.js [data-reveal="line"] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease-brand) var(--reveal-delay, 0s);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Article typography (Markdown output)
+   -------------------------------------------------------------------------- */
+@layer components {
+  .prose-iyanex {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--color-mist);
+  }
+  .prose-iyanex > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-iyanex h2 {
+    margin-top: 2.2em;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    font-weight: 700;
+    scroll-margin-top: 6rem;
+  }
+  .prose-iyanex h3 {
+    margin-top: 1.8em;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+  .prose-iyanex h2 + *,
+  .prose-iyanex h3 + * {
+    margin-top: 0.7em;
+  }
+  .prose-iyanex strong {
+    color: var(--color-paper);
+    font-weight: 600;
+  }
+  .prose-iyanex a {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-iyanex a:hover {
+    color: var(--color-paper);
+  }
+  .prose-iyanex ul,
+  .prose-iyanex ol {
+    padding-left: 1.4em;
+  }
+  .prose-iyanex ul {
+    list-style: disc;
+  }
+  .prose-iyanex ol {
+    list-style: decimal;
+  }
+  .prose-iyanex li + li {
+    margin-top: 0.45em;
+  }
+  .prose-iyanex li::marker {
+    color: var(--color-teal);
+  }
+  .prose-iyanex blockquote {
+    border-left: 2px solid var(--color-teal);
+    padding-left: 1.1em;
+    color: var(--color-paper);
+  }
+  .prose-iyanex :not(pre) > code {
+    border-radius: 4px;
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-line);
+    padding: 0.1em 0.35em;
+    font-size: 0.88em;
+    color: var(--color-paper);
+  }
+  .prose-iyanex pre {
+    overflow-x: auto;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-900);
+    padding: 1.1rem 1.25rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #d6e2e8;
+  }
+  .prose-iyanex .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--color-line);
+  }
+  .prose-iyanex table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-iyanex th {
+    background: var(--color-ink-700);
+    color: var(--color-paper);
+    text-align: left;
+    font-weight: 600;
+  }
+  .prose-iyanex th,
+  .prose-iyanex td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .prose-iyanex tr:last-child td {
+    border-bottom: 0;
+  }
+  .prose-iyanex hr {
+    border-color: var(--color-line);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Premium surfaces + section labels
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Section label: sentence case with a small glowing dot, in place of tracked-out caps */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-teal);
+  }
+  .kicker::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-teal);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-teal) 18%, transparent);
+  }
+
+  /* Card surface: lit from above. A faint top highlight + soft drop shadow carry the depth,
+     so the edge itself can stay quiet. Applied to every bordered card/panel below. */
+  .surface,
+  :where(.rounded-card, .rounded-panel).border:not(.border-dashed) {
+    background-image: linear-gradient(180deg, color-mix(in oklab, white 3.5%, transparent), transparent 55%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, white 6%, transparent),
+      0 1px 2px rgb(0 0 0 / 0.3),
+      0 24px 48px -28px rgb(0 0 0 / 0.75);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion graphics
+   -------------------------------------------------------------------------- */
+
+/* 1. Hero entrance: the one "wow" moment, and the hero of the first frame.
+      The headline rises word by word out of a mask (0.8s, 80ms stagger); badge, lede and
+      buttons are support (0.4s, 12px). Runs once; hidden state lives only in `from`. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+.hero-in {
+  animation: hero-fade 0.4s var(--ease-brand) var(--d, 0s) both;
+}
+.word-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* room for descenders (g, p) inside the clip, given back with the negative margin */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.word-rise {
+  display: inline-block;
+  animation: hero-fade 0.4s var(--ease-brand) calc(0.15s + var(--w, 0) * 80ms) both;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation-name: hero-in;
+  }
+  .word-rise {
+    animation: word-rise 0.8s var(--ease-brand) calc(0.15s + var(--w, 0) * 80ms) both;
+  }
+}
+
+/* 2. Ambient aurora: two pools of logo teal and green drifting very slowly behind the hero.
+      Decorative, linear and long so it reads as light, not movement. Static under reduced motion. */
+@keyframes aurora-a {
+  to {
+    transform: translate3d(-8%, 6%, 0) scale(1.12);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate3d(10%, -6%, 0) scale(0.92);
+  }
+}
+.aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 140%;
+  z-index: -10;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+}
+.aurora::before {
+  width: 42rem;
+  height: 30rem;
+  right: 2%;
+  top: 4%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-teal) 45%, transparent), transparent);
+}
+.aurora::after {
+  width: 30rem;
+  height: 22rem;
+  right: 26%;
+  top: 30%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-green) 28%, transparent), transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora::before {
+    animation: aurora-a 22s linear infinite alternate;
+  }
+  .aurora::after {
+    animation: aurora-b 28s linear infinite alternate;
+  }
+}
+
+/* 3. Pointer spotlight on cards: a soft teal light follows the cursor.
+      Responds to the user, so it is allowed to be expressive; hover-capable pointers only. */
+[data-spotlight] {
+  isolation: isolate;
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-teal) 14%, transparent), transparent 70%);
+  transition: opacity 0.2s var(--ease-brand);
+}
+@media (hover: hover) {
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
 }
