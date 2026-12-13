@@ -9,51 +9,44 @@ export type Service = {
   title: string;
   description: string;
   icon: ServiceIcon;
-  examples: string[];
 };
 
 export const services: Service[] = [
   {
     id: "web",
     title: "Website Development",
-    description: "Business websites, portfolio websites, e-commerce and responsive web applications.",
+    description: "Give customers a clear path from a product or service page to a purchase, booking or enquiry.",
     icon: "web",
-    examples: ["Next.js", "Responsive", "SEO-ready"],
   },
   {
     id: "software",
     title: "Software Development",
-    description: "Custom business applications, management systems and software solutions.",
+    description: "Replace shared spreadsheets with a dashboard where your team can track orders, tasks and approvals.",
     icon: "software",
-    examples: ["Dashboards", "Internal tools", "APIs"],
   },
   {
     id: "automation",
     title: "AI & Business Automation",
-    description: "AI integrations, workflow automation and business process improvements.",
+    description: "Route new enquiries, draft replies for review and keep your customer records up to date.",
     icon: "automation",
-    examples: ["LLM integrations", "n8n workflows", "Reporting"],
   },
   {
     id: "growth",
     title: "Digital Marketing",
-    description: "SEO, AEO, social media marketing and Meta advertising.",
+    description: "Help buyers find your services through search, social campaigns and targeted Meta ads.",
     icon: "growth",
-    examples: ["SEO & AEO", "Social", "Meta ads"],
   },
   {
     id: "qa",
     title: "QA & Test Automation",
-    description: "Software testing, Selenium automation, Java, TestNG and API testing.",
+    description: "Check sign-in, checkout and API responses automatically before each release.",
     icon: "qa",
-    examples: ["Selenium", "TestNG", "API tests"],
   },
   {
     id: "ui",
     title: "UI & Digital Experience",
-    description: "Website interfaces, landing pages and digital product experiences.",
+    description: "Make it easier to compare plans, fill in a form or complete a purchase on a phone.",
     icon: "ui",
-    examples: ["Interfaces", "Landing pages", "Prototypes"],
   },
 ];
 
@@ -67,12 +60,12 @@ export const serviceStrip: { label: string; icon: ServiceIcon }[] = [
 ];
 
 export const processSteps: { title: string; description: string }[] = [
-  { title: "Discover", description: "Understand business goals and requirements." },
-  { title: "Plan", description: "Define scope, technology and implementation strategy." },
-  { title: "Design", description: "Create the interface and user experience." },
-  { title: "Develop", description: "Build the solution." },
-  { title: "Test", description: "Validate functionality and quality." },
-  { title: "Deliver", description: "Deploy, hand over and support." },
+  { title: "Discover", description: "Trace one customer journey and find where people get stuck." },
+  { title: "Plan", description: "Agree on scope, cost and milestones before work begins." },
+  { title: "Design", description: "Review key screens and try the main tasks." },
+  { title: "Develop", description: "Build the features and connect your existing tools." },
+  { title: "Test", description: "Check the main flows and what happens when something fails." },
+  { title: "Deliver", description: "Launch together and walk your team through updates." },
 ];
 
 /**

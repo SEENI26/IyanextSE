@@ -17,7 +17,7 @@ export function Insights() {
           <SectionHeading
             id="insights-title"
             kicker="Insights"
-            title="Ideas, knowledge & insights."
+            title="Practical guides for business owners"
             lede="Practical notes on websites, automation and software quality, written for business owners and developers."
             action={
               <ButtonLink href="/blog" variant="outline">

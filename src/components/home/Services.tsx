@@ -1,45 +1,36 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { services } from "@/content/home";
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="py-20 md:py-28">
-      <div className="container-site">
-        <Reveal>
-          <SectionHeading
-            id="services-title"
-            kicker="Services"
-            title="What I can help you build"
-            lede="Six areas of work, often combined in one project: a website that captures enquiries, an automation that answers them, and tests that keep it all working."
-          />
-        </Reveal>
-
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal as="li" key={s.id} delay={i * 0.08} className="h-full">
-            <div data-spotlight className="group relative h-full overflow-hidden rounded-card border border-line bg-ink-700/60 transition-[border-color,translate] duration-400 ease-brand hover:-translate-y-1 hover:border-teal/40">
-              {/* teal edge grows on hover */}
-              <span aria-hidden="true" className="absolute top-0 left-0 h-0.5 w-0 bg-teal transition-[width] duration-400 ease-brand group-hover:w-full" />
-              <div className="flex h-full flex-col p-7 lg:p-8">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-control border border-teal/25 bg-teal/10 text-teal transition-[border-color,transform,translate] duration-200 group-hover:-translate-y-0.5 group-hover:border-teal/50">
-                  <ServiceIcon name={s.icon} className="h-6 w-6" />
+    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] py-16 md:py-24">
+      <div className="container-site grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="self-start lg:sticky lg:top-32">
+          <p className="kicker">Services</p>
+          <h2 id="services-title" className="mt-5 text-[clamp(2.4rem,4vw,4rem)] leading-[1.05] font-semibold tracking-[-.055em]">
+            What does your <em className="block font-(family-name:--font-newsreader) text-[1.1em] font-medium text-teal">business need?</em>
+          </h2>
+          <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Start with one task. A customer needs a quote, a team needs a dashboard, or a release needs testing.</p>
+          <Link href="/services" className="mt-7 inline-flex items-center gap-2 border-b border-teal pb-1 font-semibold text-teal hover:text-paper">
+            Compare all services <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="divide-y divide-line border-y border-line">
+          {services.map((s) => (
+            <Reveal as="li" key={s.id}>
+              <Link href={`/services#${s.id}`} className="group grid grid-cols-[auto_1fr_auto] items-start gap-3 py-6 sm:gap-6 sm:py-7">
+                <span className="grid size-10 place-items-center rounded-full bg-teal/10 text-teal transition-colors group-hover:bg-teal group-hover:text-white sm:size-13">
+                  <ServiceIcon name={s.icon} className="size-5 sm:size-6" />
                 </span>
-                <h3 className="mt-6 text-[1.3rem] font-semibold">{s.title}</h3>
-                <p className="mt-2.5 leading-relaxed">{s.description}</p>
-                <p className="mt-4 text-[0.85rem] text-fog">{s.examples.join(" / ")}</p>
-                <Link
-                  href={`/services#${s.id}`}
-                  className="mt-auto inline-flex items-center gap-2 pt-6 text-[0.85rem] font-medium text-teal after:absolute after:inset-0 hover:text-paper"
-                >
-                  Learn more<span className="sr-only"> about {s.title}</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
+                <div>
+                  <h3 className="text-lg leading-tight font-semibold tracking-tight transition-colors group-hover:text-teal sm:text-2xl">{s.title}</h3>
+                  <p className="mt-2 max-w-lg text-[.94rem] leading-relaxed">{s.description}</p>
+                </div>
+                <ArrowUpRight aria-hidden="true" className="mt-1 size-5 text-teal motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1" />
+              </Link>
             </Reveal>
           ))}
         </ul>

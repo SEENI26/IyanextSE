@@ -64,8 +64,10 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           ...(post.publishedAt && { datePublished: post.publishedAt }),
           ...((post.updatedAt ?? post.publishedAt) && { dateModified: post.updatedAt ?? post.publishedAt }),
           image: `${url}/opengraph-image`,
-          author: { "@type": "Person", name: post.author, "@id": `${site.url}/#person` },
-          publisher: { "@id": `${site.url}/#org` },
+          author: post.author === site.name
+            ? { "@type": "Organization", name: site.name, url: site.url, "@id": `${site.url}/#org` }
+            : { "@type": "Person", name: post.author, "@id": `${site.url}/#person` },
+          publisher: { "@type": "Organization", name: site.name, "@id": `${site.url}/#org` },
         }}
       />
 
@@ -140,11 +142,11 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
               </span>
               <div>
                 <p className="font-display text-[1.1rem] font-semibold text-paper">{post.author}</p>
-                <p className="text-[0.88rem] text-teal">{site.title}</p>
+                {post.author !== site.name && <p className="text-[0.88rem] text-teal">{site.title}</p>}
                 <p className="mt-2 text-[0.95rem] leading-relaxed">
-                  Builds websites, software and automation for businesses in India and worldwide through IYANEXT.{" "}
+                  {site.description}{" "}
                   <Link href="/about" className="text-teal hover:text-paper">
-                    More about me
+                    About IYANEXT
                   </Link>
                 </p>
               </div>

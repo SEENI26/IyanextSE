@@ -17,17 +17,16 @@ export function AboutPreview() {
             About me
           </p>
           <h2 id="about-title" className="mt-4 text-[2.1rem] leading-[1.08] font-semibold sm:text-[2.6rem] lg:text-[2.9rem]">
-            A hands-on partner for your next <span className="text-teal">digital project.</span>
+            Work directly with <span className="text-teal">your developer.</span>
           </h2>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed">
-            I&rsquo;m {site.founder}, an independent developer and digital solutions specialist focused on building
-            practical, reliable and growth-oriented digital products for businesses in India and worldwide.
+            I&rsquo;m {site.founder}, the developer behind IYANEXT. I work with businesses in India and abroad, from the first conversation through launch.
           </p>
           <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed">
-            IYANEXT is my independent practice. My work spans websites, custom software, AI automation, digital marketing and test automation.
+            Show me how you handle a typical order or enquiry. We’ll use that example to decide what to build, what to automate and what to keep in your team’s hands.
           </p>
           <ButtonLink href="/about" variant="outline" className="mt-8">
-            Know more about me
+            About IYANEXT
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </ButtonLink>
         </Reveal>

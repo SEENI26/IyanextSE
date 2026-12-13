@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Services",
+  title: "Web Development, AI Automation & QA Services",
   description:
     "Website development, custom software, AI and business automation, digital marketing, QA and test automation, and UI design by IYANEXT.",
   path: "/services",
@@ -26,7 +26,7 @@ export default function ServicesPage() {
               "@type": "Service",
               name: s.title,
               description: s.intro,
-              provider: { "@id": `${site.url}/#org` },
+              provider: { "@type": "Organization", name: site.name, "@id": `${site.url}/#org` },
               areaServed: ["IN", "Worldwide"],
               url: `${site.url}/services#${s.id}`,
             })),
@@ -46,10 +46,10 @@ export default function ServicesPage() {
         kicker="Services"
         title={
           <>
-            What I can help you <span className="text-teal">build.</span>
+            Web development, software and <span className="text-teal">AI automation.</span>
           </>
         }
-        lede="Six areas of work, often combined in one project. Each one is planned around a business goal, then built, tested and handed over properly."
+        lede="Compare six services, see what each includes and decide where to start. You can combine design, development, testing and marketing in one project."
       >
         <nav aria-label="Jump to a service" className="mt-10">
           <ul className="flex flex-wrap gap-2">

@@ -11,8 +11,8 @@ export function Process() {
           <SectionHeading
             id="process-title"
             kicker="Process"
-            title="From idea to implementation."
-            lede="Six steps, the same for a landing page or a full platform. You see progress at every one."
+            title="How your project takes shape"
+            lede="Here’s what you’ll review at each step, from the first conversation to launch."
           />
         </Reveal>
 

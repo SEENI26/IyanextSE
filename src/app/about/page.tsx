@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
+  title: "About the Developer",
   description: "Learn how IYANEXT helps businesses plan, build and maintain websites, custom software and automated workflows.",
   path: "/about",
 });

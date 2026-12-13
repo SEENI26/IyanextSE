@@ -47,7 +47,7 @@ export const projects: Project[] = [
     industry: "Education technology",
     engagement: "Product work",
     summary:
-      "School management and education technology product work, including the website, product positioning and marketing materials.",
+      "A product website and marketing materials that explain how GleeDesks AI helps schools manage daily operations.",
     scope: ["Product website", "Positioning", "Marketing materials"],
     cover: "gleedesks",
     image: "/portfolio/gleedesks.webp",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     industry: "Retail",
     engagement: "Marketing & creative",
     summary:
-      "Digital presence, promotional creative and marketing content for a computer hardware and custom gaming PC business.",
+      "Social posts and promotional designs showcasing custom gaming PCs and computer hardware.",
     scope: ["Promotional creative", "Social content", "Digital presence"],
     cover: "nsk",
     image: "/portfolio/nsk.webp",
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     name: "Al Mahdi Packing Company",
     industry: "Manufacturing",
     engagement: "Website concept",
-    summary: "Corporate website mockup and site planning for a packaging and industrial supply business.",
+    summary: "A website concept that helps buyers explore packaging products and request a quote.",
     scope: ["Site structure", "Visual mockup"],
     cover: "almahdi",
     featured: true,

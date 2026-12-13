@@ -22,6 +22,7 @@ const newsreader = localFont({
 });
 
 export const metadata: Metadata = {
+  verification: { google: "fYgfLKwAyFPeMEUwfkdx7FYvNKz8cM1Lu5ZiMwU497Y" },
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} | Web Development, Custom Software & AI Automation`,

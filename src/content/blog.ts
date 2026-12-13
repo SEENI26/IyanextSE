@@ -6,7 +6,7 @@
  * Raw HTML in Markdown is NOT rendered (react-markdown default), which keeps
  * admin-authored content safe from script injection.
  *
- * STATUS: all three posts are drafts written for review. Drafts render in
+ * Unpublished posts are drafts written for review. Drafts render in
  * development with a "Draft" banner and are hidden (404, not in sitemap) in
  * production. Set `status: "published"` and a real `publishedAt` once approved.
  */
@@ -37,6 +37,118 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  {
+    slug: "website-brief-for-a-quote",
+    title: "How to write a website brief for a quote",
+    excerpt: "Use this sample brief to describe your customers, pages, integrations and launch needs so you can compare website proposals on the same terms.",
+    category: "website-development",
+    tags: ["Website planning", "Enquiries"],
+    author: "IYANEXT",
+    status: "published",
+    publishedAt: "2026-12-13",
+    featured: true,
+    art: "web",
+    body: `
+A website brief should describe what visitors need to do, what happens after they do it and who will maintain the site. Start with one real customer request. A developer can use it to spot work that a list of pages might miss.
+
+## What does a useful brief look like?
+
+Imagine a computer shop that sells custom PCs. Here is a brief the owner could send to two developers.
+
+> A buyer should be able to compare three PC builds on a phone and request a quote for one of them. Show the selected build on the enquiry form. Send the request to our sales inbox with the build name and a way to contact the buyer. Our shop manager needs to change the parts list each week.
+
+That last sentence affects the quote. If the manager needs to edit listings independently, the proposal should include an editing tool and a walkthrough.
+
+## What should you send with the brief?
+
+- **Audience.** Describe the buyer and the question they usually ask first.
+- **Content.** List the pages, photos and product details you have. Identify who will supply anything missing.
+- **Connections.** Name the inbox, calendar or sales system that should receive each request.
+- **Launch.** Mention any existing website, pages that need to keep their addresses and a target date.
+
+## How do you compare proposals?
+
+Ask each developer to explain how they will test the example journey. Check whether the quote includes content entry, mobile testing, hosting and support after launch. Separate recurring costs from the initial build.
+
+If your brief includes a form, use this [enquiry form checklist](/blog/test-website-enquiry-form) before approving the site. You can also [send your brief to IYANEXT](/contact).
+`,
+  },
+  {
+    slug: "ai-agent-for-customer-enquiries",
+    title: "How to use an AI agent for customer enquiries",
+    excerpt: "Follow a sample quote request from inbox to draft reply. Decide which steps need AI, which can use simple rules and when a person should take over.",
+    category: "ai-automation",
+    tags: ["AI agents", "Enquiries"],
+    author: "IYANEXT",
+    status: "published",
+    publishedAt: "2026-12-13",
+    art: "automation",
+    body: `
+Start with a draft-only workflow. An AI agent can read an enquiry, identify missing information and suggest a reply. Give a team member responsibility for checking the draft and sending it.
+
+## When is a simple rule enough?
+
+If a visitor chooses “Sales” on a form, a rule can forward that request to the sales inbox. AI becomes useful when someone writes a free-form message that needs interpretation.
+
+Consider this example from a packaging supplier’s inbox.
+
+> We need 500 boxes for a new range of mugs. Can you deliver next Friday?
+
+The quantity and product are clear. The box dimensions, delivery location and exact date still need confirmation.
+
+## What should the agent draft?
+
+A useful first reply might read like this.
+
+> Thanks for asking about 500 mug boxes. Could you share the packed dimensions of one mug, the delivery postcode and the date you need the boxes? We’ll check availability and delivery options before quoting.
+
+The draft asks for details the team needs. It leaves pricing, stock and delivery promises with the person who can verify them.
+
+## How do you test the workflow?
+
+Try fictional enquiries with missing details, an amended quantity and a complaint about an earlier order. Write down the expected action for each. A complaint should reach the support team even if the customer mentions a new purchase.
+
+Review drafts for invented details and count how often staff need to rewrite them. If the same question keeps coming up, consider adding a field to the form.
+
+Explore [AI and business automation services](/services#automation) to plan a workflow around your own inbox.
+`,
+  },
+  {
+    slug: "test-website-enquiry-form",
+    title: "How to test a website enquiry form before launch",
+    excerpt: "Check mobile entry, validation, duplicate submissions and delivery with a practical test plan for your website contact form.",
+    category: "qa-automation",
+    tags: ["QA", "Enquiries"],
+    author: "IYANEXT",
+    status: "published",
+    publishedAt: "2026-12-13",
+    art: "qa",
+    body: `
+Test an enquiry from both sides. Submit a clearly labelled test message on a phone, then check that the right person can find it in the inbox or dashboard. A confirmation screen alone cannot tell you whether the sales team received the request.
+
+## What counts as a successful submission?
+
+Use a test inbox and a unique reference such as “Launch check 014”. Choose a service, leave optional fields blank and send the form. Find the reference at its destination. Check the selected service, contact details and full message against what you entered.
+
+## Which failures should you try?
+
+| Test | Expected behaviour |
+| --- | --- |
+| Leave a required field empty | The form identifies the field and keeps the other answers. |
+| Type an incomplete email address | The message explains how to fix it. |
+| Tap Send twice quickly | The team receives one enquiry. |
+| Go offline before sending | The form keeps the message and offers a retry. |
+| Use only the keyboard | You can choose a service, give consent and submit in order. |
+
+Run failure tests on a staging copy with outbound notifications going to your test inbox. Check a narrow phone screen with the keyboard open so you can see whether error messages remain readable.
+
+## Which checks should you automate?
+
+Start with a valid submission and a missing required field. For the successful path, check the saved test record as well as the confirmation message. Add a regression test whenever you fix a bug that could lose an enquiry.
+
+See [QA and test automation services](/services#qa) for help building these checks into your release process.
+`,
+  },
   {
     slug: "what-a-small-business-website-needs",
     title: "What a small business website actually needs on day one",

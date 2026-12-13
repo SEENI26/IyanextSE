@@ -108,6 +108,14 @@ export const serviceDetails: ServiceDetail[] = [
 
 export const serviceFaqs: { q: string; a: string }[] = [
   {
+    q: "Do I need a website or custom software?",
+    a: "Choose a website when visitors need to find your services, compare products or request a quote. Consider custom software when staff need to assign requests, manage permissions or track orders. A website can also connect to software you already use.",
+  },
+  {
+    q: "What can an AI agent do with customer enquiries?",
+    a: "An agent can sort incoming messages by topic, identify missing details and draft a reply using approved information. Your team can review quotes, unusual requests and any commitments before sending a response.",
+  },
+  {
     q: "Do you work with clients outside India?",
     a: "Yes. IYANEXT works with businesses in India and internationally. Communication is in English, and calls can be scheduled across time zones.",
   },

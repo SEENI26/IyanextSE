@@ -10,7 +10,7 @@ import { getPublishedPosts, getUpcomingPosts, getVisiblePosts } from "@/lib/blog
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Insights",
+  title: "Website Planning, AI Automation & QA Guides",
   description: "Practical articles on website development, AI and automation, digital marketing, software engineering and QA automation.",
   path: "/blog",
 });
@@ -45,7 +45,7 @@ export default function BlogPage() {
       <PageHeader
         crumbs={[{ label: "Insights", href: "/blog" }]}
         kicker="Insights"
-        title="Ideas, knowledge & insights."
+        title="Practical guides for business owners"
         lede="Practical notes on websites, automation, marketing and software quality, written for business owners and developers."
       />
 

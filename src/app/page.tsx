@@ -23,10 +23,11 @@ function StructuredData() {
         worksFor: { "@id": `${site.url}/#org` },
       },
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": `${site.url}/#org`,
         name: site.name,
         slogan: site.tagline,
+        logo: `${site.url}/opengraph-image.png`,
         description: site.description,
         url: site.url,
         founder: { "@id": `${site.url}/#person` },
