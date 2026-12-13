@@ -538,17 +538,10 @@ p {
 .intro-actions svg { transition: transform .25s; }
 .intro-actions a:hover svg { transform: translateY(3px); }
 .intro-actions a:last-child:hover svg { transform: translate(2px,-2px); }
-.sculpture { position: relative; aspect-ratio: 1; }
-.sculpture canvas { position: absolute; width: 114%; max-width: none; left: -7%; top: -8%; }
-.sculpture::before {
-  content: ""; position: absolute; inset: 87% 22% 1%;
-  background: radial-gradient(ellipse, #176bba33, transparent 69%); filter: blur(10px);
-}
 @media (max-width: 880px) {
   .intro { grid-template-columns: 1fr; }
   .intro-copy { padding: 3.5rem 0 0; }
   .intro h1 { font-size: clamp(2.25rem,10.9vw,4.5rem); }
-  .sculpture { width: min(100%, 470px); margin: 1rem auto; }
   .intro-actions { gap: .6rem; }
   .intro-actions a { padding: 0 1rem; font-size: .9rem; height: 46px; gap: .4rem; }
   .byline { font-size: .72rem; }

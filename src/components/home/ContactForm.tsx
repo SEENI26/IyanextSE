@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { BUDGET_OPTIONS, SERVICE_OPTIONS, contactSchema } from "@/lib/contact-schema";
@@ -46,6 +46,22 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+
+  useEffect(() => {
+    let lastBrief = "";
+    function prefill(event: Event) {
+      const form = formRef.current;
+      const service = form?.querySelector<HTMLSelectElement>("#cf-service");
+      const description = form?.querySelector<HTMLTextAreaElement>("#cf-description");
+      if (!service || !description || !(event instanceof CustomEvent)) return;
+      if (description.value && description.value !== lastBrief) return;
+      service.value = "AI & Business Automation";
+      description.value = lastBrief = event.detail;
+      setErrors((previous) => ({ ...previous, service: undefined, description: undefined }));
+    }
+    window.addEventListener("agent-enquiry", prefill);
+    return () => window.removeEventListener("agent-enquiry", prefill);
+  }, []);
 
   function read(form: HTMLFormElement) {
     const fd = new FormData(form);

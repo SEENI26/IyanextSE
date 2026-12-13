@@ -40,12 +40,12 @@ Manrope and Newsreader Italic are variable fonts hosted in `src/app/fonts` with 
 | Reveal | `components/ui/Reveal.tsx` | Progressive enhancement scroll reveal |
 | Navbar | `components/layout/Navbar.tsx` | Sticky, active-section tracking, ARIA dropdowns, mobile drawer |
 | Footer | `components/layout/Footer.tsx` | Year is cached daily (Cache Components) |
-| HeroIllustration | `components/illustrations/HeroIllustration.tsx` | Canvas sculpture with pointer response |
+| HeroIllustration | `components/illustrations/HeroIllustration.tsx` | Interactive AI agent examples |
 | ProjectCover | `components/illustrations/ProjectCover.tsx` | Placeholder art until real screenshots exist |
 
 ## 6. Motion
 
-The two headline lines rise into view. The canvas animates automatically while visible, responds to pointer movement and freezes when the visitor requests reduced motion. Section reveals use the shared Reveal component and the brand easing curve.
+The two headline lines rise into view. The agent floats and blinks unless the visitor requests reduced motion. Section reveals use the shared Reveal component and the brand easing curve.
 
 ## 7. Accessibility checklist
 
