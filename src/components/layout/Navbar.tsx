@@ -89,9 +89,9 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.16 }}
-            className="absolute top-full left-1/2 z-50 w-72 -translate-x-1/2 pt-3"
+            className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3"
           >
-            <ul className="rounded-card border border-line bg-ink-700/95 p-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md">
+            <ul className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-ink-700/95 p-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md">
               {item.children!.map((child) => (
                 <li key={child.label}>
                   <Link

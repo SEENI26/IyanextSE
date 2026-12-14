@@ -2,7 +2,7 @@
  * Homepage content: services, process, experience, articles.
  */
 
-export type ServiceIcon = "web" | "software" | "automation" | "growth" | "qa" | "ui";
+export type ServiceIcon = "web" | "whatsapp" | "crm" | "billing" | "software" | "automation" | "growth" | "qa" | "ui";
 
 export type Service = {
   id: string;
@@ -19,6 +19,24 @@ export const services: Service[] = [
     icon: "web",
   },
   {
+    id: "whatsapp",
+    title: "WhatsApp Business Management",
+    description: "Manage customer chats in a shared inbox, assign conversations and see which messages still need a reply.",
+    icon: "whatsapp",
+  },
+  {
+    id: "crm",
+    title: "AI-Powered CRM",
+    description: "Turn enquiries into sales leads. Use AI to summarise conversations, draft replies and suggest the next follow-up.",
+    icon: "crm",
+  },
+  {
+    id: "billing",
+    title: "Custom Billing Software",
+    description: "Turn quotes into branded invoices, record partial payments and track stock and outstanding balances.",
+    icon: "billing",
+  },
+  {
     id: "software",
     title: "Software Development",
     description: "Replace shared spreadsheets with a dashboard where your team can track orders, tasks and approvals.",
@@ -33,7 +51,7 @@ export const services: Service[] = [
   {
     id: "growth",
     title: "Digital Marketing",
-    description: "Help buyers find your services through search, social campaigns and targeted Meta ads.",
+    description: "Reach buyers through local SEO, social content and Meta ads. Track which campaigns bring in enquiries.",
     icon: "growth",
   },
   {

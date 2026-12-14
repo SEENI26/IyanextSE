@@ -35,6 +35,9 @@ export const navigation: NavItem[] = [
     section: "services",
     children: [
       { label: "Website Development", href: "/services#web", description: "Business sites, e-commerce, web apps" },
+      { label: "WhatsApp Business Management", href: "/services#whatsapp", description: "Shared inbox and chat assignments" },
+      { label: "AI-Powered CRM", href: "/services#crm", description: "Sales pipeline and AI follow-ups" },
+      { label: "Custom Billing Software", href: "/services#billing", description: "Invoices, payments and stock" },
       { label: "Software Development", href: "/services#software", description: "Custom business applications" },
       { label: "AI & Business Automation", href: "/services#automation", description: "Integrations and workflows" },
       { label: "Digital Marketing", href: "/services#growth", description: "SEO, AEO, social and Meta ads" },

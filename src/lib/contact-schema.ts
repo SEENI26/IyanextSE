@@ -3,6 +3,9 @@ import { z } from "zod";
 /** Shared by the client form and the API route so validation never drifts. */
 export const SERVICE_OPTIONS = [
   "Website Development",
+  "WhatsApp Business Management",
+  "AI-Powered CRM",
+  "Custom Billing Software",
   "Software Development",
   "AI & Business Automation",
   "Digital Marketing",

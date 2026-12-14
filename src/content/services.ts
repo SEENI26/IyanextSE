@@ -30,6 +30,48 @@ export const serviceDetails: ServiceDetail[] = [
     tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PHP"],
   },
   {
+    id: "whatsapp",
+    title: "WhatsApp Business Management",
+    intro: "Give your team one place to manage WhatsApp enquiries. A salesperson can pick up a conversation, check previous replies and pass an order to support without asking the customer to repeat the details.",
+    includes: [
+      "WhatsApp Business account setup and integration with a team inbox",
+      "Chat assignment, labels and queues for unanswered messages",
+      "Saved replies for common questions and handover to a team member",
+      "Order updates and reminders for customers who opt in",
+      "CRM links that keep conversations alongside customer records",
+    ],
+    goodFor: ["Shops taking orders through WhatsApp", "Teams sharing a business number", "Service providers managing appointment requests"],
+    tools: ["WhatsApp Business Platform", "CRM integration", "Message templates"],
+  },
+  {
+    id: "crm",
+    title: "AI-Powered CRM",
+    intro: "A custom customer relationship management system brings leads, conversations and sales activity together. Before a call, your team can review an AI summary of what the buyer asked for and which details are missing.",
+    includes: [
+      "Lead capture from website forms and WhatsApp conversations",
+      "Custom sales stages, deal values and lead assignments",
+      "AI summaries and suggested replies for staff to review",
+      "Follow-up tasks with due dates and overdue reminders",
+      "Reports by lead source, sales stage and conversion outcome",
+    ],
+    goodFor: ["Sales teams managing leads in spreadsheets", "Businesses following up on quotes", "Managers tracking sales across multiple channels"],
+    tools: ["AI summaries", "Sales dashboards", "Workflow automation"],
+  },
+  {
+    id: "billing",
+    title: "Custom Billing Software",
+    intro: "Build a billing system around how you sell. A retailer can update stock when a sale is recorded, while a service business can invoice in stages and see the balance after each payment.",
+    includes: [
+      "Branded quotations, invoices and printable receipts with custom fields",
+      "Product and service catalogues with configurable prices, discounts and tax fields",
+      "Partial payments, due dates and outstanding balance reminders",
+      "Stock adjustments for sales and returns, with low-stock alerts",
+      "Staff permissions, daily sales reports and spreadsheet exports",
+    ],
+    goodFor: ["Retailers managing stock and sales", "Wholesalers offering customer-specific pricing", "Service teams billing by project milestone"],
+    tools: ["PDF invoices", "Inventory tracking", "Payment reports"],
+  },
+  {
     id: "software",
     title: "Software Development",
     intro:
@@ -63,10 +105,11 @@ export const serviceDetails: ServiceDetail[] = [
     id: "growth",
     title: "Digital Marketing",
     intro:
-      "Help being found and chosen online: search visibility, answer-engine optimisation, social content and paid campaigns on Meta platforms.",
+      "Plan campaigns around a specific action, such as booking a visit or requesting a quote. Connect each advert to a relevant landing page and track which enquiries become sales.",
     includes: [
-      "SEO: on-page optimisation, technical fixes and local search",
-      "AEO: structuring content so AI assistants and answer engines can cite it",
+      "Local SEO, technical website fixes and content that answers buyer questions",
+      "Campaign landing pages with enquiry and WhatsApp links",
+      "Reporting on traffic sources, enquiries and cost per lead",
       "Social media content planning and creative",
       "Meta (Facebook and Instagram) advertising setup and management",
       "Google Business Profile setup and upkeep",
@@ -107,6 +150,14 @@ export const serviceDetails: ServiceDetail[] = [
 ];
 
 export const serviceFaqs: { q: string; a: string }[] = [
+  {
+    q: "Can WhatsApp, my CRM and billing software work together?",
+    a: "Yes, when the systems support the required integrations. For example, a WhatsApp enquiry can create a CRM lead. Once your team confirms the order, the billing system can use the approved customer and product details to prepare an invoice.",
+  },
+  {
+    q: "Can you customise billing software for my shop?",
+    a: "Yes. Share a sample invoice with customer details removed, along with how you handle discounts, returns and partial payments. We can use those examples to plan the invoice layout, stock updates and staff permissions.",
+  },
   {
     q: "Do I need a website or custom software?",
     a: "Choose a website when visitors need to find your services, compare products or request a quote. Consider custom software when staff need to assign requests, manage permissions or track orders. A website can also connect to software you already use.",

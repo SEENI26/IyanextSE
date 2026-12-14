@@ -21,6 +21,23 @@ export function ServiceIcon({ name, className = "h-6 w-6" }: { name: IconKey; cl
           <path d="m13.5 5-3 14" opacity=".55" />
         </g>
       )}
+      {name === "whatsapp" && (
+        <g {...common}>
+          <path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z" />
+          <path d="M8 10h8M8 14h5" />
+        </g>
+      )}
+      {name === "crm" && (
+        <g {...common}>
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2.5 20v-1a6.5 5 0 0 1 13 0v1M18 3l1.2 3.8L23 8l-3.8 1.2L18 13l-1.2-3.8L13 8l3.8-1.2Z" />
+        </g>
+      )}
+      {name === "billing" && (
+        <g {...common}>
+          <path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 7h6M9 11h6M12 15h3" />
+        </g>
+      )}
       {name === "software" && (
         <g {...common}>
           <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />

@@ -9,9 +9,9 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Web Development, AI Automation & QA Services",
+  title: "WhatsApp Business, AI CRM, Billing & Web Services",
   description:
-    "Website development, custom software, AI and business automation, digital marketing, QA and test automation, and UI design by IYANEXT.",
+    "Explore WhatsApp Business management, AI-powered CRM, custom billing software, digital marketing and web development services from IYANEXT.",
   path: "/services",
 });
 
@@ -46,10 +46,10 @@ export default function ServicesPage() {
         kicker="Services"
         title={
           <>
-            Web development, software and <span className="text-teal">AI automation.</span>
+            Websites, marketing and <span className="text-teal">business software.</span>
           </>
         }
-        lede="Compare six services, see what each includes and decide where to start. You can combine design, development, testing and marketing in one project."
+        lede="Connect your marketing campaigns to WhatsApp, track leads in a CRM and turn approved quotes into invoices. Choose individual services or build a connected system."
       >
         <nav aria-label="Jump to a service" className="mt-10">
           <ul className="flex flex-wrap gap-2">
@@ -57,7 +57,7 @@ export default function ServicesPage() {
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-800/60 px-4 py-2 text-[0.88rem] text-paper transition-colors hover:border-teal/60 hover:text-teal"
+                  className="inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-ink-800/60 px-4 py-2 text-[0.88rem] text-paper transition-colors hover:border-teal/60 hover:text-teal"
                 >
                   <ServiceIcon name={s.id} className="h-4 w-4 text-teal" />
                   {s.title}
