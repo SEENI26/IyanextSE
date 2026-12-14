@@ -2,14 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { HyperframesPlayer } from "@hyperframes/player";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, MessageCircle, Sparkles, ReceiptText, Pause, RotateCw } from "lucide-react";
+import styles from "./OrderDemo.module.css";
 
-const steps = ["WhatsApp enquiry", "AI sorts the request", "CRM assigns the lead", "Quote approved", "Invoice sent", "Payment received"];
+const steps = [
+  { title: "WhatsApp", id: "whatsapp", link: "WhatsApp management", icon: MessageCircle, detail: "A customer asks for two pairs of headphones." },
+  { title: "AI & CRM", id: "crm", link: "AI-powered CRM", icon: Sparkles, detail: "AI picks out the quantity and drafts a quote for your team to review." },
+  { title: "Billing", id: "billing", link: "Custom billing software", icon: ReceiptText, detail: "Once the buyer pays, the invoice updates and a receipt goes out." },
+];
+const seconds = 5;
 
 export function OrderDemo() {
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<HyperframesPlayer | null>(null);
   const control = useRef<(paused: boolean) => void>(() => {});
+  const pending = useRef<number | null>(null);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(0);
@@ -44,12 +52,17 @@ export function OrderDemo() {
       film.setAttribute("loop", "");
       film.setAttribute("muted", "");
       film.addEventListener("ready", () => {
+        if (pending.current !== null) {
+          manual = true;
+          film.seek(pending.current * seconds + 1.4);
+          pending.current = null;
+        }
         setReady(true);
         setPaused(manual);
         sync();
       });
-      film.addEventListener("timeupdate", () => setStep(Math.min(5, Math.floor(film.currentTime / 3))));
-      film.setAttribute("src", "/motion/order.html?v=2");
+      film.addEventListener("timeupdate", () => setStep(Math.min(steps.length - 1, Math.floor(film.currentTime / seconds))));
+      film.setAttribute("src", "/motion/order.html?v=3");
       box.replaceChildren(film);
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -77,27 +90,39 @@ export function OrderDemo() {
     };
   }, []);
 
-  function move(delta: number) {
+  function select(index: number) {
     control.current(true);
-    player.current?.seek(((step + delta + steps.length) % steps.length) * 3 + 1);
+    setStep(index);
+    if (player.current?.ready) player.current.seek(index * seconds + 1.4);
+    else pending.current = index;
   }
+
   return (
-    <figure className="mt-8 max-w-lg">
-      <div className="relative aspect-video overflow-hidden rounded-card bg-[#061d38] text-white">
-        <div className="absolute inset-0 grid place-content-center text-center">
-          <strong>From enquiry to payment</strong>
-          <span className="mt-2 text-sm text-teal-100">WhatsApp → CRM → Billing</span>
+    <figure className={styles.story}>
+      <div className={`container-site ${styles.layout}`}>
+        <div className={styles.copy}>
+          <p className="kicker">Services in action</p>
+          <h2>From first chat <em>to paid invoice.</em></h2>
+          <div className={styles.steps} role="group" aria-label="Example order stages">
+            {steps.map(({ title, icon: Icon }, i) => (
+              <button type="button" key={title} aria-pressed={step === i} onClick={() => select(i)}>
+                <Icon aria-hidden="true" size={18} />{title}
+              </button>
+            ))}
+          </div>
+          <p className={styles.detail}>{steps[step].detail}</p>
+          <Link href={`/services#${steps[step].id}`} onPointerEnter={() => control.current(true)} className="inline-flex items-center gap-2 text-sm font-semibold text-teal hover:underline underline-offset-4" onFocus={() => control.current(true)}>
+            {steps[step].link} <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <div ref={host} aria-hidden="true" inert className="absolute inset-0" />
+        <div className={styles.art}>
+          <div className={styles.fallback}>WhatsApp → CRM → Billing</div>
+          <div ref={host} aria-hidden="true" inert className={styles.host} />
+          {ready && <button type="button" className={styles.toggle} aria-label={paused ? "Resume example" : "Pause example"} onClick={() => control.current(!paused)}>
+            {paused ? <RotateCw size={17} /> : <Pause size={17} />}
+          </button>}
+        </div>
       </div>
-      <figcaption className="flex min-h-12 items-center justify-between gap-1 text-sm font-semibold text-paper">
-        <span>Example order<span className="sr-only"> — {steps[step]}</span></span>
-        {ready && <div className="flex items-center text-teal">
-          <button className="grid size-11 cursor-pointer place-items-center" aria-label="Previous order step" onClick={() => move(-1)}><ArrowLeft size={17}/></button>
-          <button className="h-11 min-w-16 cursor-pointer" onClick={() => control.current(!paused)}>{paused ? "Resume" : "Pause"}</button>
-          <button className="grid size-11 cursor-pointer place-items-center" aria-label="Next order step" onClick={() => move(1)}><ArrowRight size={17}/></button>
-        </div>}
-      </figcaption>
     </figure>
   );
 }

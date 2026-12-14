@@ -1,0 +1,19 @@
+.story { background:#f3f9fc; border-block:1px solid #dceaf0; margin-bottom:clamp(3rem,6vw,6rem); }
+.layout {display:grid;grid-template-columns: .89fr 1.11fr;align-items:center;gap:3%;padding-block:clamp(2rem,4vw,4rem)}
+.copy h2 {font-size:clamp(2.75rem,4.9vw,4.65rem);letter-spacing:-.061em;line-height:1.06;margin:1.45rem 0 2.2rem;font-weight:700}
+.copy em {display:block; font:italic 490 1.12em/1.1 var(--font-newsreader),Georgia,serif;letter-spacing:-.049em;color:#007a83}
+.steps {display:flex;align-items:stretch;gap:1.4rem;border-bottom:1px solid #c5dbe6}
+.steps button {display:flex;gap:.45rem;align-items:center;justify-content:center;min-height:50px;font-weight:650;cursor:pointer;color:#47627b;position:relative;font-size:clamp(.84rem,1.12vw,1rem)}
+.steps button[aria-pressed=true]{color:#006f75}
+.steps button::after{content:"";height:3px;background:#00868d;position:absolute;bottom:-1px;inset-inline:0;transform:scaleX(0);transform-origin:left}
+.steps button[aria-pressed=true]::after{transform:scaleX(1)}
+.detail{margin-top:1.2rem;font-size:clamp(1rem,1.24vw,1.14rem);line-height:1.6;min-height:3.5em;max-width:29rem}
+.art {aspect-ratio:5/4;position:relative;background:#d6f2f5;border-radius:clamp(1.25rem,2.4vw,2.25rem);overflow:hidden;isolation:isolate}
+.host,.fallback {position:absolute;inset:0}
+.fallback{display:grid;place-items:center;color:#074564}
+.toggle {position:absolute;bottom:3%;right:3%;background:#fffffff2;color:#073455;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 20px #0a38721a}
+@media(hover:hover){.steps button:hover{color:#007980}.toggle:hover{background:#062947;color:white}}
+@media(prefers-reduced-motion:no-preference){.steps button::after{transition:transform .4s var(--ease-brand)}}
+@media(max-width:960px){.layout{grid-template-columns:1fr;gap:1rem}.copy,.art{width:100%;max-width:600px;margin:auto}.copy h2{font-size:clamp(2.45rem,8vw,3.6rem);margin:1rem 0}.steps{justify-content:space-between;gap:.5rem}.detail{margin-top:.85rem;max-width:none;min-height:3.2em}.toggle{width:40px;height:40px;bottom:2%;right:2%}}
+@media(max-width:440px){.steps button{font-size:.8rem;gap:.3rem}.steps svg{width:15px}.detail{font-size:.95rem;min-height:3.5em}.layout{gap:1.35rem}}
+@media(max-width:360px){.steps svg{display:none}}

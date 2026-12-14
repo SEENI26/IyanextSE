@@ -7,18 +7,18 @@ import { services } from "@/content/home";
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] py-16 md:py-24">
+    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] pb-16 md:pb-24">
+      <OrderDemo />
       <div className="container-site grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="self-start lg:sticky lg:top-32">
-          <p className="kicker">Services</p>
+          <p className="kicker">All services</p>
           <h2 id="services-title" className="mt-5 text-[clamp(2.4rem,4vw,4rem)] leading-[1.05] font-semibold tracking-[-.055em]">
             What does your <em className="block font-(family-name:--font-newsreader) text-[1.1em] font-medium text-teal">business need?</em>
           </h2>
-          <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Follow a customer from their first click to their final payment. Connect your website, WhatsApp inbox, sales pipeline and billing software.</p>
+          <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Choose a single service or bring several together around the way your team works.</p>
           <Link href="/services" className="mt-7 inline-flex items-center gap-2 border-b border-teal pb-1 font-semibold text-teal hover:text-paper">
             Compare all services <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-          <OrderDemo />
         </div>
         <ul className="divide-y divide-line border-y border-line">
           {services.map((s) => (
