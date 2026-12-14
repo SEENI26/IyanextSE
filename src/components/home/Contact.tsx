@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/home/ContactForm";
 import { InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import { site } from "@/content/site";
@@ -11,6 +11,12 @@ function channels() {
       value: c.email,
       href: `mailto:${c.email}`,
       Icon: Mail,
+    },
+    {
+      label: "Phone",
+      value: c.phone,
+      href: `tel:${c.phone.replaceAll(" ", "")}`,
+      Icon: Phone,
     },
     c.whatsapp && {
       label: "WhatsApp",

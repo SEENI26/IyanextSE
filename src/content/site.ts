@@ -1,10 +1,4 @@
-/**
- * Global site configuration.
- *
- * CONTACT DETAILS: every field below is intentionally `null` until verified
- * details are supplied. Components only render a contact channel when its
- * value is set, so nothing is ever invented or shown as a dead link.
- */
+/** Leave unconfirmed contact channels unset. */
 export const site = {
   name: "IYANEXT",
   tagline: "Innovate Today. Lead Tomorrow.",
@@ -15,7 +9,8 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://iyanext.com",
   locale: "en_IN",
   contact: {
-    email: null as string | null, // e.g. "hello@iyanext.com"
+    email: "hello@iyanext.com",
+    phone: "+91 7540055280",
     whatsapp: null as string | null, // international format, digits only, e.g. "919876543210"
     linkedin: null as string | null, // full profile URL
     instagram: null as string | null, // full profile URL

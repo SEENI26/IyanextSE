@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { InstagramIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
 import styles from "./Footer.module.css";
 import { Logo } from "@/components/brand/Logo";
@@ -40,7 +40,6 @@ export function Footer() {
     c.linkedin && { label: "LinkedIn", href: c.linkedin, Icon: LinkedinIcon },
     c.instagram && { label: "Instagram", href: c.instagram, Icon: InstagramIcon },
     c.whatsapp && { label: "WhatsApp", href: `https://wa.me/${c.whatsapp}`, Icon: MessageCircle },
-    c.email && { label: "Email", href: `mailto:${c.email}`, Icon: Mail },
   ].filter(Boolean) as { label: string; href: string; Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" }> }[];
 
   return (
@@ -92,7 +91,14 @@ export function Footer() {
             <Link href="/contact#cf-fullName" className={styles.cta}>
               Start a project <ArrowUpRight size={19} aria-hidden="true" />
             </Link>
-            {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+            <div className="grid gap-1 text-[0.94rem] font-medium text-paper">
+              <a className="flex items-center gap-2 py-2 hover:text-teal" href={`mailto:${c.email}`}>
+                <Mail size={17} aria-hidden="true" className="text-teal" />{c.email}
+              </a>
+              <a className="flex items-center gap-2 py-2 hover:text-teal" href={`tel:${c.phone.replaceAll(" ", "")}`}>
+                <Phone size={17} aria-hidden="true" className="text-teal" />{c.phone}
+              </a>
+            </div>
             {c.location && <p>{c.location}</p>}
           </div>
         </div>
