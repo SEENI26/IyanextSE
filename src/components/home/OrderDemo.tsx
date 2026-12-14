@@ -49,7 +49,7 @@ export function OrderDemo() {
         sync();
       });
       film.addEventListener("timeupdate", () => setStep(Math.min(5, Math.floor(film.currentTime / 3))));
-      film.setAttribute("src", "/motion/order.html");
+      film.setAttribute("src", "/motion/order.html?v=2");
       box.replaceChildren(film);
     }
     const observer = new IntersectionObserver(([entry]) => {
