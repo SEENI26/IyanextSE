@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From enquiry to payment | IYANEXT</title>
+<meta name="robots" content="noindex">
+<script src="./vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Manrope;src:url(./vendor/Manrope.ttf)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#061d38;color:white;font-family:Manrope,sans-serif}
+main{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#094e66,transparent 66%),linear-gradient(125deg,#092949,#06142e)}
+main:before{content:"";position:absolute;inset:0;background:radial-gradient(#91def840 3px,transparent 4px) 0 0/66px 66px;mask-image:linear-gradient(#000,transparent 84%)}
+svg{position:absolute;inset:0}
+.frame{position:absolute;inset:0;text-align:center;padding-top:616px;visibility:hidden}
+.frame:first-of-type{visibility:visible}
+h2{font-size:96px;font-weight:680;letter-spacing:-4px;margin:0 0 20px}
+p{font-size:66px;color:#bbdbe9;margin:0;letter-spacing:-1px}
+.mark{position:absolute;left:792px;top:185px;width:336px;height:336px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 15%,#f7ffff,#77fff0 28%,#17cece 56%,#06679c 85%);box-shadow:inset 0 0 25px #cfffff,0 0 105px #00f7d559}
+.mark svg{position:static;width:178px;height:178px;fill:none;stroke:#062842;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.track{position:absolute;top:959px;left:154px;width:1612px;display:flex;gap:23px}
+.track b{height:11px;flex:1;background:#ffffff35;border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;background:#50f4d9;transform-origin:left}
+</style>
+</head>
+<body>
+<main data-composition-id="order" data-width="1920" data-height="1080" data-start="0" data-duration="18">
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" aria-hidden="true">
+<defs><linearGradient id="line"><stop stop-color="#287ded"/><stop offset=".5" stop-color="#7fffea"/><stop offset="1" stop-color="#2286dc"/></linearGradient></defs>
+<g id="waves" stroke="url(#line)" stroke-width="3"></g>
+<g id="ring" transform="translate(960 353)"><circle r="224" stroke="#87fff590" stroke-width="3" stroke-dasharray="10 22"/><circle cx="224" r="17" fill="#72ffef"/><circle cx="-224" r="10" fill="white"/></g>
+</svg>
+</main>
+<script>
+const scenes = [
+  ["WhatsApp enquiry","“Can I get a quote for 12 chairs?”","M21 11a9 9 0 0 1-13 8l-5 2 1-5a9 9 0 1 1 17-5ZM8 10h8M8 14h5"],
+  ["AI sorts the request","12 chairs · Quote requested","M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2ZM19 2v5M16.5 4.5h5"],
+  ["CRM assigns the lead","Sales team · Follow up today","M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 21a7 6 0 0 1 14 0M15 12l2 2 5-6"],
+  ["Quote approved","12 chairs × ₹2,000","M5 3h14v18H5ZM9 8h6M8 14l3 3 5-6"],
+  ["Invoice sent","Amount due · ₹24,000","M2 10 22 3l-7 19-4-8ZM11 14 22 3"],
+  ["Payment received","Balance due · ₹0","M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7 12l3 3 7-7"]
+];
+const root=document.querySelector("main");
+const tl=gsap.timeline({paused:true});
+const waves=document.querySelector("#waves");
+for(let i=0;i<21;i++){
+ const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+ path.setAttribute("d","M-320 "+(310+i*11)+" C240 "+(-195+i*34)+" 450 "+(890-i*30)+" 960 353 S1630 "+(35+i*27)+" 2240 "+(470-i*14));
+ path.setAttribute("opacity",.25+i*.021);
+ waves.append(path);
+}
+tl.fromTo(waves,{x:-140},{x:140,duration:3,repeat:5,yoyo:true,ease:"sine.inOut"},0)
+  .to("#ring",{rotation:360,svgOrigin:"960 353",duration:18,ease:"none"},0);
+const track=document.createElement("div");
+track.className="track";
+root.append(track);
+scenes.forEach(([title,detail,d],i)=>{
+ const frame=document.createElement("section");
+ frame.className="frame";
+ frame.innerHTML='<div class="mark"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg></div><h2>'+title+'</h2><p>'+detail+'</p>';
+ root.append(frame);
+ const bar=document.createElement("b");
+ bar.innerHTML="<i></i>";
+ track.append(bar);
+ const t=i*3;
+ tl.set(frame,{autoAlpha:1},t)
+   .fromTo(bar.firstChild,{scaleX:0},{scaleX:1,duration:3,ease:"none"},t);
+ if(i)tl.from(frame.firstChild,{scale:.6,rotation:-20,opacity:0,duration:.48,ease:"back.out(1.45)"},t)
+   .from(frame.querySelectorAll("h2,p"),{opacity:0,y:58,duration:.38,stagger:.09,ease:"power3.out"},t);
+ if(i<5)tl.to(frame,{autoAlpha:0,y:-22,duration:.22},t+2.78);
+});
+globalThis.__timelines={order:tl};
+</script>
+</body></html>

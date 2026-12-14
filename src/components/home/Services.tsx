@@ -1,3 +1,4 @@
+import { OrderDemo } from "./OrderDemo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,6 +18,7 @@ export function Services() {
           <Link href="/services" className="mt-7 inline-flex items-center gap-2 border-b border-teal pb-1 font-semibold text-teal hover:text-paper">
             Compare all services <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
+          <OrderDemo />
         </div>
         <ul className="divide-y divide-line border-y border-line">
           {services.map((s) => (

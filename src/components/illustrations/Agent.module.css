@@ -111,3 +111,12 @@
 @keyframes hoverAgent { 50% { transform: translateY(-.72em) rotate(3deg); } }
 @keyframes blink { 0%,44%,48%,100% { transform: scaleY(1); } 46% { transform: scaleY(.07); } }
 @keyframes bubble { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit::after { animation: glint 3s ease-in-out infinite alternate; }
+  .orbit::before { animation: drift 7s ease-in-out infinite alternate; }
+  .body span { animation: sparkle 4s ease-in-out infinite; }
+}
+@keyframes glint { to { translate: 1.5em -.65em; filter: brightness(1.25); } }
+@keyframes drift { to { rotate: 12deg; } }
+@keyframes sparkle { 50% { scale: 1.12; text-shadow: 0 0 .35em #48fafa; } }
