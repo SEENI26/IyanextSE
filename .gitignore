@@ -43,3 +43,7 @@ next-env.d.ts
 # Private enquiry inbox
 /.inbox/
 /public/motion/vendor/
+
+# Local tooling
+.agents/
+skills-lock.json
