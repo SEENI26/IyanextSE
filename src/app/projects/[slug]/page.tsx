@@ -140,6 +140,17 @@ export default async function ProjectPage({
             )}
           </div>
           <aside aria-label="Project facts" className="lg:self-start">
+            {p.logo && (
+              <div className="mb-4 flex h-20 items-center justify-center rounded-panel border border-line bg-white p-4">
+                <Image
+                  src={p.logo}
+                  alt={`${p.name} logo`}
+                  width={240}
+                  height={80}
+                  className="max-h-full w-auto object-contain"
+                />
+              </div>
+            )}
             <dl className="divide-y divide-line overflow-hidden rounded-panel border border-line bg-ink-700/50">
               {facts.map(([k, v]) => (
                 <div key={k} className="px-6 py-4">

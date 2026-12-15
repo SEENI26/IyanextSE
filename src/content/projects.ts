@@ -25,6 +25,8 @@ export type Project = {
   /** Cover artwork key; replaced by a real screenshot once `image` is set. */
   cover: "gleedesks" | "nsk" | "almahdi";
   image?: string;
+  /** Client logo shown on the project detail page. */
+  logo?: string;
   featured: boolean;
 
   // Case study (optional, verified content only)
@@ -45,14 +47,24 @@ export const projects: Project[] = [
     slug: "gleedesks-ai",
     name: "GleeDesks AI",
     industry: "Education technology",
-    engagement: "Product work",
+    engagement: "Development & launch",
     summary:
-      "A product website and marketing materials that explain how GleeDesks AI helps schools manage daily operations.",
-    scope: ["Product website", "Positioning", "Marketing materials"],
+      "The product website for a school management platform used by private schools across Tamil Nadu, with ongoing digital marketing to reach school leadership.",
+    scope: ["Product website", "Digital marketing", "Content and positioning"],
     cover: "gleedesks",
     image: "/portfolio/gleedesks.webp",
+    logo: "/portfolio/logos/gleedesks.png",
     liveUrl: "https://www.gleedesks.com/",
     featured: true,
+    overview:
+      "GleeDesks is a school management platform used by private schools across Tamil Nadu, covering CBSE, State Board, Matriculation, Higher Secondary and ICSE. Admins, teachers, parents and transport drivers each have their own app. Modules cover attendance, fees, exams, the class timetable, transport with live bus tracking and an AI learning assistant. The parent app is free; schools pay per enrolled student.",
+    challenge:
+      "A product with many moving parts needs a site that explains each module in language a school principal recognises, without hiding what the software actually does. Marketing has to reach decision-makers across Tamil Nadu's 38 districts.",
+    workCompleted: [
+      "Product website explaining the platform and every module",
+      "Positioning and page content written for school decision-makers",
+      "Ongoing digital marketing to reach private schools across Tamil Nadu",
+    ],
   },
   {
     slug: "nsk-computer-zone",
@@ -60,22 +72,44 @@ export const projects: Project[] = [
     industry: "Retail",
     engagement: "Marketing & creative",
     summary:
-      "Social posts and promotional designs for custom gaming PCs and computer hardware.",
-    scope: ["Promotional creative", "Social content", "Digital presence"],
+      "Social content and brand presence for a Trichy computer retailer selling custom gaming PCs, laptops and components.",
+    scope: ["Social content and campaigns", "Promotional creative", "Brand touch-ups"],
     cover: "nsk",
     image: "/portfolio/nsk.webp",
+    logo: "/portfolio/logos/nsk.png",
     liveUrl: "https://nskcomputerzone.com/",
     featured: true,
+    overview:
+      "NSK Computer Zone Private Limited is a computer retailer at Dina Towers in Thillai Nagar, Tiruchirappalli, selling laptops, gaming PCs, workstations, components, accessories and server and networking gear. The shop also builds custom PCs, repairs laptops and desktops, and takes on office AMC and CCTV work. The company was established in 2022.",
+    challenge:
+      "A specialist shop in one city competing for buyers who increasingly compare and buy online. Social creative had to show the actual builds and products clearly, so the store's own work stood out rather than looking like any other stock-image computer ad.",
+    workCompleted: [
+      "Product-focused social posts for Instagram and Facebook",
+      "Promotional creative for custom PC builds and seasonal offers",
+      "Brand touch-ups across the store's digital surfaces",
+    ],
   },
   {
     slug: "al-mahdi-packing-company",
     name: "Al Mahdi Packing Company",
     industry: "Manufacturing",
     engagement: "Website concept",
-    summary: "A website concept that helps buyers explore packaging products and request a quote.",
-    scope: ["Site structure", "Visual mockup"],
+    summary:
+      "A website concept for a packing-machine supplier. Buyers compare sachet and pouch packing machines, see what each one is for, and request a quote over WhatsApp.",
+    scope: ["Site structure", "Visual mockup", "Content outline"],
     cover: "almahdi",
+    image: "/portfolio/almahdi.jpg",
+    logo: "/portfolio/logos/almahdi.png",
     featured: true,
+    overview:
+      "Al-Mahdi Packing Company supplies automatic packing machines for spices, powders, dry fruits, snacks and other dry goods. The range includes a sachet packing machine, a pouch packing machine and a done-for-you packing service.",
+    challenge:
+      "A buyer visiting the site often chooses between machines without knowing the trade. The concept has to make the difference between sachet and pouch packing obvious at a glance and give one primary way to get a quote.",
+    workCompleted: [
+      "Site structure covering the three products and a price-list route",
+      "Visual mockup in the brand's green and gold palette",
+      "Content outline that leads buyers to WhatsApp or a quote form",
+    ],
   },
 ];
 
