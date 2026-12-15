@@ -4,10 +4,10 @@
  * analytics, the client portal or payments go live, and have them reviewed
  * by a legal professional before launch.
  */
-export const LEGAL_UPDATED = "2026-12-13";
+export const LEGAL_UPDATED = "2026-12-15";
 
 export const privacyPolicy = `
-This policy explains what personal information IYANEXT collects through this website, why, and what you can ask us to do with it. IYANEXT is the independent practice of Seenivasan Iyappan ("I", "me").
+This policy explains what personal information IYANEXT collects through this website, why, and what you can ask us to do with it. IYANEXT is operated by Seenivasan Iyappan ("I", "me").
 
 ## What I collect
 
@@ -66,7 +66,7 @@ If this policy changes, the updated version will be posted on this page with a n
 `;
 
 export const termsOfUse = `
-These terms apply to your use of this website, operated by IYANEXT, the independent practice of Seenivasan Iyappan. By using the site you agree to them.
+These terms apply to your use of this website, operated by Seenivasan Iyappan under the name IYANEXT. By using the site you agree to them.
 
 ## Using the site
 

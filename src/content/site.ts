@@ -3,7 +3,7 @@ export const site = {
   name: "IYANEXT",
   tagline: "Innovate Today. Lead Tomorrow.",
   founder: "Seenivasan Iyappan",
-  title: "Independent Developer & Digital Solutions Specialist",
+  title: "Founder & Software Developer",
   description:
     "IYANEXT builds websites, custom software and AI agents for businesses in India and worldwide. Explore projects, compare services and request a quote.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://iyanext.com",

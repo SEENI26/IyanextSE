@@ -18,7 +18,7 @@ export function Insights() {
             id="insights-title"
             kicker="Insights"
             title="Practical guides for business owners"
-            lede="Practical notes on websites, automation and software quality, written for business owners and developers."
+            lede="Compare development options, plan an automation project and decide what to test before launch."
             action={
               <ButtonLink href="/blog" variant="outline">
                 Explore all articles

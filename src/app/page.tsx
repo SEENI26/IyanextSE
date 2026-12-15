@@ -52,9 +52,9 @@ export default function HomePage() {
     <>
       <StructuredData />
       <Hero />
+      <Services />
       <SelectedWork />
       <AboutPreview />
-      <Services />
       <Process />
       <Experience />
       <Insights />

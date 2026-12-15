@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About the Developer",
+  title: "About IYANEXT",
   description: "Learn how IYANEXT helps businesses plan, build and maintain websites, custom software and automated workflows.",
   path: "/about",
 });
@@ -80,10 +80,10 @@ export default function AboutPage() {
       />
       <PageHeader
         crumbs={[{ label: "About", href: "/about" }]}
-        kicker="About me"
+        kicker="About IYANEXT"
         title={
           <>
-            A hands-on partner for your next <span className="text-teal">digital project.</span>
+            Software built around <span className="text-teal">how you work.</span>
           </>
         }
       />
@@ -118,7 +118,7 @@ export default function AboutPage() {
                 {[
                   ["Name", site.founder],
                   ["Role", site.title],
-                  ["Practice", `${site.name}, independent`],
+                  ["Studio", site.name],
                   ["Works with", "Businesses in India and worldwide"],
                   ...(site.contact.location ? [["Based in", site.contact.location]] : []),
                 ].map(([k, v]) => (
@@ -138,7 +138,7 @@ export default function AboutPage() {
       <section aria-labelledby="approach-title" className="py-20 md:py-28">
         <div className="container-site">
           <h2 id="approach-title" className="text-[2.1rem] leading-tight font-semibold sm:text-[2.6rem]">
-            How I work
+            Project principles
           </h2>
           <ul className="mt-10 grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-2">
             {about.approach.map((a) => (
@@ -149,7 +149,7 @@ export default function AboutPage() {
             ))}
           </ul>
 
-          <h2 className="mt-20 text-[1.6rem] font-semibold">What I work on</h2>
+          <h2 className="mt-20 text-[1.6rem] font-semibold">Capabilities</h2>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <li key={s.id}>

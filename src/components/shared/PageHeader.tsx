@@ -27,10 +27,9 @@ export function PageHeader({
 }) {
   const trail = [{ label: "Home", href: "/" }, ...crumbs];
   return (
-    <header className="relative isolate overflow-hidden border-b border-line">
+    <header className="page-intro relative isolate overflow-hidden border-b border-line">
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid opacity-50 [mask-image:radial-gradient(ellipse_70%_90%_at_30%_0%,black,transparent)]" />
-      <div aria-hidden="true" className="absolute -top-24 -right-10 -z-10 h-80 w-40 skew-x-[-28deg] bg-gradient-to-b from-teal/20 to-transparent" />
-      <div aria-hidden="true" className="absolute -top-24 right-28 -z-10 h-64 w-10 skew-x-[-28deg] bg-gradient-to-b from-green/20 to-transparent" />
+      <div className="page-orbits" aria-hidden="true" />
       <JsonLd
         data={{
           "@context": "https://schema.org",

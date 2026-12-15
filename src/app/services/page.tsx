@@ -1,3 +1,4 @@
+import { ServicePreview } from "./ServicePreview";
 import { Check } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { CtaBand } from "@/components/shared/CtaBand";
@@ -46,7 +47,7 @@ export default function ServicesPage() {
         kicker="Services"
         title={
           <>
-            Websites, marketing and <span className="text-teal">business software.</span>
+            Explore services <span className="text-teal">in action.</span>
           </>
         }
         lede="Connect your marketing campaigns to WhatsApp, track leads in a CRM and turn approved quotes into invoices. Choose individual services or build a connected system."
@@ -74,9 +75,9 @@ export default function ServicesPage() {
             key={s.id}
             id={s.id}
             aria-labelledby={`${s.id}-title`}
-            className={`grid gap-10 py-16 md:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 ${i > 0 ? "border-t border-line" : ""}`}
+            className={`grid gap-7 py-12 md:py-16 lg:grid-cols-2 lg:items-center lg:gap-16 ${i > 0 ? "border-t border-line" : ""}`}
           >
-            <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="min-w-0">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-card border border-line bg-ink-700 text-teal">
                 <ServiceIcon name={s.id} className="h-7 w-7" />
               </span>
@@ -84,16 +85,10 @@ export default function ServicesPage() {
                 {s.title}
               </h2>
               <p className="mt-4 max-w-md text-[1.05rem] leading-relaxed">{s.intro}</p>
-              <ul aria-label={`Tools for ${s.title}`} className="mt-6 flex flex-wrap gap-2">
-                {s.tools.map((t) => (
-                  <li key={t} className="rounded-chip border border-line px-2.5 py-1 text-[0.8rem] text-mist">
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <ServicePreview id={s.id} />
             </div>
 
-            <div className="grid gap-px overflow-hidden rounded-panel border border-line bg-line sm:grid-cols-[1.3fr_1fr]">
+            <div className="grid self-center gap-px overflow-hidden rounded-panel border border-line bg-line">
               <div className="bg-ink-800 p-7">
                 <h3 className="text-[1.05rem] font-semibold">What&rsquo;s included</h3>
                 <ul className="mt-5 space-y-3.5">

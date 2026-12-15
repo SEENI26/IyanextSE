@@ -10,7 +10,6 @@ export type ServiceDetail = {
   intro: string;
   includes: string[];
   goodFor: string[];
-  tools: string[];
 };
 
 export const serviceDetails: ServiceDetail[] = [
@@ -24,10 +23,9 @@ export const serviceDetails: ServiceDetail[] = [
       "E-commerce storefronts and product catalogues",
       "Responsive web applications with user accounts",
       "Content management so your team can update pages",
-      "Technical SEO foundations: metadata, sitemaps, structured data, speed",
+      "Search-friendly pages with clear titles and fast load times",
     ],
     goodFor: ["Businesses launching or replacing a website", "Startups needing a credible first web presence", "Teams that want to edit content themselves"],
-    tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PHP"],
   },
   {
     id: "whatsapp",
@@ -41,7 +39,6 @@ export const serviceDetails: ServiceDetail[] = [
       "CRM links that keep conversations alongside customer records",
     ],
     goodFor: ["Shops taking orders through WhatsApp", "Teams sharing a business number", "Service providers managing appointment requests"],
-    tools: ["WhatsApp Business Platform", "CRM integration", "Message templates"],
   },
   {
     id: "crm",
@@ -55,7 +52,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Reports by lead source, sales stage and conversion outcome",
     ],
     goodFor: ["Sales teams managing leads in spreadsheets", "Businesses following up on quotes", "Managers tracking sales across multiple channels"],
-    tools: ["AI summaries", "Sales dashboards", "Workflow automation"],
   },
   {
     id: "billing",
@@ -69,7 +65,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Staff permissions, daily sales reports and spreadsheet exports",
     ],
     goodFor: ["Retailers managing stock and sales", "Wholesalers offering customer-specific pricing", "Service teams billing by project milestone"],
-    tools: ["PDF invoices", "Inventory tracking", "Payment reports"],
   },
   {
     id: "software",
@@ -84,7 +79,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Database design and migration",
     ],
     goodFor: ["Teams outgrowing spreadsheets", "Businesses with a process no off-the-shelf tool fits", "Products that need a reliable backend"],
-    tools: ["Python", "FastAPI", "Java", "MySQL", "PostgreSQL"],
   },
   {
     id: "automation",
@@ -99,7 +93,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Human review steps for anything sensitive",
     ],
     goodFor: ["Small teams losing hours to copy-and-paste work", "Businesses with many incoming enquiries", "Anyone exploring AI with a clear, measurable first use"],
-    tools: ["n8n", "OpenAI API", "Claude", "Ollama", "Python"],
   },
   {
     id: "growth",
@@ -115,7 +108,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Google Business Profile setup and upkeep",
     ],
     goodFor: ["Local businesses wanting more enquiries", "Retailers promoting products and offers", "New brands building an online presence"],
-    tools: ["Google Search Console", "Meta Ads Manager", "Google Business Profile"],
   },
   {
     id: "qa",
@@ -130,7 +122,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Framework setup with Java and TestNG, ready for CI",
     ],
     goodFor: ["Teams shipping often without automated tests", "Products with critical user journeys", "Developers who want a maintainable test framework"],
-    tools: ["Selenium", "TestNG", "Java", "Playwright", "Cucumber", "Postman", "Rest-Assured"],
   },
   {
     id: "ui",
@@ -145,7 +136,6 @@ export const serviceDetails: ServiceDetail[] = [
       "Accessibility and usability reviews",
     ],
     goodFor: ["Products that feel cluttered or confusing", "Campaigns needing a focused landing page", "Teams wanting a consistent look across screens"],
-    tools: ["Figma", "Tailwind CSS", "React"],
   },
 ];
 

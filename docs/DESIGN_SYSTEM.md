@@ -2,7 +2,7 @@
 
 ## 1. Direction
 
-Use the eagle logo on white with navy headings. Reserve the italic accent for the second line of the homepage headline.
+Use the eagle logo on white with navy headings. Use the teal-to-blue text accent for AI automation. The homepage pairs a three-line headline with an interactive particle eagle on a light background.
 
 ## 2. Colour
 
@@ -14,8 +14,8 @@ Manrope and Newsreader Italic are variable fonts hosted in `src/app/fonts` with 
 
 | Role | Family | Weight | Size | Tracking |
 |---|---|---|---|---|
-| Hero | Manrope | 700 | 2.25–5rem | −0.049em |
-| Hero accent | Newsreader Italic | 465 | 1.16em | −0.034em |
+| Hero | Manrope | 730 | 2–5.45rem | −0.067em |
+| Hero accent | Manrope | 730 | 1em | −0.067em |
 | Section title | Manrope | 600 | 2.1–2.9rem | −0.03em |
 | Body | Manrope | 400 | 1–1.25rem | 0 |
 | Button | Manrope | 600 | 0.92–0.98rem | −0.005em |
@@ -45,7 +45,7 @@ Manrope and Newsreader Italic are variable fonts hosted in `src/app/fonts` with 
 
 ## 6. Motion
 
-The two headline lines rise into view. The agent floats and blinks unless the visitor requests reduced motion. Section reveals use the shared Reveal component and the brand easing curve.
+Three headline lines rise into view. The canvas animation stops when settled or offscreen and stays static with reduced motion. The agent floats and blinks unless the visitor requests reduced motion. Section reveals use the shared Reveal component and the brand easing curve.
 
 ## 7. Accessibility checklist
 
@@ -61,3 +61,7 @@ The two headline lines rise into view. The agent floats and blinks unless the vi
 - Projects carry an `engagement` label (Product work, Marketing & creative, Website concept, Proposal, Development & launch). Never upgrade it.
 - Articles without a publish date show **Coming soon**, not a made-up date.
 - Contact channels and the Experience section render only when real data is present (`content/site.ts`, `content/home.ts`).
+
+## Interactive details
+
+The homepage and portfolio use original CSS treatments inspired by [React Bits](https://github.com/DavidHDev/react-bits) DotGrid, GradientText and TiltedCard. The agent gaze, dot highlight and card tilt share SpotlightTracker and only track fine pointers with motion enabled. The agent selector uses the Animate UI ease.out curve and keeps the selected state visible with reduced motion.

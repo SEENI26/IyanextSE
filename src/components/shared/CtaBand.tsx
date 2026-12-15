@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 /** Closing call to action used at the foot of inner pages. */
 export function CtaBand({
   title = "Have a project in mind?",
-  body = "Tell me what you're planning. You'll get a clear reply about scope, approach and next steps.",
+  body = "Share your project goals. You'll get a clear reply about scope, approach and next steps.",
   action = "Start a project",
   href = "/contact",
 }: {

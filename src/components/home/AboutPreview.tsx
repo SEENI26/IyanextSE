@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { site } from "@/content/site";
 import { about } from "@/content/about";
 
 export function AboutPreview() {
@@ -14,16 +13,16 @@ export function AboutPreview() {
       <div className="container-site relative grid gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
         <Reveal>
           <p className="kicker">
-            About me
+            About IYANEXT
           </p>
           <h2 id="about-title" className="mt-4 text-[2.1rem] leading-[1.08] font-semibold sm:text-[2.6rem] lg:text-[2.9rem]">
-            Work directly with <span className="text-teal">your developer.</span>
+            Which tasks should <span className="text-teal">stay human?</span>
           </h2>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed">
-            I&rsquo;m {site.founder}, the developer behind IYANEXT. I work with businesses in India and abroad, from the first conversation through launch.
+            An AI agent can answer a delivery question in seconds. A refund outside your policy needs someone who can make a decision.
           </p>
           <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed">
-            Show me how you handle a typical order or enquiry. We’ll use that example to decide what to build, what to automate and what to keep in your team’s hands.
+            IYANEXT designs the handoff between the two. Your team gets the conversation, order details and reason for review in one place.
           </p>
           <ButtonLink href="/about" variant="outline" className="mt-8">
             About IYANEXT
@@ -34,7 +33,7 @@ export function AboutPreview() {
         <div aria-hidden="true" className="hidden w-px bg-line lg:block" />
 
         <Reveal delay={0.1}>
-          <h3 className="text-[0.95rem] font-semibold text-paper">How I work</h3>
+          <h3 className="text-[0.95rem] font-semibold text-paper">Design principles</h3>
           <dl className="mt-6 divide-y divide-line border-y border-line">
             {about.approach.slice(0, 3).map((a) => (
               <div key={a.title} className="py-6">

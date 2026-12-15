@@ -23,7 +23,7 @@ export const contactSchema = z.object({
   description: z
     .string({ error: "Describe your project in at least 30 characters." })
     .trim()
-    .min(30, "Tell me a little more: at least 30 characters about the project.")
+    .min(30, "Describe the project in at least 30 characters.")
     .max(4000, "Keep the description under 4,000 characters."),
   consent: z.literal(true, { error: "Confirm you agree to be contacted about this enquiry." }),
   /** Honeypot: real users never see or fill this. */

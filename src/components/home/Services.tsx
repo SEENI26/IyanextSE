@@ -1,3 +1,4 @@
+import { HeroIllustration } from "@/components/illustrations/HeroIllustration";
 import { OrderDemo } from "./OrderDemo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,15 +11,16 @@ export function Services() {
     <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] pb-16 md:pb-24">
       <OrderDemo />
       <div className="container-site grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <div className="self-start lg:sticky lg:top-32">
+        <div className="self-start min-w-0">
           <p className="kicker">All services</p>
           <h2 id="services-title" className="mt-5 text-[clamp(2.4rem,4vw,4rem)] leading-[1.05] font-semibold tracking-[-.055em]">
-            What does your <em className="block font-(family-name:--font-newsreader) text-[1.1em] font-medium text-teal">business need?</em>
+            Technology for <em className="block not-italic font-bold text-teal">your operations.</em>
           </h2>
-          <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Choose a single service or bring several together around the way your team works.</p>
+          <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Choose a service to review scope and examples. Try the assistant below for support, sales and booking scenarios.</p>
           <Link href="/services" className="mt-7 inline-flex items-center gap-2 border-b border-teal pb-1 font-semibold text-teal hover:text-paper">
             Compare all services <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
+          <HeroIllustration />
         </div>
         <ul className="divide-y divide-line border-y border-line">
           {services.map((s) => (

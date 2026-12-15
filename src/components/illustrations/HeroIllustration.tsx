@@ -32,7 +32,7 @@ export function HeroIllustration() {
   const [selected, select] = useState(0);
   const example = examples[selected];
   return (
-    <section className={styles.agent} aria-labelledby="agent-title">
+    <section data-agent className={styles.agent} aria-labelledby="agent-title">
       <h2 id="agent-title">Build an AI agent<br /><em>for your business.</em></h2>
       <div className={styles.scene}>
         <Assistant />

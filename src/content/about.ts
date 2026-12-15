@@ -11,8 +11,8 @@ export const about = {
   portrait: null as string | null,
 
   intro: [
-    "I'm Seenivasan Iyappan, an independent developer and digital solutions specialist focused on building practical, reliable and growth-oriented digital products for businesses in India and worldwide.",
-    "IYANEXT is my independent practice. I work across websites, custom software, AI and business automation, digital marketing and software testing, so one person can take a project from idea to launch and keep it working afterwards.",
+    "IYANEXT builds websites, business software and AI tools for businesses in India and worldwide. Each project starts with a task a customer or employee needs to complete.",
+    "For a retailer, that might mean turning a WhatsApp chat into a quote. For a service business, it could mean giving customers a way to book a visit and get a reminder without waiting for a call.",
   ],
 
   /** Technical background: add verified details. */
@@ -23,16 +23,16 @@ export const about = {
 
   approach: [
     {
-      title: "One person, start to finish",
-      body: "You work directly with the person who plans, designs, builds and tests your project. No hand-offs, no account managers.",
+      title: "Start with a real example",
+      body: "Walk through a recent enquiry or order. Identify where details get lost, where people wait and which steps need approval.",
     },
     {
-      title: "Development and QA together",
-      body: "Quality checks are part of the build, not an afterthought. Features are tested before you see them.",
+      title: "Test the exceptions",
+      body: "Check what happens when a payment fails, an order changes or a customer sends the same request twice.",
     },
     {
-      title: "Built for the business, not the portfolio",
-      body: "Every decision is weighed against what helps your customers and your team. Practical and reliable beats clever.",
+      title: "Keep people in control",
+      body: "Let software handle routine updates. Route exceptions, discounts and sensitive replies to the right person for review.",
     },
     {
       title: "Clear communication",

@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Contact & Project Enquiries",
-  description: "Start a project with IYANEXT. Tell me about your website, software, automation or marketing idea and get a direct reply.",
+  description: "Start a project with IYANEXT. Describe your website, software, automation or marketing idea and get a direct reply.",
   path: "/contact",
 });
 
@@ -20,10 +20,10 @@ export default function ContactPage() {
         titleId="contact-title"
         title={
           <>
-            Have an idea? Let&rsquo;s build something <span className="text-teal">meaningful.</span>
+            What would you like to <span className="text-teal">build?</span>
           </>
         }
-        lede="Tell me about your project. Let's discuss how technology can help your business."
+        lede="Describe your goal, who will use it and any tools it needs to work with. A rough idea is enough to start."
       />
       <Contact variant="page" />
     </>

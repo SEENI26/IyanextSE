@@ -29,7 +29,7 @@ export default function ProjectsPage() {
         crumbs={[{ label: "Projects", href: "/projects" }]}
         kicker="Portfolio"
         title="Selected work"
-        lede="A closer look at ideas turned into digital experiences. Every project is labelled with the type of work I did, so you know exactly what each one shows."
+        lede="Explore product work, marketing campaigns and website concepts across education, retail and manufacturing."
       />
       <section aria-label="Project list" className="py-14 md:py-20">
         <div className="container-site">
