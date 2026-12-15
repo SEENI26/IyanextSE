@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SpotlightTracker } from "@/components/ui/SpotlightTracker";
+import { WebMcp } from "@/components/shared/WebMcp";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <Navbar />
         <SpotlightTracker />
+        <WebMcp />
         <main id="main" className="flex-1">
           {children}
         </main>
