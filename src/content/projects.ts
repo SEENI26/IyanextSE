@@ -60,7 +60,7 @@ export const projects: Project[] = [
     industry: "Retail",
     engagement: "Marketing & creative",
     summary:
-      "Social posts and promotional designs showcasing custom gaming PCs and computer hardware.",
+      "Social posts and promotional designs for custom gaming PCs and computer hardware.",
     scope: ["Promotional creative", "Social content", "Digital presence"],
     cover: "nsk",
     image: "/portfolio/nsk.webp",

@@ -49,12 +49,12 @@ function channels() {
 
 const nextSteps = [
   {
-    title: "I read your enquiry",
-    body: "Every message is read personally, not sorted by a bot.",
+    title: "Project review",
+    body: "I read your enquiry, your goals and the tools you already use.",
   },
   {
-    title: "You get a reply by email",
-    body: "With any questions needed to understand the project properly.",
+    title: "A reply by email",
+    body: "With any questions I need answered before we talk.",
   },
   {
     title: "A short discovery call",
@@ -99,12 +99,11 @@ export function Contact({
                 id="contact-title"
                 className="mt-4 text-[2.2rem] leading-[1.05] font-semibold sm:text-[2.8rem] lg:text-[3.2rem]"
               >
-                Have an idea? Let&rsquo;s build something{" "}
-                <span className="text-teal">meaningful.</span>
+                What would you like to{" "}
+                <span className="text-teal">build?</span>
               </h2>
               <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed">
-                Tell me about your project. Let&rsquo;s discuss how technology
-                can help your business.
+                Describe the task you want to simplify or the product you want to launch.
               </p>
             </>
           )}
@@ -166,8 +165,7 @@ export function Contact({
             </ul>
           ) : (
             <p className="mt-10 border-l-2 border-teal/60 pl-4 text-[0.95rem] leading-relaxed">
-              The form is the quickest way to reach me. Share as much as you
-              know; rough ideas are fine.
+              You can start with a rough idea. Include a deadline or budget if you have one.
             </p>
           )}
 
