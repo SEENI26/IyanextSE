@@ -28,7 +28,7 @@ function Field({
   className?: string;
 }) {
   return (
-    <div className={className}>
+    <div className={className} data-field={id}>
       <label htmlFor={id} className="text-[0.88rem] font-medium text-paper">
         {label}
         {optional && <span className="ml-1.5 font-normal text-fog">(optional)</span>}
@@ -96,6 +96,15 @@ export function ContactForm() {
     setErrors((prev) => ({ ...prev, [name]: res.errors[name] }));
   }
 
+  function shake(el: HTMLElement | null) {
+    if (!el) return;
+    el.removeAttribute("data-shake");
+    // Force reflow so the animation re-plays if the user submits twice.
+    void el.offsetWidth;
+    el.setAttribute("data-shake", "on");
+    el.addEventListener("animationend", () => el.removeAttribute("data-shake"), { once: true });
+  }
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -103,7 +112,9 @@ export function ContactForm() {
     setErrors(res.errors);
     if (!res.ok) {
       const first = Object.keys(res.errors)[0];
-      form.querySelector<HTMLElement>(first === "service" ? "#cf-service" : `[name="${first}"]`)?.focus();
+      const target = form.querySelector<HTMLElement>(first === "service" ? "#cf-service" : `[name="${first}"]`);
+      target?.focus();
+      shake(target?.closest<HTMLElement>("[data-field]") ?? target);
       return;
     }
     setStatus({ kind: "sending" });
@@ -142,7 +153,7 @@ export function ContactForm() {
         <CheckCircle2 aria-hidden="true" className="h-9 w-9 text-teal" />
         <h3 className="text-[1.5rem] font-semibold">Enquiry sent</h3>
         <p className="max-w-md leading-relaxed">
-          Thanks for the details. I&rsquo;ll read through your project and reply to the email address you gave.
+          Thanks for the details. Look for a reply at the email address you provided.
         </p>
         <Button variant="outline" onClick={() => setStatus({ kind: "idle" })}>
           Send another enquiry
@@ -187,14 +198,18 @@ export function ContactForm() {
         <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6">
-        <label className="flex items-start gap-3 text-[0.9rem] leading-relaxed">
+      <div className="mt-6" data-field="cf-consent">
+        <label
+          className={`flex items-start gap-3 rounded-control text-[0.9rem] leading-relaxed transition-colors ${
+            errors.consent ? "bg-danger/5 px-3 py-2 ring-1 ring-danger/50" : ""
+          }`}
+        >
           <input
             type="checkbox"
             name="consent"
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? "cf-consent-error" : "cf-privacy"}
-            className="mt-1 h-4 w-4 shrink-0 accent-teal"
+            className={`mt-1 h-4 w-4 shrink-0 accent-teal ${errors.consent ? "outline outline-2 outline-offset-2 outline-danger/70" : ""}`}
           />
           <span>I agree to be contacted about this enquiry.</span>
         </label>

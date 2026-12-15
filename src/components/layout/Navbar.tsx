@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, ArrowUpRight, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
@@ -81,33 +80,27 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
         {item.label}
         <ChevronDown aria-hidden="true" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={menuId}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.16 }}
-            className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3"
-          >
-            <ul className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-ink-700/95 p-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md">
-              {item.children!.map((child) => (
-                <li key={child.label}>
-                  <Link
-                    href={child.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-control px-3 py-2.5 transition-colors hover:bg-ink-600 focus-visible:bg-ink-600"
-                  >
-                    <span className="block text-[0.92rem] font-medium text-paper">{child.label}</span>
-                    {child.description && <span className="mt-0.5 block text-[0.8rem] text-fog">{child.description}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        id={menuId}
+        aria-hidden={!open}
+        data-open={open}
+        className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3 origin-top transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=false]:pointer-events-none data-[open=false]:-translate-y-1 data-[open=false]:opacity-0 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+      >
+        <ul className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-ink-700/95 p-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md">
+          {item.children!.map((child) => (
+            <li key={child.label}>
+              <Link
+                href={child.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-control px-3 py-2.5 transition-colors hover:bg-ink-600 focus-visible:bg-ink-600"
+              >
+                <span className="block text-[0.92rem] font-medium text-paper">{child.label}</span>
+                {child.description && <span className="mt-0.5 block text-[0.8rem] text-fog">{child.description}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }
@@ -187,49 +180,43 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "calc(100dvh - 4.5rem)" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
-            className="overflow-y-auto border-t border-line bg-ink-800 lg:hidden"
-          >
-            <ul className="container-site flex flex-col py-6">
-              {navigation.map((item) => (
-                <li key={item.label} className="border-b border-line/60">
-                  <Link
-                    href={item.href}
-                    onClick={closeMobile}
-                    className="flex items-center py-3.5 font-[family-name:var(--font-newsreader)] text-[1.75rem] leading-[1.2] font-medium tracking-[-0.02em] text-paper italic hover:text-teal sm:text-[1.875rem]"
-                  >
-                    {item.label}
-                  </Link>
-                  {item.children && (
-                    <ul className="-mt-1 grid grid-cols-1 gap-1 pb-4 sm:grid-cols-2">
-                      {item.children.map((c) => (
-                        <li key={c.label}>
-                          <Link href={c.href} onClick={closeMobile} className="block py-2 font-sans text-[0.9375rem] leading-6 font-[550] text-mist hover:text-teal sm:text-base">
-                            {c.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-              <li className="pt-8">
-                <ButtonLink href="/contact" onClick={closeMobile} size="lg" className="w-full">
-                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                  Let&rsquo;s talk
-                </ButtonLink>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        id="mobile-nav"
+        aria-hidden={!mobileOpen}
+        data-open={mobileOpen}
+        className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] origin-top overflow-y-auto border-t border-line bg-ink-800 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] data-[open=false]:pointer-events-none data-[open=false]:-translate-y-2 data-[open=false]:opacity-0 data-[open=true]:translate-y-0 data-[open=true]:opacity-100 lg:hidden"
+      >
+        <ul className="container-site flex flex-col py-6">
+          {navigation.map((item) => (
+            <li key={item.label} className="border-b border-line/60">
+              <Link
+                href={item.href}
+                onClick={closeMobile}
+                className="flex items-center py-3.5 font-[family-name:var(--font-newsreader)] text-[1.75rem] leading-[1.2] font-medium tracking-[-0.02em] text-paper italic hover:text-teal sm:text-[1.875rem]"
+              >
+                {item.label}
+              </Link>
+              {item.children && (
+                <ul className="-mt-1 grid grid-cols-1 gap-1 pb-4 sm:grid-cols-2">
+                  {item.children.map((c) => (
+                    <li key={c.label}>
+                      <Link href={c.href} onClick={closeMobile} className="block py-2 font-sans text-[0.9375rem] leading-6 font-[550] text-mist hover:text-teal sm:text-base">
+                        {c.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+          <li className="pt-8">
+            <ButtonLink href="/contact" onClick={closeMobile} size="lg" className="w-full">
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              Let&rsquo;s talk
+            </ButtonLink>
+          </li>
+        </ul>
+      </div>
     </header>
   );
 }

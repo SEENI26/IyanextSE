@@ -3,10 +3,30 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
+import { rateLimit, sweepExpired } from "@/lib/rate-limit";
 
 const MAX_BYTES = 32 * 1024;
+/** Per-IP cap: 5 enquiries per 10 minutes. */
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+
+function clientKey(request: Request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  const first = forwarded?.split(",")[0]?.trim();
+  return first || request.headers.get("x-real-ip") || "unknown";
+}
 
 export async function POST(request: Request) {
+  sweepExpired();
+  const limit = rateLimit(clientKey(request), RATE_LIMIT, RATE_WINDOW_MS);
+  if (!limit.ok) {
+    const retryAfter = Math.ceil((limit.resetAt - Date.now()) / 1000);
+    return NextResponse.json(
+      { message: "Too many enquiries from this address. Please try again later." },
+      { status: 429, headers: { "Retry-After": String(retryAfter) } },
+    );
+  }
+
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     return NextResponse.json({ message: "Please send JSON." }, { status: 415 });
   }
