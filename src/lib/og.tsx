@@ -10,7 +10,7 @@ const LOGO_DATA_URI = `data:image/png;base64,${readFileSync(
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /**
- * Branded 1200×630 social preview: dark ink background, angled brand planes,
+ * Branded 1200×630 social preview: light background, angled brand planes,
  * the official logo, a label and a large title. Uses the default OG font so builds
  * never depend on a network font download.
  */

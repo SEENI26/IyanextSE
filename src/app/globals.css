@@ -389,11 +389,9 @@ p {
      so the edge itself can stay quiet. Applied to every bordered card/panel below. */
   .surface,
   :where(.rounded-card, .rounded-panel).border:not(.border-dashed) {
-    background-image: linear-gradient(180deg, color-mix(in oklab, white 3.5%, transparent), transparent 55%);
     box-shadow:
-      inset 0 1px 0 color-mix(in oklab, white 6%, transparent),
-      0 1px 2px rgb(0 0 0 / 0.3),
-      0 24px 48px -28px rgb(0 0 0 / 0.75);
+      0 1px 2px rgb(7 30 59 / 0.06),
+      0 18px 40px -24px rgb(7 30 59 / 0.18);
   }
 }
 
