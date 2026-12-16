@@ -1,12 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { CtaBand } from "@/components/shared/CtaBand";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { LogoMark } from "@/components/brand/Logo";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { Experience } from "@/components/home/Experience";
+import { FounderStory } from "@/components/about/FounderStory";
 import { about } from "@/content/about";
 import { services } from "@/content/home";
 import { site } from "@/content/site";
@@ -53,20 +51,6 @@ function BrandMeaning() {
   );
 }
 
-function StoryBlock({ title, paragraphs }: { title: string; paragraphs: string[] }) {
-  if (paragraphs.length === 0) return null;
-  return (
-    <div>
-      <h2 className="text-[1.6rem] font-semibold">{title}</h2>
-      <div className="mt-4 space-y-4 text-[1.05rem] leading-relaxed">
-        {paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function AboutPage() {
   return (
     <>
@@ -78,60 +62,8 @@ export default function AboutPage() {
           mainEntity: { "@id": `${site.url}/#person` },
         }}
       />
-      <PageHeader
-        crumbs={[{ label: "About", href: "/about" }]}
-        kicker="About IYANEXT"
-        title={
-          <>
-            Software built around <span className="text-teal">how you work.</span>
-          </>
-        }
-      />
 
-      <section aria-label="Introduction" className="py-16 md:py-24">
-        <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
-          <div className="space-y-12">
-            <div className="space-y-5 text-[1.12rem] leading-relaxed">
-              {about.intro.map((p, i) => (
-                <p key={p} className={i === 0 ? "text-[1.25rem] text-paper" : undefined}>
-                  {p}
-                </p>
-              ))}
-            </div>
-            <StoryBlock title="Technical background" paragraphs={about.background} />
-            <StoryBlock title="How IYANEXT started" paragraphs={about.journey} />
-          </div>
-
-          <aside aria-label={`${site.founder} at a glance`} className="lg:sticky lg:top-28 lg:self-start">
-            <div className="overflow-hidden rounded-panel border border-line bg-ink-700/60">
-              <div className="relative aspect-[4/3] border-b border-line">
-                {about.portrait ? (
-                  <Image src={about.portrait} alt={`Portrait of ${site.founder}`} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" priority />
-                ) : (
-                  <div aria-hidden="true" className="flex h-full items-center justify-center bg-[linear-gradient(135deg,#123241,#0F2430)]">
-                    <div className="absolute inset-0 bg-grid opacity-40" />
-                    <LogoMark className="relative h-24 w-24" />
-                  </div>
-                )}
-              </div>
-              <dl className="divide-y divide-line">
-                {[
-                  ["Name", site.founder],
-                  ["Role", site.title],
-                  ["Studio", site.name],
-                  ["Works with", "Businesses in India and worldwide"],
-                  ...(site.contact.location ? [["Based in", site.contact.location]] : []),
-                ].map(([k, v]) => (
-                  <div key={k} className="grid grid-cols-[7rem_1fr] gap-4 px-6 py-4 text-[0.95rem]">
-                    <dt className="text-fog">{k}</dt>
-                    <dd className="text-paper">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </aside>
-        </div>
-      </section>
+      <FounderStory />
 
       <BrandMeaning />
 
@@ -170,7 +102,6 @@ export default function AboutPage() {
       </section>
 
       <Experience />
-      <CtaBand title="Let's talk about your project" />
     </>
   );
 }

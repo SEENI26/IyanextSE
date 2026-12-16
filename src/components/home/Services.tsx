@@ -1,5 +1,4 @@
 import { HeroIllustration } from "@/components/illustrations/HeroIllustration";
-import { OrderDemo } from "./OrderDemo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,8 +7,7 @@ import { services } from "@/content/home";
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] pb-16 md:pb-24">
-      <OrderDemo />
+    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] pb-16 md:pb-24 pt-16 md:pt-24">
       <div className="container-site grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="self-start min-w-0">
           <p className="kicker">All services</p>
