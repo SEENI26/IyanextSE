@@ -4,11 +4,11 @@ import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { formatDate, type PostWithMeta } from "@/lib/blog";
 
 const art: Record<PostWithMeta["art"], { bg: string; icon: "web" | "automation" | "qa" | "growth" | "software" }> = {
-  web: { bg: "bg-[linear-gradient(135deg,#123241,#0F2430)]", icon: "web" },
-  automation: { bg: "bg-[linear-gradient(135deg,#13362F,#0F2430)]", icon: "automation" },
-  qa: { bg: "bg-[linear-gradient(135deg,#1A2E3E,#0F2430)]", icon: "qa" },
-  growth: { bg: "bg-[linear-gradient(135deg,#1C3A2C,#0F2430)]", icon: "growth" },
-  software: { bg: "bg-[linear-gradient(135deg,#182C40,#0F2430)]", icon: "software" },
+  web: { bg: "bg-[radial-gradient(80%_90%_at_100%_0%,rgb(46_230_201/0.28),transparent_70%),linear-gradient(135deg,#0c1424,#060b16)]", icon: "web" },
+  automation: { bg: "bg-[radial-gradient(80%_90%_at_100%_0%,rgb(175_35_222/0.3),transparent_70%),linear-gradient(135deg,#0c1424,#060b16)]", icon: "automation" },
+  qa: { bg: "bg-[radial-gradient(80%_90%_at_100%_0%,rgb(47_67_183/0.42),transparent_70%),linear-gradient(135deg,#0c1424,#060b16)]", icon: "qa" },
+  growth: { bg: "bg-[radial-gradient(80%_90%_at_0%_100%,rgb(46_230_201/0.26),transparent_70%),linear-gradient(135deg,#0c1424,#060b16)]", icon: "growth" },
+  software: { bg: "bg-[radial-gradient(80%_90%_at_0%_0%,rgb(79_90_230/0.36),transparent_70%),linear-gradient(135deg,#0c1424,#060b16)]", icon: "software" },
 };
 
 export function ArticleArt({ kind, large = false }: { kind: PostWithMeta["art"]; large?: boolean }) {

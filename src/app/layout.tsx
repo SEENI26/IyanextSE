@@ -13,6 +13,13 @@ const manrope = localFont({
   weight: "200 800",
   display: "swap",
 });
+// Cabinet Grotesk (Fontshare, ITF Free Font License) for display type.
+const cabinet = localFont({
+  src: "./fonts/Cabinet.woff2",
+  variable: "--font-cabinet",
+  weight: "100 900",
+  display: "swap",
+});
 const newsreader = localFont({
   src: "./fonts/Newsreader-Italic.ttf",
   variable: "--font-newsreader",
@@ -51,13 +58,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f7f8fa",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${newsreader.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${manrope.variable} ${cabinet.variable} ${newsreader.variable} antialiased`} suppressHydrationWarning>
       <head>
         {/* Marks JS as available so scroll reveals may hide content; without JS everything stays visible. */}
         {/* Failsafe: if the app never hydrates (blocked script, slow network), drop .js after 4s so nothing stays hidden. */}

@@ -92,7 +92,7 @@ export function ServiceSelect({ value, onChange, error }: Props) {
         onClick={() => open ? setOpen(false) : show(Math.max(0, selected))}
         onKeyDown={handleKey}
         onBlur={() => setOpen(false)}
-        className={`flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 rounded-control border bg-white px-4 py-3 text-left text-base leading-6 transition-colors hover:border-teal focus-visible:outline-teal ${error ? "border-danger" : open ? "border-teal" : "border-line"}`}
+        className={`flex min-h-[52px] w-full cursor-pointer items-center justify-between gap-3 rounded-control border bg-field px-4 py-3 text-left text-base leading-6 transition-colors hover:border-teal focus-visible:outline-teal ${error ? "border-danger" : open ? "border-teal" : "border-line"}`}
       >
         <span className={value ? "text-paper" : "text-fog"}>{value || "Choose a service"}</span>
         <ChevronDown aria-hidden="true" size={19} className={`shrink-0 text-teal transition-transform ${open ? "rotate-180" : ""}`} />
@@ -102,7 +102,7 @@ export function ServiceSelect({ value, onChange, error }: Props) {
         role="listbox"
         aria-label="Service required"
         hidden={!open}
-        className={`absolute inset-x-0 z-30 max-h-[min(21rem,42dvh)] overflow-y-auto overscroll-contain rounded-control border border-line bg-white p-1.5 shadow-[0_12px_34px_rgba(7,30,59,0.14)] ${above ? "bottom-full mb-2" : "top-full mt-2"}`}
+        className={`absolute inset-x-0 z-30 max-h-[min(21rem,42dvh)] overflow-y-auto overscroll-contain rounded-control border border-line bg-field p-1.5 shadow-[0_16px_40px_-12px_rgb(10_19_36/0.3)] ${above ? "bottom-full mb-2" : "top-full mt-2"}`}
       >
         {SERVICE_OPTIONS.map((option, i) => (
           <li

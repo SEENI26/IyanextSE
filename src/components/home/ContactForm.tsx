@@ -10,7 +10,7 @@ type Errors = Partial<Record<string, string>>;
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
 const fieldBase =
-  "mt-2 block w-full rounded-control border bg-ink-800/80 px-4 py-3 text-base leading-6 text-paper placeholder:text-fog transition-colors outline-none focus:border-teal focus:ring-2 focus:ring-teal/25";
+  "mt-2 block w-full rounded-control border bg-field px-4 py-3 text-base leading-6 text-paper placeholder:text-fog transition-colors outline-none focus:border-teal focus:ring-2 focus:ring-teal/25";
 
 function Field({
   id,
@@ -163,7 +163,7 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate aria-labelledby="contact-title" className="rounded-panel border border-line bg-ink-700/50 p-6 sm:p-8">
+    <form ref={formRef} onSubmit={onSubmit} noValidate aria-labelledby="contact-title" className="rounded-panel border border-line bg-ink-700/50 p-6 backdrop-blur-sm sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="cf-fullName" label="Full name" error={errors.fullName}>
           <input type="text" autoComplete="name" {...a11y("fullName")} />

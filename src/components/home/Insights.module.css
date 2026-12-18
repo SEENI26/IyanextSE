@@ -4,12 +4,12 @@
 .headCopy{max-width:40rem;display:flex;flex-direction:column;gap:.9rem}
 .eyebrow{font-size:.78rem;font-weight:700;color:var(--color-teal);letter-spacing:.18em;text-transform:uppercase;margin:0}
 .title{font-size:clamp(2.2rem,3.6vw,3.2rem);font-weight:700;line-height:1.05;letter-spacing:-.04em;margin:0;color:var(--color-paper)}
-.title em{font-style:italic;font-family:var(--font-display,serif);font-weight:500;color:var(--color-teal)}
+.title em{display:block;font-style:normal;background:linear-gradient(100deg,var(--color-teal),var(--color-green) 60%,var(--color-violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lede{font-size:clamp(1rem,1.2vw,1.12rem);color:var(--color-mist);line-height:1.6;margin:0;max-width:34rem}
 .cta{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:700;color:var(--color-paper);text-decoration:none;padding:.75rem 1.25rem;border:1px solid var(--color-line);border-radius:.6rem;background:#fff;transition:transform .25s var(--ease-brand),border-color .25s,color .25s,box-shadow .25s}
 .cta svg{transition:transform .25s var(--ease-brand)}
 @media(hover:hover){
-  .cta:hover{color:var(--color-teal);border-color:var(--color-teal);transform:translateY(-2px);box-shadow:0 10px 24px -14px #007e8766}
+  .cta:hover{color:var(--color-teal);border-color:var(--color-teal);transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--color-teal) 45%,transparent)}
   .cta:hover svg{transform:translateX(3px)}
 }
 
@@ -25,9 +25,9 @@
 }
 
 /* ---------- Card base ---------- */
-.card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--color-line);border-radius:1.1rem;overflow:hidden;transition:transform .35s var(--ease-brand),border-color .35s,box-shadow .35s;text-decoration:none;color:inherit;height:100%}
+.card{position:relative;display:flex;flex-direction:column;background:var(--color-field);border:1px solid var(--color-line);border-radius:var(--radius-card);overflow:hidden;transition:transform .35s var(--ease-brand),border-color .35s,box-shadow .35s;text-decoration:none;color:inherit;height:100%}
 @media(hover:hover){
-  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--color-teal) 40%,transparent);box-shadow:0 30px 60px -30px #007e8733, 0 10px 24px -16px #00000018}
+  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--color-teal) 40%,transparent);box-shadow:0 30px 60px -30px rgb(10 19 36/.28), 0 10px 24px -16px rgb(10 19 36/.12)}
   .card:hover .artWrap{transform:scale(1.03)}
   .card:hover .arrow{transform:translate(3px,-3px)}
 }
@@ -36,14 +36,16 @@
 .cardDraft .arrow{display:none}
 
 /* Art area */
-.artWrap{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--color-paper),#0a2a52);transition:transform .5s var(--ease-brand)}
+.artWrap{position:relative;overflow:hidden;background:radial-gradient(70% 90% at 90% 0%,rgb(47 67 183/.45),transparent 70%),linear-gradient(135deg,#0c1424,#060b16);transition:transform .5s var(--ease-brand)}
 .artWrap::before{content:"";position:absolute;inset:0;background-image:
   linear-gradient(#ffffff10 1px,transparent 1px),
   linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(600px 300px at 65% 35%,#000 0%,#0000 80%);pointer-events:none}
-.artWrap::after{content:"";position:absolute;bottom:-20%;right:-10%;width:50%;height:60%;background:linear-gradient(135deg,#007e8766,#005ba522);filter:blur(30px);transform:skewX(-20deg);pointer-events:none}
+.artWrap::after{content:"";position:absolute;bottom:-20%;right:-10%;width:50%;height:60%;background:linear-gradient(135deg,rgb(46 230 201/.35),rgb(175 35 222/.2));filter:blur(30px);transform:skewX(-20deg);pointer-events:none}
 
 /* Featured art is bigger */
-.featuredArt{aspect-ratio:16/10}
+.featuredArt{aspect-ratio:16/10;flex:1 1 auto;min-height:0}
+/* On the two-column grid the featured card is as tall as both side cards: let the art take the spare height. */
+@media(min-width:901px){.featured .featuredArt{aspect-ratio:auto;min-height:18rem}.featured .featuredBody{flex:0 0 auto}}
 .sideArt{aspect-ratio:16/9}
 
 /* Body */

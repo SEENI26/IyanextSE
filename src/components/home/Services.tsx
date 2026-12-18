@@ -7,12 +7,12 @@ import { services } from "@/content/home";
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-linear-to-br from-white via-white to-[#edf9fc] pb-16 md:pb-24 pt-16 md:pt-24">
+    <section id="services" aria-labelledby="services-title" className="bg-white pb-20 md:pb-28 pt-20 md:pt-28">
       <div className="container-site grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="self-start min-w-0">
           <p className="kicker">All services</p>
-          <h2 id="services-title" className="mt-5 text-[clamp(2.4rem,4vw,4rem)] leading-[1.05] font-semibold tracking-[-.055em]">
-            Technology for <em className="block not-italic font-bold text-teal">your operations.</em>
+          <h2 id="services-title" className="mt-5 text-[clamp(2.4rem,4vw,4rem)] leading-[1.02] font-extrabold tracking-[-.045em]">
+            Technology for <em className="block not-italic text-gradient-brand">your operations.</em>
           </h2>
           <p className="mt-5 max-w-sm text-[1.05rem] leading-relaxed">Choose a service to review scope and examples. Try the assistant below for support, sales and booking scenarios.</p>
           <Link href="/services" className="mt-7 inline-flex items-center gap-2 border-b border-teal pb-1 font-semibold text-teal hover:text-paper">

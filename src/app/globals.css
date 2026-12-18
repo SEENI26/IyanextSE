@@ -1,57 +1,61 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   IYANEX design tokens
-   One source of truth for colour, type, radius and motion.
+   IYANEXT design tokens - "Hybrid cinematic"
+   Light reading surfaces + dark cinematic bands, palette taken from the logo:
+   wordmark navy #021B38, eagle gradient aqua #00E8C6 -> blue #2F43B7 -> violet #AF23DE.
+   Components use the same token names everywhere; wrapping a section in
+   .theme-dark re-points those tokens to the night palette.
    See /docs/DESIGN_SYSTEM.md for usage rules.
    ========================================================================== */
 
 @theme {
-  /* Surfaces: light surfaces and navy typography.
-     The ink-* scale is the raw palette. The surface-* aliases below are the
-     semantic names components should prefer going forward. Both resolve to
-     the same values so existing class names keep working. */
-  --color-ink-900: #f6f9fd;
-  --color-ink-800: #ffffff;
-  --color-ink-700: #f6f9fd;
-  --color-ink-600: #e9f4fa;
-  --color-line: #dce6ee;
-  --color-line-strong: #9bafc3;
-  --color-brand-900: #e7f8fc;
-  --color-brand-800: #ebf2ff;
+  /* Surfaces (light). ink-* is the raw scale, surface-* the semantic aliases. */
+  --color-ink-900: #f1f4f8;
+  --color-ink-800: #f7f8fa; /* page */
+  --color-ink-700: #eef2f7; /* raised panels, field backs */
+  --color-ink-600: #e4eaf2; /* hover of a muted surface */
+  --color-line: #e1e6ee;
+  --color-line-strong: #b4bfce;
+  --color-brand-900: #e6f7f4;
+  --color-brand-800: #eceffd;
 
-  /* Semantic surface aliases. Prefer these in new code. */
-  --color-surface-page: var(--color-ink-800);     /* page background */
-  --color-surface-muted: var(--color-ink-700);    /* raised panels, field backs */
-  --color-surface-sunken: var(--color-ink-600);   /* hover of a muted surface */
+  --color-field: #ffffff; /* form controls and cards */
+  --color-surface-page: var(--color-ink-800);
+  --color-surface-muted: var(--color-ink-700);
+  --color-surface-sunken: var(--color-ink-600);
 
-  /* Brand */
-  --color-teal: #007e87;
-  --color-teal-deep: #005ba5;
-  --color-green: #0068bf;
+  /* Brand. "teal" is the action accent (AA on light), "green" the logo blue. */
+  --color-teal: #007a70;
+  --color-teal-deep: #2f43b7;
+  --color-green: #2f43b7;
+  --color-aqua: #2ee6c9;
+  --color-violet: #8b2fd0;
+
+  /* Night palette (used by .theme-dark and fixed dark details) */
+  --color-night: #060b16;
+  --color-night-2: #0c1424;
 
   /* Text */
-  --color-paper: #071e3b;
-  --color-mist: #445872;
-  --color-fog: #536981;
+  --color-paper: #0a1324; /* headings */
+  --color-mist: #4a5468; /* body */
+  --color-fog: #667085; /* meta */
 
-  /* Status (dashboards, form states) */
+  /* Status */
   --color-danger: #bb2c36;
   --color-warn: #805310;
 
-  /* Type */
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Type: Cabinet Grotesk for display, Manrope for reading */
+  --font-display: var(--font-cabinet), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
-  /* Radius scale: small things are tight, big surfaces slightly softer */
+  /* Radius scale */
   --radius-chip: 8px;
   --radius-control: 12px;
   --radius-card: 20px;
   --radius-panel: 28px;
 
-  /* Motion */
-  /* Motion language (premium tech): ONE signature curve for every entrance and hover.
-     Timing scale: micro 0.2s, base 0.4s, hero 0.8s. Stagger: 80ms. Travel ≤ 24px. No overshoot. */
+  /* Motion: one signature curve. Timing micro 0.2s, base 0.4s, hero 0.8s. Stagger 80ms. */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout */
@@ -60,6 +64,29 @@
 
 :root {
   color-scheme: light;
+  --glow-brand: linear-gradient(100deg, #00e8c6 0%, #2f8fd8 38%, #4f5ae6 68%, #af23de 100%);
+}
+
+/* Dark band: same token names, night values. Anything inside inherits. */
+.theme-dark {
+  color-scheme: dark;
+  --color-ink-900: #09101e;
+  --color-ink-800: #060b16;
+  --color-ink-700: #0c1424;
+  --color-ink-600: #131d33;
+  --color-field: #0a1222;
+  --color-line: #1a2439;
+  --color-line-strong: #2c3956;
+  --color-brand-900: #0b2a2c;
+  --color-brand-800: #121a3a;
+  --color-teal: #2ee6c9;
+  --color-teal-deep: #4d63f0;
+  --color-green: #6e7cf5;
+  --color-paper: #eef2f8;
+  --color-mist: #a3afc4;
+  --color-fog: #8592a8;
+  background-color: var(--color-ink-800);
+  color: var(--color-mist);
 }
 
 html {
@@ -70,7 +97,6 @@ html {
 
 body {
   background-color: var(--color-ink-800);
-
   color: var(--color-mist);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -86,8 +112,9 @@ h3,
 h4 {
   font-family: var(--font-display);
   color: var(--color-paper);
+  font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -96,7 +123,7 @@ p {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-teal) 35%, transparent);
+  background: color-mix(in oklab, var(--color-teal) 30%, transparent);
   color: var(--color-paper);
 }
 
@@ -135,16 +162,24 @@ p {
   }
 }
 
-/* Faint engineering grid used behind the hero and contact band */
+/* Faint engineering grid */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 45%, transparent) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 @utility text-gradient-brand {
   background: linear-gradient(100deg, var(--color-teal) 10%, var(--color-green) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The logo gradient, for display type on dark bands only */
+@utility text-glow-brand {
+  background: var(--glow-brand);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -194,33 +229,33 @@ p {
     display: inline-flex;
     align-items: center;
     padding: 0.6rem 0.9rem;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 600;
     color: var(--color-mist);
     border-radius: var(--radius-control);
-    transition: color 0.2s var(--ease-brand);
+    transition: color 0.2s var(--ease-brand), background-color 0.2s var(--ease-brand);
   }
   .nav-link:hover {
     color: var(--color-paper);
+    background-color: color-mix(in oklab, var(--color-paper) 5%, transparent);
   }
   .nav-link::after {
     content: "";
     position: absolute;
-    left: 0.9rem;
-    right: 0.9rem;
-    bottom: 0.15rem;
-    height: 2px;
-    border-radius: 2px;
+    left: 50%;
+    bottom: 0.2rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
     background: var(--color-teal);
-    transform: scaleX(0);
-    transform-origin: left;
+    transform: translateX(-50%) scale(0);
     transition: transform 0.3s var(--ease-brand);
   }
   .nav-link.is-active {
-    color: var(--color-teal);
+    color: var(--color-paper);
   }
   .nav-link.is-active::after {
-    transform: scaleX(1);
+    transform: translateX(-50%) scale(1);
   }
 }
 
@@ -264,16 +299,16 @@ p {
   }
   .prose-iyanex h2 {
     margin-top: 2.2em;
-    font-size: 1.7rem;
-    line-height: 1.2;
+    font-size: 1.85rem;
+    line-height: 1.15;
     font-weight: 700;
     scroll-margin-top: 6rem;
   }
   .prose-iyanex h3 {
     margin-top: 1.8em;
-    font-size: 1.3rem;
-    line-height: 1.3;
-    font-weight: 600;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    font-weight: 700;
     scroll-margin-top: 6rem;
   }
   .prose-iyanex h2 + *,
@@ -324,12 +359,12 @@ p {
   .prose-iyanex pre {
     overflow-x: auto;
     border-radius: var(--radius-card);
-    border: 1px solid var(--color-line);
-    background: var(--color-ink-900);
+    border: 1px solid #1a2439;
+    background: var(--color-night);
     padding: 1.1rem 1.25rem;
     font-size: 0.88rem;
     line-height: 1.6;
-    color: #334c62;
+    color: #c9d3e3;
   }
   .prose-iyanex .table-wrap {
     overflow-x: auto;
@@ -361,37 +396,38 @@ p {
 }
 
 /* --------------------------------------------------------------------------
-   Premium surfaces + section labels
+   Section labels + surfaces
    -------------------------------------------------------------------------- */
 @layer components {
-  /* Section label: sentence case with a small glowing dot, in place of tracked-out caps */
+  /* Section label: small gradient tick + tracked caps */
   .kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-size: .74rem;
+    gap: 0.65rem;
+    font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: .12em;
+    letter-spacing: 0.14em;
     line-height: 1.4;
     color: var(--color-teal);
   }
   .kicker::before {
     content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: var(--color-teal);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-teal) 18%, transparent);
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-teal), var(--color-green));
   }
 
-  /* Card surface: lit from above. A faint top highlight + soft drop shadow carry the depth,
-     so the edge itself can stay quiet. Applied to every bordered card/panel below. */
+  /* Card surface: hairline + soft, cool drop shadow. Quiet on dark bands. */
   .surface,
   :where(.rounded-card, .rounded-panel).border:not(.border-dashed) {
     box-shadow:
-      0 1px 2px rgb(7 30 59 / 0.06),
-      0 18px 40px -24px rgb(7 30 59 / 0.18);
+      0 1px 2px rgb(10 19 36 / 0.05),
+      0 22px 44px -28px rgb(10 19 36 / 0.22);
+  }
+  .theme-dark :where(.surface, :where(.rounded-card, .rounded-panel).border:not(.border-dashed)) {
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.6);
   }
 }
 
@@ -399,9 +435,8 @@ p {
    Motion graphics
    -------------------------------------------------------------------------- */
 
-/* 1. Hero entrance: the one "wow" moment, and the hero of the first frame.
-      The headline rises word by word out of a mask (0.8s, 80ms stagger); badge, lede and
-      buttons are support (0.4s, 12px). Runs once; hidden state lives only in `from`. */
+/* Hero entrance: headline lines rise out of a mask (0.8s, 80ms stagger);
+   support elements fade up (0.4s). Runs once; hidden state lives only in `from`. */
 @keyframes hero-in {
   from {
     opacity: 0;
@@ -425,7 +460,6 @@ p {
   display: inline-block;
   overflow: clip;
   vertical-align: top;
-  /* room for descenders (g, p) inside the clip, given back with the negative margin */
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
@@ -442,58 +476,7 @@ p {
   }
 }
 
-/* 2. Ambient aurora: two pools of logo teal and green drifting very slowly behind the hero.
-      Decorative, linear and long so it reads as light, not movement. Static under reduced motion. */
-@keyframes aurora-a {
-  to {
-    transform: translate3d(-8%, 6%, 0) scale(1.12);
-  }
-}
-@keyframes aurora-b {
-  to {
-    transform: translate3d(10%, -6%, 0) scale(0.92);
-  }
-}
-.aurora {
-  position: absolute;
-  inset: -20% -10% auto;
-  height: 140%;
-  z-index: -10;
-  pointer-events: none;
-  filter: blur(80px);
-  opacity: 0.55;
-}
-.aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  border-radius: 999px;
-}
-.aurora::before {
-  width: 42rem;
-  height: 30rem;
-  right: 2%;
-  top: 4%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-teal) 45%, transparent), transparent);
-}
-.aurora::after {
-  width: 30rem;
-  height: 22rem;
-  right: 26%;
-  top: 30%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-green) 28%, transparent), transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .aurora::before {
-    animation: aurora-a 22s linear infinite alternate;
-  }
-  .aurora::after {
-    animation: aurora-b 28s linear infinite alternate;
-  }
-}
-
-/* 3. Pointer spotlight on cards: a soft teal light follows the cursor.
-      Responds to the user, so it is allowed to be expressive; hover-capable pointers only. */
+/* Pointer spotlight on cards (hover-capable pointers only) */
 [data-spotlight] {
   isolation: isolate;
 }
@@ -505,7 +488,7 @@ p {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-teal) 14%, transparent), transparent 70%);
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--color-teal) 12%, transparent), transparent 70%);
   transition: opacity 0.2s var(--ease-brand);
 }
 @media (hover: hover) {
@@ -516,94 +499,258 @@ p {
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   [data-tilt]:hover {
-    transform: perspective(1100px) rotateX(calc(-6deg * var(--dy, 0))) rotateY(calc(7deg * var(--dx, 0)));
+    transform: perspective(1100px) rotateX(calc(-5deg * var(--dy, 0))) rotateY(calc(6deg * var(--dx, 0)));
     transition-duration: 150ms;
-    transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
-.masthead, .page-intro {
+
+/* --------------------------------------------------------------------------
+   Homepage hero: dark cinematic band with the 3D eagle
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: radial-gradient(ellipse 55% 85% at 80% 50%, #b3f9f5a6, transparent 65%),
-    linear-gradient(115deg, #fff 20%, #eef5ff 76%, #edfaff);
+  background:
+    radial-gradient(60% 70% at 78% 42%, rgb(0 232 198 / 0.13), transparent 62%),
+    radial-gradient(45% 55% at 92% 78%, rgb(175 35 222 / 0.12), transparent 65%),
+    radial-gradient(50% 60% at 10% 0%, rgb(47 67 183 / 0.16), transparent 60%),
+    var(--color-night);
 }
-.intro {
+.hero::before {
+  /* engineering grid, fading out toward the edges */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(70% 80% at 60% 40%, black, transparent 78%);
+}
+.hero::after {
+  /* horizon line under the fold */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(46 230 201 / 0.45), rgb(175 35 222 / 0.35), transparent);
+}
+.hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 55% 45%;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  min-height: clamp(590px, calc(100svh - 172px), 800px);
+  gap: 2rem;
+  min-height: clamp(600px, calc(100svh - 5rem - 92px), 820px);
 }
-.intro-copy { padding: 4.2rem 0; z-index: 1; }
-.byline {
-  display:flex; gap:12px; align-items:center; color:#006e76;
-  font: 700 .75rem/1.4 var(--font-display); text-transform:uppercase; letter-spacing:.14em;
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-block: 4.5rem;
 }
-.byline::before {
-  content:""; width:26px; height:14px; transform:skew(-26deg);
-  background:repeating-linear-gradient(90deg,#008984 0 5px,transparent 5px 9px);
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-mist);
 }
-.intro h1 {
-  font: 680 clamp(2.7rem,5.42vw,5.12rem)/1.1 var(--font-display);
-  letter-spacing:-.052em; margin:1.55rem 0 1.45rem;
+.hero-badge b {
+  display: inline-flex;
+  align-items: center;
+  height: 1.5rem;
+  padding-inline: 0.6rem;
+  border-radius: 999px;
+  background: rgb(46 230 201 / 0.12);
+  color: var(--color-teal);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.intro .word-mask { display:block; padding-right:.09em; }
-.intro .word-mask:nth-child(2) { --w:1; }
-.intro .word-mask:nth-child(3) { --w:2; }
-.spectrum {
-  background:linear-gradient(105deg,#007f78,#0076b8 55%,#1441b0);
-  background-clip:text; color:transparent;
+.hero h1 {
+  margin: 1.6rem 0 1.5rem;
+  font-size: clamp(2.6rem, 5.1vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #fff;
 }
-.intro-description { font-size:clamp(1.03rem,1.3vw,1.2rem); max-width:33rem; line-height:1.62; --d:.28s; }
-.intro-actions { display:flex; gap:12px; margin-top:2rem; --d:.38s; }
-.intro-actions a, nav[aria-label=Main] a[href="/contact"].bg-paper { border-radius:13px; }
-.intro-actions a:first-child { background:linear-gradient(120deg,#073169,#00578c); }
-.intro-actions a:first-child:hover { background:#006f7b; }
-.orbit-art {
-  position:relative; width:114%; margin-left:-7%; aspect-ratio:1;
-  background:repeating-radial-gradient(circle,transparent 0 15.9%,#1987ae27 16%,transparent 16.15%);
+.hero h1 .word-mask {
+  display: block;
+  padding-right: 0.08em;
 }
-.orbit-art::before {
-  content:""; position:absolute; inset:0; pointer-events:none;
-  background:radial-gradient(#3183b653 1px,transparent 1px) center / 18px 18px;
-  mask-image:radial-gradient(closest-side,transparent 28%,black 72%,transparent);
+.hero h1 .word-mask:nth-child(2) {
+  --w: 1;
 }
-.orbit-art canvas { position:relative; width:100%; height:100%; filter:drop-shadow(0 26px 22px #0055982b); }
-.orbit-art canvas { background: url("/icon.svg") center / contain no-repeat; }
-@media (max-width: 960px) {
-  .intro-actions a { padding-inline:1rem; font-size:.9rem; }
+.hero h1 .word-mask:nth-child(3) {
+  --w: 2;
 }
-@media (max-width: 800px) {
-  .intro { grid-template-columns:100%; min-height:0; }
-  .intro-copy { padding:3rem 0 0; }
-  .intro h1 { font-size:clamp(2rem,9.7vw,4.5rem); margin-block:1.2rem; }
-  .byline { font-size:.66rem; letter-spacing:.105em; }
-  .intro-actions { margin-top:1.4rem; gap:8px; }
-  .intro-actions a { font-size:clamp(.76rem,3.5vw,.95rem); gap:5px; padding-inline:3.5vw; height:48px; }
-  .orbit-art { width:min(100%,440px); margin:0 auto; }
+.hero-lede {
+  --d: 0.32s;
+  max-width: 34rem;
+  font-size: clamp(1.03rem, 1.3vw, 1.18rem);
+  line-height: 1.65;
+  color: var(--color-mist);
+}
+.hero-actions {
+  --d: 0.42s;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.2rem;
+}
+.hero-stage {
+  position: relative;
+  align-self: stretch;
+  min-height: 420px;
+  margin-right: -4vw;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 100%;
+    min-height: 0;
+    gap: 0;
+  }
+  .hero-copy {
+    padding-block: 3.25rem 0.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.35rem, 10.5vw, 4.4rem);
+    margin-block: 1.25rem;
+  }
+  .hero-stage {
+    min-height: 0;
+    height: min(92vw, 440px);
+    margin: 0 -1.25rem;
+  }
+}
+@media (max-width: 420px) {
+  .hero-actions > * {
+    flex: 1 1 100%;
+  }
+}
 
+/* Eagle stage: static mark (server-rendered) that hands over to the WebGL canvas */
+.eagle-stage {
+  position: absolute;
+  inset: 0;
+}
+.eagle-stage canvas {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-brand);
+}
+.eagle-stage[data-ready="true"] canvas {
+  opacity: 1;
+}
+.eagle-static {
+  position: absolute;
+  inset: 12% 10%;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.8s var(--ease-brand);
+}
+.eagle-static::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(46 230 201 / 0.22), rgb(79 90 230 / 0.12) 55%, transparent);
+  filter: blur(30px);
+}
+.eagle-static img {
+  position: relative;
+  width: min(78%, 400px);
+  height: auto;
+  filter: drop-shadow(0 0 40px rgb(46 230 201 / 0.25));
+}
+.eagle-stage[data-ready="true"] .eagle-static {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eagle-static img {
+    animation: float-slow 7s ease-in-out infinite;
+  }
 }
 
+/* --------------------------------------------------------------------------
+   Inner page opener
+   -------------------------------------------------------------------------- */
+.page-intro {
+  overflow: hidden;
+  background:
+    radial-gradient(50% 90% at 88% 20%, rgb(46 230 201 / 0.14), transparent 65%),
+    radial-gradient(40% 70% at 100% 90%, rgb(139 47 208 / 0.08), transparent 70%),
+    linear-gradient(180deg, #fff, var(--color-ink-800));
+}
 .page-orbits {
-  position:absolute; z-index:-1; width:min(53vw, 52rem); aspect-ratio:1; right:-7%; top:50%;
-  translate:0 -50%; rotate:-28deg; pointer-events:none; opacity:.7;
-  mask-image:radial-gradient(closest-side, black 55%,transparent);
+  position: absolute;
+  z-index: -1;
+  width: min(48vw, 46rem);
+  aspect-ratio: 1;
+  right: -8%;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  opacity: 0.16;
+  background: url("/icon.svg") center / 46% no-repeat;
+  mask-image: radial-gradient(closest-side, black 40%, transparent);
 }
-.page-orbits::before, .page-orbits::after {
-  content:""; position:absolute; inset:0; border-radius:50%;
-  background:repeating-radial-gradient(ellipse 50% 25%, transparent 0 5%, #00a9ab66 5.25%, transparent 5.8%);
+.page-orbits::before,
+.page-orbits::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(0 122 112 / 0.14);
 }
-.page-orbits::after { rotate:58deg; }
-@media (prefers-reduced-motion:no-preference) {
-  .page-orbits::after { animation:orbit-entry 2s var(--ease-brand); }
-  @keyframes orbit-entry { from { rotate:0deg; opacity:0; } }
+.page-orbits::before {
+  inset: 14%;
+  border-color: rgb(47 67 183 / 0.12);
 }
-@media (max-width:1050px) { .page-orbits { opacity:.22; } }
+@media (prefers-reduced-motion: no-preference) {
+  .page-orbits {
+    animation: orbit-entry 1.4s var(--ease-brand);
+  }
+  @keyframes orbit-entry {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  .page-orbits {
+    opacity: 0.08;
+  }
+}
 
-.page-intro h1, main section > .container-site :is(#work-title,#services-title,#about-title,#process-title,#insights-title,#contact-title) {
-  font-size: clamp(2rem, 3.65vw, 3.35rem);
-  font-weight: 660;
-  line-height: 1.12;
-  letter-spacing: -.044em;
+.page-intro h1,
+main section > .container-site :is(#work-title, #services-title, #about-title, #process-title, #insights-title, #contact-title) {
+  font-size: clamp(2.1rem, 3.9vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
-.page-intro h1 { font-size: clamp(2.35rem, 4.9vw, 4.25rem); }
-main section > .container-site h2[id$="-title"]:is(#process-title,#work-title,#insights-title) { max-width: 19ch; }
+.page-intro h1 {
+  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+main section > .container-site h2[id$="-title"]:is(#process-title, #work-title, #insights-title) {
+  max-width: 19ch;
+}

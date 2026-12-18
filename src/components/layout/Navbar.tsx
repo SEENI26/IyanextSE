@@ -86,7 +86,7 @@ function Dropdown({ item, active }: { item: NavItem; active: boolean }) {
         data-open={open}
         className="absolute top-full left-1/2 z-50 w-80 -translate-x-1/2 pt-3 origin-top transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] data-[open=false]:pointer-events-none data-[open=false]:-translate-y-1 data-[open=false]:opacity-0 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
       >
-        <ul className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-ink-700/95 p-2 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7)] backdrop-blur-md">
+        <ul className="max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-card border border-line bg-white/95 p-2 shadow-[0_28px_60px_-28px_rgb(10_19_36/0.35)] backdrop-blur-md">
           {item.children!.map((child) => (
             <li key={child.label}>
               <Link
@@ -129,7 +129,9 @@ export function Navbar() {
   return (
     <header
       className={`sticky top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200 ${
-        scrolled || mobileOpen ? "border-b border-line/70 bg-ink-800/85 backdrop-blur-lg" : "border-b border-line bg-white"
+        scrolled || mobileOpen
+          ? "border-b border-line/80 bg-white/80 shadow-[0_10px_30px_-24px_rgb(10_19_36/0.35)] backdrop-blur-xl backdrop-saturate-150"
+          : "border-b border-transparent bg-white"
       }`}
     >
       <a
@@ -192,7 +194,7 @@ export function Navbar() {
               <Link
                 href={item.href}
                 onClick={closeMobile}
-                className="flex items-center py-3.5 font-[family-name:var(--font-newsreader)] text-[1.75rem] leading-[1.2] font-medium tracking-[-0.02em] text-paper italic hover:text-teal sm:text-[1.875rem]"
+                className="flex items-center py-3.5 font-display text-[1.75rem] leading-[1.2] font-bold tracking-[-0.03em] text-paper hover:text-teal sm:text-[1.875rem]"
               >
                 {item.label}
               </Link>

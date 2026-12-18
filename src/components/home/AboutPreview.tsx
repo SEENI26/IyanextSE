@@ -5,10 +5,9 @@ import { about } from "@/content/about";
 
 export function AboutPreview() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden border-y border-line bg-ink-700/40 py-20 md:py-28">
-      {/* angled brand planes, echoing the logo strokes */}
-      <div aria-hidden="true" className="absolute -top-10 -left-24 h-72 w-40 skew-x-[-28deg] bg-gradient-to-b from-teal/30 to-transparent" />
-      <div aria-hidden="true" className="absolute -top-10 -left-4 h-56 w-10 skew-x-[-28deg] bg-gradient-to-b from-green/25 to-transparent" />
+    <section id="about" aria-labelledby="about-title" className="relative overflow-hidden border-y border-line bg-ink-800 py-20 md:py-28">
+      {/* soft brand light from the logo gradient */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(40%_60%_at_0%_0%,rgb(46_230_201/0.1),transparent_70%),radial-gradient(35%_55%_at_100%_100%,rgb(139_47_208/0.06),transparent_70%)]" />
 
       <div className="container-site relative grid gap-12 lg:grid-cols-[1fr_auto_1fr] lg:gap-14">
         <Reveal>
@@ -16,7 +15,7 @@ export function AboutPreview() {
             About IYANEXT
           </p>
           <h2 id="about-title" className="mt-4 text-[2.1rem] leading-[1.08] font-semibold sm:text-[2.6rem] lg:text-[2.9rem]">
-            Which tasks should <span className="text-teal">stay human?</span>
+            Which tasks should <span className="text-gradient-brand">stay human?</span>
           </h2>
           <p className="mt-6 max-w-lg text-[1.05rem] leading-relaxed">
             An AI agent can answer a delivery question in seconds. A refund outside your policy needs someone who can make a decision.

@@ -49,7 +49,7 @@
 .introHeadline em {
   font-style: normal;
   color: var(--color-teal);
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-weight: 400;
 }
 
@@ -174,7 +174,7 @@
 .sectionTitle em {
   font-style: normal;
   color: var(--color-teal);
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-weight: 400;
 }
 
@@ -262,7 +262,10 @@
 
 .turning {
   position: relative;
-  background: var(--color-paper);
+  /* night band: re-point the accent tokens so teal stays readable */
+  --color-teal: #2ee6c9;
+  --color-teal-deep: #4d63f0;
+  background: var(--color-night);
   color: #fff;
   padding: clamp(4rem, 8vw, 7rem) 0;
   overflow: hidden;
@@ -286,7 +289,7 @@
 
 .quoteMark {
   display: block;
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-size: 6rem;
   line-height: 0.6;
   color: var(--color-teal);
@@ -306,7 +309,7 @@
 .turningHeadline em {
   font-style: italic;
   color: var(--color-teal);
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-weight: 400;
 }
 
@@ -486,7 +489,7 @@
   color: var(--color-paper);
   font-size: 1.05rem;
   line-height: 1.6;
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
 }
 
@@ -494,7 +497,9 @@
 
 .cta {
   position: relative;
-  background: var(--color-paper);
+  --color-teal: #2ee6c9;
+  --color-teal-deep: #4d63f0;
+  background: var(--color-night);
   color: #fff;
   padding: clamp(4rem, 8vw, 7rem) 0;
   overflow: hidden;
@@ -526,7 +531,7 @@
 .ctaHeadline em {
   font-style: italic;
   color: var(--color-teal);
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-newsreader), Georgia, serif;
   font-weight: 400;
 }
 
@@ -551,7 +556,7 @@
   gap: 0.5rem;
   padding: 0.85rem 1.5rem;
   background: var(--color-teal);
-  color: #fff;
+  color: var(--color-night);
   border-radius: 999px;
   font-weight: 600;
   text-decoration: none;
@@ -561,7 +566,7 @@
 .ctaPrimary:hover {
   transform: translateY(-2px);
   background: color-mix(in srgb, var(--color-teal) 90%, #fff);
-  box-shadow: 0 15px 35px -15px rgba(0, 126, 135, 0.6);
+  box-shadow: 0 15px 35px -15px rgb(46 230 201 / 0.55);
 }
 
 .ctaGhost {

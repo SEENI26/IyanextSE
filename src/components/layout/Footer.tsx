@@ -19,9 +19,9 @@ function FooterWave() {
     <svg className={styles.wave} viewBox="0 0 1440 110" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="footer-current">
-          <stop stopColor="#00bda7" />
-          <stop offset=".55" stopColor="#0088cb" />
-          <stop offset="1" stopColor="#3253cf" />
+          <stop stopColor="#00e8c6" />
+          <stop offset=".5" stopColor="#2f43b7" />
+          <stop offset="1" stopColor="#af23de" />
         </linearGradient>
       </defs>
       <g stroke="url(#footer-current)" strokeWidth=".8">

@@ -82,12 +82,18 @@ export function Contact({
     <section
       id={isPage ? undefined : "contact"}
       aria-labelledby="contact-title"
-      className={`relative overflow-hidden ${isPage ? "py-14 md:py-20" : "py-20 md:py-28"}`}
+      className={`relative isolate overflow-hidden ${isPage ? "py-14 md:py-20" : "theme-dark py-24 md:py-32"}`}
     >
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-grid opacity-40 [mask-image:radial-gradient(ellipse_60%_70%_at_20%_40%,black,transparent)]"
       />
+      {!isPage && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-[radial-gradient(45%_60%_at_8%_20%,rgb(46_230_201/0.12),transparent_70%),radial-gradient(40%_60%_at_95%_90%,rgb(175_35_222/0.14),transparent_70%),radial-gradient(50%_50%_at_70%_10%,rgb(47_67_183/0.18),transparent_70%)]"
+        />
+      )}
       <div className="container-site grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div>
           {!isPage && (
@@ -100,7 +106,7 @@ export function Contact({
                 className="mt-4 text-[2.2rem] leading-[1.05] font-semibold sm:text-[2.8rem] lg:text-[3.2rem]"
               >
                 What would you like to{" "}
-                <span className="text-teal">build?</span>
+                <span className="text-glow-brand">build?</span>
               </h2>
               <p className="mt-5 max-w-md text-[1.05rem] leading-relaxed">
                 Describe the task you want to simplify or the product you want to launch.
