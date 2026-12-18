@@ -9,10 +9,12 @@ import { about } from "@/content/about";
 import { services } from "@/content/home";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
+import { organizationEntity, personEntity } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: "About IYANEXT",
-  description: "Learn how IYANEXT helps businesses plan, build and maintain websites, custom software and automated workflows.",
+  title: "About Seenivasan Iyappan, Founder",
+  description:
+    "Meet Seenivasan Iyappan, founder of IYANEXT, and learn how IYANEXT helps businesses plan, build and maintain websites, custom software and AI automation.",
   path: "/about",
 });
 
@@ -59,7 +61,8 @@ export default function AboutPage() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           url: `${site.url}/about`,
-          mainEntity: { "@id": `${site.url}/#person` },
+          mainEntity: personEntity(),
+          about: organizationEntity(),
         }}
       />
 

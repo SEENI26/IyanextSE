@@ -7,37 +7,12 @@ import { Process } from "@/components/home/Process";
 import { Experience } from "@/components/home/Experience";
 import { Insights } from "@/components/home/Insights";
 import { Contact } from "@/components/home/Contact";
-import { site } from "@/content/site";
+import { organizationEntity, personEntity, websiteEntity } from "@/lib/schema";
 
 function StructuredData() {
-  const sameAs = [site.contact.linkedin, site.contact.instagram].filter(Boolean);
   const data = {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${site.url}/#person`,
-        name: site.founder,
-        jobTitle: site.title,
-        url: site.url,
-        ...(sameAs.length && { sameAs }),
-        worksFor: { "@id": `${site.url}/#org` },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${site.url}/#org`,
-        name: site.name,
-        slogan: site.tagline,
-        logo: `${site.url}/opengraph-image.png`,
-        description: site.description,
-        url: site.url,
-        founder: { "@id": `${site.url}/#person` },
-        areaServed: ["IN", "Worldwide"],
-        email: site.contact.email,
-        telephone: site.contact.phone.replaceAll(" ", ""),
-      },
-      { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, inLanguage: "en" },
-    ],
+    "@graph": [organizationEntity(), personEntity(), websiteEntity()],
   };
   return (
     <script

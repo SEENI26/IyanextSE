@@ -62,7 +62,7 @@ function Intro() {
           </Reveal>
           <Reveal delay={0.08}>
             <h1 id="founder-title" className={styles.introHeadline}>
-              Every journey has a beginning.<br />
+              Every journey has a beginning.{" "}<br />
               <em>Mine is built on learning, rebuilding, and creating.</em>
             </h1>
           </Reveal>

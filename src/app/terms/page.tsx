@@ -4,7 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: "Terms for using the IYANEXT website.",
+  description:
+    "Terms for using the IYANEXT website: content ownership, how portfolio projects are labelled, project work, external links, liability and governing law.",
   path: "/terms",
 });
 

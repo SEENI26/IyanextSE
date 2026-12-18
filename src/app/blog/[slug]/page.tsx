@@ -84,6 +84,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         crumbs={[
           { label: "Insights", href: "/blog" },
           { label: post.categoryName, href: `/blog?category=${post.category}` },
+          { label: post.title, href: `/blog/${post.slug}` },
         ]}
         kicker={post.categoryName}
         title={post.title}
