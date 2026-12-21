@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Stage3D from '../components/three/Stage3D.jsx';
 import AtAGlance from '../components/seo/AtAGlance.jsx';
+import FaqSection from '../components/seo/FaqSection.jsx';
+import { SERVICES_FAQ } from '../content/services-faq.js';
 import '../styles/pages/services.css';
 
 // Ported from the IYANEXT design source (Services.dc.html).
@@ -444,6 +446,7 @@ class ServicesPage extends React.Component {
           </div>
         </section>
         {' '}
+        <FaqSection id="faq" eyebrow="FAQ" title="Questions we are asked most." items={SERVICES_FAQ} />
         {' '}
       </div>
       </>

@@ -226,3 +226,31 @@ p, li { text-wrap: pretty; }
 .sitemap-card-h a:hover { text-decoration: underline; }
 .sitemap-sub { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
 .sitemap-sub:hover { text-decoration: underline; }
+
+/* ---------- FAQ (components/seo/FaqSection.jsx) ---------- */
+.faq { background: #FFFFFF; scroll-margin-top: 88px; }
+.faq-in { max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 88px clamp(20px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px 64px; align-items: start; }
+.faq-head { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 112px; }
+.faq-list { display: flex; flex-direction: column; border-top: 1px solid #D6E3F5; }
+.faq-item { border-bottom: 1px solid #D6E3F5; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; padding: 18px 0; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:focus-visible { outline: 2px solid #1677E8; outline-offset: 4px; border-radius: 4px; }
+.faq-item h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.35; color: #003B82; }
+.faq-icon { position: relative; flex: none; width: 28px; height: 28px; border: 1.5px solid #B9D0EE; border-radius: 50%; transition: background 0.2s, border-color 0.2s; }
+.faq-icon::before, .faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.8px; margin: -0.9px 0 0 -5.5px; border-radius: 1px; background: #1677E8; transition: transform 0.2s; }
+.faq-icon::after { transform: rotate(90deg); }
+.faq-item[open] .faq-icon { background: #EAF3FF; border-color: #1677E8; }
+.faq-item[open] .faq-icon::after { transform: rotate(0deg); }
+.faq-item summary:hover h3 { color: #1677E8; }
+.faq-a { display: flex; flex-direction: column; gap: 10px; padding: 0 48px 22px 0; }
+.faq-a p { margin: 0; max-width: 68ch; font-size: 16px; line-height: 1.7; color: #3D5273; }
+.faq-a a { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: #0F5FC2; }
+@media (max-width: 900px) {
+  .faq-in { grid-template-columns: minmax(0, 1fr); padding: 64px clamp(20px, 4vw, 40px); }
+  .faq-head { position: static; }
+  .faq-a { padding-right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-icon, .faq-icon::before, .faq-icon::after { transition: none; }
+}

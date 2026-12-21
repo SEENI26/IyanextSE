@@ -3,6 +3,8 @@
 // HTML head, and in the browser to keep the head in step when visitors move between pages.
 // Only facts already stated on the site belong here.
 
+import { SERVICES_FAQ } from './content/services-faq.js';
+
 export const SITE = {
   name: 'IYANEXT',
   url: 'https://iyanext.com',
@@ -227,6 +229,15 @@ export function structuredData(pathname, lists = {}) {
     const list = itemList('Service', lists.items, () => ({ provider: { '@id': ORG_ID } }));
     webpage.mainEntity = { '@id': list['@id'] };
     graph.push(list);
+  }
+  if (pathname === '/services') {
+    // The same questions and answers the page shows (content/services-faq.js).
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${url}#faq`,
+      isPartOf: { '@id': `${url}#webpage` },
+      mainEntity: SERVICES_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
   }
   if (pathname === '/products' && lists.items?.length) {
     const list = itemList('SoftwareApplication', lists.items, () => ({ applicationCategory: 'BusinessApplication', publisher: { '@id': ORG_ID } }));

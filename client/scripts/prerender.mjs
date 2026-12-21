@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PAGES, abs, headTags } from '../src/seo.js';
+import { SERVICES_FAQ } from '../src/content/services-faq.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(here, '../dist');
@@ -136,6 +137,10 @@ This file summarises the IYANEXT website for AI assistants and other readers. Ev
 
 ${Object.entries(PAGES).map(([p, m]) => `- [${m.nav}](${abs(p)}): ${m.description}`).join('\n')}
 ${section('Services', lists['/services'] || [], (it) => `- ${it.title}: ${it.text}`)}${section('Products', lists['/products'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}: ${it.text}`)}${section('Industry solutions', lists['/solutions'] || [], (it) => `- ${it.title}: ${it.meta}`)}${section('Portfolio', lists['/portfolio'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}${it.text ? `: ${it.text}` : ''}`)}
+## Frequently asked questions
+
+${SERVICES_FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+
 ## Working with IYANEXT
 
 Pricing depends on the scope of each project, so IYANEXT quotes per project. To start, send an enquiry at ${abs('/contact')} or email ${SITE.email}.
