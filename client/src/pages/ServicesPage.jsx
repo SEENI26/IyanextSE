@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Stage3D from '../components/three/Stage3D.jsx';
+import AtAGlance from '../components/seo/AtAGlance.jsx';
 import '../styles/pages/services.css';
 
 // Ported from the IYANEXT design source (Services.dc.html).
@@ -45,6 +46,7 @@ class ServicesPage extends React.Component {
   });
   const c = S[sel];
   return {
+  glance: S.map((c) => ({ title: c.name, text: c.desc, points: c.b })),
   o: o,
   stage: 'translateZ(-250px) rotateY(' + (-turn * STEP) + 'deg)',
   coreFace: 'rotateY(' + (turn * STEP) + 'deg)',
@@ -387,6 +389,8 @@ class ServicesPage extends React.Component {
             </div>
           </div>
         </section>
+        {' '}
+        <AtAGlance id="all-services" eyebrow="Services" title="All twelve services at a glance." items={v.glance} />
         {' '}
         <section>
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>

@@ -1,4 +1,5 @@
 import React from 'react';
+import AtAGlance from '../components/seo/AtAGlance.jsx';
 import '../styles/pages/portfolio.css';
 
 // Ported from the IYANEXT design source (Portfolio.dc.html).
@@ -152,6 +153,7 @@ class PortfolioPage extends React.Component {
   const tech = shown(c.tech);
   const link = c.link && c.link.href ? c.link : null;
   return {
+  glance: PROJECTS.map((c) => ({ title: c.name, meta: [c.kind, c.client].filter((x) => x && !x.startsWith('[')).join(' · '), text: c.about })),
   side: { main: shots[0], beside: besideOk ? shots[1] : null, rest: shots.slice(besideOk ? 2 : 1) },
   facts: facts,
   story: story,
@@ -278,6 +280,8 @@ class PortfolioPage extends React.Component {
           </div>
         </section>
         {' '}
+        {' '}
+        <AtAGlance id="all-projects" eyebrow="Portfolio" title="All seven projects at a glance." items={v.glance} />
         {' '}
       </div>
       </>

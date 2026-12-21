@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Stage3D from '../components/three/Stage3D.jsx';
+import AtAGlance from '../components/seo/AtAGlance.jsx';
 import '../styles/pages/solutions.css';
 
 // Ported from the IYANEXT design source (Solutions.dc.html).
@@ -36,6 +37,7 @@ class SolutionsPage extends React.Component {
   });
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
+  glance: Object.values(D).map((c) => ({ title: c.name, meta: c.h, rows: [{ label: 'Where it starts', value: c.start }, { label: 'What we put in place', value: c.place }, { label: 'Built on', value: c.prod }] })),
   c: c,
   is: is,
   cur: D[ind],
@@ -412,6 +414,8 @@ class SolutionsPage extends React.Component {
             </div>
           </div>
         </section>
+        {' '}
+        <AtAGlance id="all-industries" eyebrow="Industry solutions" title="All six industries at a glance." items={v.glance} />
         {' '}
         <section>
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>

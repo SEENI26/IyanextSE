@@ -1,5 +1,6 @@
 import React from 'react';
 import ProductShowcase from '../components/products/ProductShowcase.jsx';
+import AtAGlance from '../components/seo/AtAGlance.jsx';
 import '../styles/pages/products.css';
 
 // What the showcase adds to each product: category, industry, an icon per feature,
@@ -50,6 +51,7 @@ class ProductsPage extends React.Component {
   const c = P[key];
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
+  glance: Object.values(P).map((c) => ({ title: c.name, meta: [c.who, c.platform].filter((x) => x && !x.startsWith('[')).join(' · '), text: c.sum, points: c.f || [] })),
   is: is,
   show: { k: key, ...c, ...SHOW[key] },
   cur: { name: c.name, tag: c.tag, acc: c.acc, glow: c.glow, w: c.w, sum: c.sum, platform: c.platform, who: c.who, works: c.works, f0: (c.f && c.f[0]) || F(1), f1: (c.f && c.f[1]) || F(2), f2: (c.f && c.f[2]) || F(3), f3: (c.f && c.f[3]) || F(4) },
@@ -233,6 +235,8 @@ class ProductsPage extends React.Component {
             ) : null}
           </div>
         </section>
+        {' '}
+        <AtAGlance id="all-products" eyebrow="Products" title="All six products at a glance." items={v.glance} />
         {' '}
         <section style={{ background: "#012552", color: "#FFFFFF" }}>
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>

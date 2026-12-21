@@ -1,19 +1,31 @@
 import { lazy } from 'react';
 
+// Pages whose code has already been loaded, by path. Rendering one of these skips React.lazy,
+// so prerendered HTML and the first paint in the browser never show a loading placeholder.
+export const loadedPages = {};
+
 // One entry per page. `slug` scopes that page's CSS (.pg-<slug>) and marks the active nav item.
 export const ROUTES = [
-  { path: '/', slug: 'home', title: 'IYANEXT | Software development and technology solutions', Page: lazy(() => import('./pages/HomePage.jsx')) },
-  { path: '/services', slug: 'services', title: 'Services | IYANEXT', Page: lazy(() => import('./pages/ServicesPage.jsx')) },
-  { path: '/solutions', slug: 'solutions', title: 'Solutions | IYANEXT', Page: lazy(() => import('./pages/SolutionsPage.jsx')) },
-  { path: '/products', slug: 'products', title: 'Products | IYANEXT', Page: lazy(() => import('./pages/ProductsPage.jsx')) },
-  { path: '/portfolio', slug: 'portfolio', title: 'Portfolio | IYANEXT', Page: lazy(() => import('./pages/PortfolioPage.jsx')) },
-  { path: '/about', slug: 'about', title: 'About | IYANEXT', Page: lazy(() => import('./pages/AboutPage.jsx')) },
-  { path: '/contact', slug: 'contact', title: 'Contact | IYANEXT', Page: lazy(() => import('./pages/ContactPage.jsx')) },
-  { path: '/privacy-policy', slug: 'privacy', title: 'Privacy Policy | IYANEXT', Page: lazy(() => import('./pages/PrivacyPage.jsx')) },
-  { path: '/terms-of-service', slug: 'terms', title: 'Terms of Service | IYANEXT', Page: lazy(() => import('./pages/TermsPage.jsx')) },
+  { path: '/', slug: 'home', title: 'IYANEXT | Software development and technology solutions', load: () => import('./pages/HomePage.jsx'), Page: lazy(() => import('./pages/HomePage.jsx')) },
+  { path: '/services', slug: 'services', title: 'Services | IYANEXT', load: () => import('./pages/ServicesPage.jsx'), Page: lazy(() => import('./pages/ServicesPage.jsx')) },
+  { path: '/solutions', slug: 'solutions', title: 'Solutions | IYANEXT', load: () => import('./pages/SolutionsPage.jsx'), Page: lazy(() => import('./pages/SolutionsPage.jsx')) },
+  { path: '/products', slug: 'products', title: 'Products | IYANEXT', load: () => import('./pages/ProductsPage.jsx'), Page: lazy(() => import('./pages/ProductsPage.jsx')) },
+  { path: '/portfolio', slug: 'portfolio', title: 'Portfolio | IYANEXT', load: () => import('./pages/PortfolioPage.jsx'), Page: lazy(() => import('./pages/PortfolioPage.jsx')) },
+  { path: '/about', slug: 'about', title: 'About | IYANEXT', load: () => import('./pages/AboutPage.jsx'), Page: lazy(() => import('./pages/AboutPage.jsx')) },
+  { path: '/contact', slug: 'contact', title: 'Contact | IYANEXT', load: () => import('./pages/ContactPage.jsx'), Page: lazy(() => import('./pages/ContactPage.jsx')) },
+  { path: '/privacy-policy', slug: 'privacy', title: 'Privacy Policy | IYANEXT', load: () => import('./pages/PrivacyPage.jsx'), Page: lazy(() => import('./pages/PrivacyPage.jsx')) },
+  { path: '/terms-of-service', slug: 'terms', title: 'Terms of Service | IYANEXT', load: () => import('./pages/TermsPage.jsx'), Page: lazy(() => import('./pages/TermsPage.jsx')) },
 ];
 
 export function routeFor(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
   return ROUTES.find((r) => r.path === clean) || null;
+}
+
+// Loads a route's page code and records it, so the next render can use it directly.
+export async function preloadRoute(pathname) {
+  const route = routeFor(pathname);
+  if (!route || loadedPages[route.path]) return;
+  const mod = await route.load();
+  loadedPages[route.path] = mod.default;
 }

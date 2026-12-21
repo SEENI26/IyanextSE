@@ -31,6 +31,19 @@ export function createApp() {
     })
   );
   app.use(compression());
+
+  // One address per page: www.iyanext.com and URLs with a trailing slash redirect to the
+  // canonical address, so search engines do not see the same page twice.
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    const host = String(req.headers.host || '');
+    const pathOk = req.path === '/' || !req.path.endsWith('/');
+    if (!host.startsWith('www.') && pathOk) return next();
+    const target = (req.path.replace(/\/+$/, '') || '/') + req.originalUrl.slice(req.path.length);
+    const base = host.startsWith('www.') ? `${req.protocol === 'http' && !config.isProduction ? 'http' : 'https'}://${host.slice(4)}` : '';
+    return res.redirect(301, base + target);
+  });
+
   app.use(express.json({ limit: '20kb' }));
 
   // ----- API -----
@@ -45,12 +58,17 @@ export function createApp() {
     // Hashed build assets never change, so browsers may cache them for a year.
     app.use('/assets', express.static(path.join(config.clientDist, 'assets'), { immutable: true, maxAge: '1y' }));
     app.use('/fonts', express.static(path.join(config.clientDist, 'fonts'), { immutable: true, maxAge: '1y' }));
-    app.use(express.static(config.clientDist, { index: false, maxAge: '1h' }));
-    // Every other GET is a client-side route.
+    app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h' }));
+    // Each page was prerendered to <path>/index.html at build time (client/scripts/prerender.mjs).
+    // Anything else is a real 404, so stray URLs are not indexed as copies of the home page.
+    const notFound = path.join(config.clientDist, '404.html');
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next();
       res.set('Cache-Control', 'no-cache');
-      return res.sendFile(indexHtml);
+      const rel = req.path === '/' ? 'index.html' : path.join(req.path.slice(1), 'index.html');
+      const file = path.join(config.clientDist, rel);
+      if (!rel.includes('..') && file.startsWith(config.clientDist) && fs.existsSync(file)) return res.sendFile(file);
+      return res.status(404).sendFile(fs.existsSync(notFound) ? notFound : indexHtml);
     });
   } else {
     app.get('/', (req, res) => res.type('text').send('API is running. Build the client (npm run build) to serve the site from here.'));

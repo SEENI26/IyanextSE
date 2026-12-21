@@ -25,3 +25,6 @@ launch-film/audio/downloads/
 
 # Blender autosave backups
 *.blend1
+
+# Build-time render bundle (client/scripts/prerender.mjs)
+client/dist-ssr/
