@@ -9,7 +9,7 @@ import { routeFor } from '../../routes.js';
 
 // Shared frame for every page: navigation on top, call to action and footer below.
 export default function Layout({ children }) {
-  const { pathname, key } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const route = routeFor(pathname);
   const slug = route ? route.slug : 'home';
   const [menuOpen, setMenuOpen] = useState(false);
@@ -17,9 +17,25 @@ export default function Layout({ children }) {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     setMenuOpen(false);
-  }, [pathname, key]);
+    // A link to a section (for example /services#all-services) lands on that section once the
+    // page has rendered; any other navigation starts at the top.
+    const target = hash ? decodeURIComponent(hash.slice(1)) : '';
+    if (!target) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    let tries = 0;
+    const id = setInterval(() => {
+      const el = document.getElementById(target);
+      if (el || ++tries > 40) {
+        clearInterval(id);
+        if (el) el.scrollIntoView();
+        else window.scrollTo(0, 0);
+      }
+    }, 50);
+    return () => clearInterval(id);
+  }, [pathname, hash, key]);
 
   return (
     <div className={'site pg-' + slug}>

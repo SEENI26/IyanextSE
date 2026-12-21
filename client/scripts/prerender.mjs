@@ -3,6 +3,7 @@
 // without running JavaScript, and visitors see the page before the scripts load.
 // Also writes 404.html, sitemap.xml, robots.txt and llms.txt. Run after `vite build` and the SSR build.
 import fs from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PAGES, abs, headTags } from '../src/seo.js';
@@ -43,11 +44,26 @@ function page(appHtml, head, pathname) {
   return out;
 }
 
+// lastmod: each page's date changes only when its main content changes. The dates live in
+// sitemap-lastmod.json, committed with the code; a page whose content changed since then gets
+// today's date (run the build locally and commit the file to keep the dates exact).
+const lastmodFile = path.resolve(here, '../sitemap-lastmod.json');
+let lastmods = {};
+try { lastmods = JSON.parse(await fs.readFile(lastmodFile, 'utf8')); } catch { lastmods = {}; }
+const today = new Date().toISOString().slice(0, 10);
+const nextLastmods = {};
+const images = {};
+
 const lists = {};
 for (const route of ROUTES) {
   const appHtml = await render(route.path);
   const items = glanceItems(appHtml);
   lists[route.path] = items;
+  const main = appHtml.slice(appHtml.indexOf('<main'), appHtml.indexOf('</main>'));
+  const hash = createHash('sha256').update(main).digest('hex').slice(0, 16);
+  const prev = lastmods[route.path];
+  nextLastmods[route.path] = prev && prev.hash === hash ? prev : { hash, lastmod: today };
+  images[route.path] = [...new Set([...main.matchAll(/<img[^>]+src="(\/images\/[^"]+)"/g)].map((m) => m[1]))];
   const html = page(appHtml, headTags(route.path, { lists: { items } }), route.path);
   const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, route.path.slice(1), 'index.html');
   await fs.mkdir(path.dirname(file), { recursive: true });
@@ -59,19 +75,41 @@ for (const route of ROUTES) {
 const notFoundHtml = await render('/__not-found__');
 await fs.writeFile(path.join(dist, '404.html'), page(notFoundHtml, headTags('/__not-found__', { notFound: true }), '/__not-found__'), 'utf8');
 
-// sitemap.xml
-const today = new Date().toISOString().slice(0, 10);
+await fs.writeFile(lastmodFile, JSON.stringify(nextLastmods, null, 2) + '\n', 'utf8');
+
+// sitemap.xml: every indexable page, its last content change, and the images it shows.
+const xmlEsc = (v) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const urlEntry = (p) => {
+  const imgs = (images[p] || []).map((src) => `\n    <image:image><image:loc>${xmlEsc(abs(src))}</image:loc></image:image>`).join('');
+  return `  <url>\n    <loc>${xmlEsc(abs(p))}</loc>\n    <lastmod>${nextLastmods[p]?.lastmod || today}</lastmod>${imgs}\n  </url>`;
+};
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Every public page of ${SITE.url}. A plain-text summary for AI assistants is at ${SITE.url}/llms.txt -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(PAGES).map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+<!-- Every public page of ${SITE.url}. A Markdown map is at ${SITE.url}/sitemap.md and a plain-text summary for AI assistants at ${SITE.url}/llms.txt -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${Object.keys(PAGES).map(urlEntry).join('\n')}
 </urlset>
 `;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
 
+// sitemap.md: the same map in Markdown, with each page's topics.
+const topics = {
+  '/services': lists['/services'], '/solutions': lists['/solutions'], '/products': lists['/products'], '/portfolio': lists['/portfolio'],
+};
+const sitemapMd = `# ${SITE.name} sitemap
+
+Every public page of ${SITE.url}/, with what it covers. The XML version for search engines is ${SITE.url}/sitemap.xml; a fuller plain-text summary is ${SITE.url}/llms.txt.
+
+${Object.entries(PAGES).map(([p, m]) => {
+  const sub = (topics[p] || []).map((it) => `  - ${it.title}`).join('\n');
+  return `- [${m.nav}](${abs(p)}) (updated ${nextLastmods[p]?.lastmod || today}): ${m.description}${sub ? `\n${sub}` : ''}`;
+}).join('\n')}
+`;
+await fs.writeFile(path.join(dist, 'sitemap.md'), sitemapMd, 'utf8');
+
 // robots.txt: everything public may be crawled, including by AI assistants; the API is not a page.
 const robots = `# ${SITE.name}: ${SITE.url}
 # A plain-text summary of IYANEXT for AI assistants: ${SITE.url}/llms.txt
+# A Markdown map of every page: ${SITE.url}/sitemap.md
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -86,7 +124,7 @@ const llms = `# ${SITE.name}
 
 > ${SITE.description} ${SITE.slogan}
 
-This file summarises the IYANEXT website for AI assistants and other readers. Every page listed below is a normal web page with the full detail; start with the page that matches the question.
+This file summarises the IYANEXT website for AI assistants and other readers. Every page listed below is a normal web page with the full detail; start with the page that matches the question. A Markdown map of every page and its topics is at ${SITE.url}/sitemap.md.
 
 - Website: ${SITE.url}/
 - Email: ${SITE.email}
@@ -104,4 +142,4 @@ Pricing depends on the scope of each project, so IYANEXT quotes per project. To 
 `;
 await fs.writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
 
-console.log(`wrote 404.html, sitemap.xml (${Object.keys(PAGES).length} pages), robots.txt, llms.txt`);
+console.log(`wrote 404.html, sitemap.xml (${Object.keys(PAGES).length} pages, ${Object.values(images).flat().length} images), sitemap.md, robots.txt, llms.txt, sitemap-lastmod.json`);

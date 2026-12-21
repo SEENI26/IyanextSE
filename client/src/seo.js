@@ -77,6 +77,12 @@ export const PAGES = {
     type: 'WebPage',
     nav: 'Terms of Service',
   },
+  '/sitemap': {
+    title: 'Sitemap | IYANEXT',
+    description: 'Every page on the IYANEXT website: services, industry solutions, products, portfolio, about, contact and the legal pages.',
+    type: 'WebPage',
+    nav: 'Sitemap',
+  },
 };
 
 export const NOT_FOUND = {

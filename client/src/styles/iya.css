@@ -15,6 +15,9 @@
 }
 
 /* ---------- floating button ---------- */
+/* Only the button takes clicks; the (often invisible) tooltip beside it must not cover the page. */
+.iya-launch { pointer-events: none; }
+.iya-fab { pointer-events: auto; }
 .iya-launch { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 58; display: flex; align-items: center; flex-direction: row-reverse; gap: 12px; }
 .iya-fab { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--iya-blue); color: #FFFFFF; cursor: pointer; box-shadow: 0 14px 30px -12px rgba(49, 86, 163, 0.75), 0 4px 10px rgba(30, 41, 59, 0.12); transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
 .iya-fab:hover { transform: translateY(-2px); background: var(--iya-blue-d); box-shadow: 0 18px 34px -12px rgba(49, 86, 163, 0.85), 0 4px 10px rgba(30, 41, 59, 0.14); }

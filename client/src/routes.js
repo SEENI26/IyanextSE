@@ -15,6 +15,7 @@ export const ROUTES = [
   { path: '/contact', slug: 'contact', title: 'Contact | IYANEXT', load: () => import('./pages/ContactPage.jsx'), Page: lazy(() => import('./pages/ContactPage.jsx')) },
   { path: '/privacy-policy', slug: 'privacy', title: 'Privacy Policy | IYANEXT', load: () => import('./pages/PrivacyPage.jsx'), Page: lazy(() => import('./pages/PrivacyPage.jsx')) },
   { path: '/terms-of-service', slug: 'terms', title: 'Terms of Service | IYANEXT', load: () => import('./pages/TermsPage.jsx'), Page: lazy(() => import('./pages/TermsPage.jsx')) },
+  { path: '/sitemap', slug: 'sitemap', title: 'Sitemap | IYANEXT', load: () => import('./pages/SitemapPage.jsx'), Page: lazy(() => import('./pages/SitemapPage.jsx')) },
 ];
 
 export function routeFor(pathname) {
