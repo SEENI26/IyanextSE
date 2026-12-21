@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated: December 21, 2026**
+**Last updated: December 22, 2026**
 
 At IYANEXT, we respect your privacy. When you contact us, discuss a project, or use our website, you may share information with us. We take that responsibility seriously.
 
@@ -58,25 +58,35 @@ These providers may process relevant information as part of their services and a
 
 We may also share information when required by law.
 
-## 5. Cookies and Website Analytics
+## 5. Nex, Our Website Chat Assistant
+
+Our website has an AI chat assistant called Nex. When you chat with Nex:
+
+- Your messages are sent to Anthropic, the provider of the Claude AI models, to generate Nex's replies. Anthropic processes them under its own terms and privacy policy.
+- We store the conversation, together with basic technical information such as your IP address and browser type, to answer you, prevent misuse and improve the assistant. Chat conversations are deleted after six months.
+- If you choose to send an enquiry through the form inside the chat, we store the details you enter (such as your name, business name, mobile number, email and requirement) and use them to contact you about that enquiry. We only save these details after you tick the consent box.
+
+Nex is an AI assistant and can make mistakes. Please do not share passwords, bank or card details, or other sensitive personal information in the chat.
+
+## 6. Cookies and Website Analytics
 
 Our website may use cookies or analytics tools to understand how visitors use our website and to improve the browsing experience.
 
 You can control cookies through your browser settings. If we introduce additional tracking or marketing tools, we will provide appropriate information and consent options where required.
 
-## 6. Keeping Your Information Safe
+## 7. Keeping Your Information Safe
 
 We take reasonable measures to protect the information entrusted to us.
 
 However, no website, online service or electronic storage system can guarantee complete security. We encourage clients to avoid sharing unnecessary sensitive information and to use secure methods when sending confidential materials.
 
-## 7. How Long We Keep Information
+## 8. How Long We Keep Information
 
 We keep information only for as long as it is reasonably needed for communication, project delivery, support, business records or legal requirements.
 
 When information is no longer needed, we take reasonable steps to delete it or remove identifying details, where appropriate.
 
-## 8. Your Choices and Requests
+## 9. Your Choices and Requests
 
 You can contact us if you want to:
 
@@ -88,19 +98,19 @@ You can contact us if you want to:
 
 We will review reasonable requests and respond in accordance with applicable law.
 
-## 9. External Websites
+## 10. External Websites
 
 Our website may contain links to other websites or services. Once you visit an external website, its own privacy policy and terms apply.
 
 IYANEXT is not responsible for how independent third-party websites collect or use your information.
 
-## 10. Updates to This Policy
+## 11. Updates to This Policy
 
 We may update this Privacy Policy when our business, website or services change.
 
 The latest version will always be published on this page with its updated date.
 
-## 11. Contact Us
+## 12. Contact Us
 
 If you have any questions about your privacy or how we handle your information, please reach out.
 

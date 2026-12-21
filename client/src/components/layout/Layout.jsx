@@ -4,6 +4,7 @@ import Nav from './Nav.jsx';
 import Cta from './Cta.jsx';
 import Footer from './Footer.jsx';
 import MobileMenu from './MobileMenu.jsx';
+import IyaChat from '../iya/IyaChat.jsx';
 import { routeFor } from '../../routes.js';
 
 // Shared frame for every page: navigation on top, call to action and footer below.
@@ -28,6 +29,7 @@ export default function Layout({ children }) {
       <div id="main">{children}</div>
       {slug !== 'contact' ? <Cta /> : null}
       <Footer />
+      <IyaChat />
     </div>
   );
 }

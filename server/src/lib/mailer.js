@@ -41,3 +41,30 @@ export async function notifyTeam(record) {
   });
   return true;
 }
+
+// Emails the team about an enquiry collected by Nex, the chat assistant.
+export async function notifyLead(lead) {
+  if (!mailEnabled) return false;
+  const lines = [
+    `Name: ${lead.customer_name}`,
+    `Business: ${lead.business_name || '-'}`,
+    `Mobile: ${lead.phone}`,
+    `Email: ${lead.email || '-'}`,
+    `Service: ${lead.service_type || '-'}`,
+    `Preferred contact: ${lead.preferred_contact}`,
+    `Agreed to be contacted: ${lead.consent ? 'yes' : 'no'}`,
+    '',
+    lead.project_description || '(no description)',
+    '',
+    `Chat session: ${lead.session_id || '-'}`,
+    `Reference: ${lead.id}`,
+  ];
+  await getTransport().sendMail({
+    from: config.mail.from,
+    to: config.mail.to,
+    ...(lead.email ? { replyTo: lead.email } : {}),
+    subject: `New chat enquiry: ${lead.service_type || 'General'} (${lead.customer_name})`,
+    text: lines.join('\n'),
+  });
+  return true;
+}
