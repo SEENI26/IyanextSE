@@ -1,0 +1,199 @@
+/* Site-wide base styles. Page-specific rules live in styles/pages and are scoped per route. */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #0B2545;
+  font-family: Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+  /* Type rendering: crisper glyphs, kerning on, aligned numerals. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+/* Headings break into even lines; paragraphs avoid a lone last word. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+#root { overflow-x: clip; }
+.site { position: relative; }
+.site a { color: #0F5FC2; }
+.site a:hover { color: #003B82; }
+.site :focus-visible { outline: 2px solid #62D9F5; outline-offset: 3px; }
+[data-stage] canvas { display: block; }
+
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 12px 18px; background: #003B82; color: #FFFFFF !important; border-radius: 4px; font-weight: 600; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+
+/* ---------- main navigation bar ---------- */
+/* Frosted bar with a hairline gradient edge taken from the logo (teal → navy → violet). */
+.nv-bar {
+  position: relative;
+  max-width: 1216px; margin: 0 auto; box-sizing: border-box;
+  min-height: 66px; padding: 8px 8px 8px 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(2, 27, 56, 0.06),
+    0 1px 2px rgba(2, 27, 56, 0.04),
+    0 8px 20px -6px rgba(2, 27, 56, 0.08),
+    0 24px 48px -20px rgba(0, 59, 130, 0.16);
+  transition: min-height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s, box-shadow 0.3s;
+}
+.nv-bar::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(105deg, rgba(0, 201, 190, 0.55), rgba(0, 59, 130, 0.10) 28%, rgba(0, 59, 130, 0.10) 72%, rgba(72, 48, 183, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.nv-bar.is-scrolled {
+  min-height: 60px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(2, 27, 56, 0.07),
+    0 2px 4px rgba(2, 27, 56, 0.05),
+    0 14px 32px -10px rgba(2, 27, 56, 0.16),
+    0 32px 64px -28px rgba(0, 59, 130, 0.28);
+}
+
+/* Links sit in a recessed track; a raised white chip slides to the hovered item. */
+.nv-links {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 13px;
+  background: rgba(11, 37, 69, 0.035);
+  box-shadow: inset 0 0 0 1px rgba(11, 37, 69, 0.05), inset 0 1px 2px rgba(11, 37, 69, 0.04);
+}
+.nv-pill {
+  position: absolute; left: 0; top: 0; height: 40px; border-radius: 9px; pointer-events: none;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(2, 27, 56, 0.06), 0 1px 2px rgba(2, 27, 56, 0.10), 0 6px 14px -6px rgba(0, 59, 130, 0.22);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+.site .nv-link {
+  position: relative; display: inline-flex; align-items: center; gap: 7px;
+  min-height: 40px; padding: 0 15px; border: 0; border-radius: 9px;
+  background: transparent; color: #3D5273;
+  font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.006em; line-height: 1;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: color 0.2s;
+}
+.site .nv-link:hover, .site .nv-link.is-lit { color: #021B38; }
+.site .nv-link[aria-current='page'] { color: #003B82; font-weight: 600; }
+.nv-link[aria-current='page']::after {
+  content: ""; position: absolute; left: 50%; bottom: 4px; width: 18px; height: 2px; border-radius: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #00C9BE, #1677E8);
+}
+.nv-chev { flex: none; opacity: 0.5; transition: transform 0.25s ease, opacity 0.2s; }
+.nv-link:hover .nv-chev, .nv-link.is-lit .nv-chev { opacity: 0.9; }
+
+/* Primary action: deep navy with a top highlight, a light sweep on hover and an arrow chip. */
+.site .nv-cta {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 48px; padding: 0 8px 0 22px; border-radius: 12px;
+  background: linear-gradient(180deg, #0B4FA6 0%, #003B82 55%, #002E68 100%);
+  color: #FFFFFF; font-size: 15px; font-weight: 600; letter-spacing: -0.006em; text-decoration: none; white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px #002A5E,
+    0 2px 4px rgba(2, 27, 56, 0.14),
+    0 10px 22px -8px rgba(0, 59, 130, 0.6);
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+}
+.site .nv-cta:hover {
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 1px #002A5E,
+    0 0 0 4px rgba(98, 217, 245, 0.18),
+    0 4px 8px rgba(2, 27, 56, 0.16),
+    0 16px 30px -10px rgba(0, 59, 130, 0.7);
+}
+.nv-cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nv-cta:hover::before { transform: translateX(120%); }
+.nv-cta-ic {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgba(98, 217, 245, 0.14); color: #62D9F5;
+  box-shadow: inset 0 0 0 1px rgba(98, 217, 245, 0.3);
+  transition: background 0.25s;
+}
+.nv-cta-ic svg { transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.nv-cta:hover .nv-cta-ic { background: rgba(98, 217, 245, 0.24); }
+.nv-cta:hover .nv-cta-ic svg { transform: translateX(2px); }
+
+.nv-menu {
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 11px; cursor: pointer;
+  background: rgba(11, 37, 69, 0.04); color: #003B82;
+  box-shadow: inset 0 0 0 1px rgba(11, 37, 69, 0.08);
+}
+
+/* ---------- mobile navigation ---------- */
+.menu-panel { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #012552; color: #FFFFFF; padding: 20px clamp(20px, 6vw, 40px) 32px; overflow-y: auto; }
+.site .menu-panel a { color: #FFFFFF; text-decoration: none; }
+.site .menu-panel a:hover { color: #62D9F5; }
+.menu-head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.06em; }
+.menu-close { align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 6px; border: 1.5px solid currentColor; background: none; color: inherit; cursor: pointer; }
+.menu-close { display: inline-flex; }
+.menu-links { display: flex; flex-direction: column; margin: 24px 0; border-top: 1px solid rgba(214, 230, 251, 0.25); }
+.menu-links a { display: flex; align-items: center; justify-content: space-between; min-height: 64px; border-bottom: 1px solid rgba(214, 230, 251, 0.25); font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; }
+.site .menu-panel .menu-links a[aria-current='page'] { color: #62D9F5; }
+.site .menu-panel .menu-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 4px; background: #62D9F5; color: #012552 !important; font-weight: 700; font-size: 17px; }
+.menu-meta { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+
+/* Below this width the desktop links no longer fit on one row: the bar keeps the
+   logo and shows its menu button instead. */
+@media (max-width: 1120px) {
+  .site header nav[aria-label='Main'] > div,
+  .site header nav[aria-label='Main'] > a:last-of-type { display: none !important; }
+  .site header nav[aria-label='Main'] > button[aria-label='Open menu'] { display: inline-flex !important; }
+  .site header nav[aria-label='Main'] { padding-left: 16px !important; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  /* 3D stages are sized for desktop; give them less height on a phone. */
+  [data-stage='hero'] { height: 400px !important; }
+  [data-stage='universe'] { height: 340px !important; }
+  [data-stage='infinity'] { height: 300px !important; }
+  [data-stage='portal'] { height: 320px !important; }
+  [data-stage='contact'] { height: 280px !important; }
+  /* The floating glass cards around the hero sculpture need more room than a phone has. */
+  [data-stage='hero'] > div ~ div { display: none !important; }
+  /* Fixed-size CSS 3D pieces (carousel, gallery wall) are scaled down as a whole. */
+  .fit-phone { zoom: 0.66; }
+}
+
+@media (max-width: 400px) {
+  .fit-phone { zoom: 0.58; }
+}
+
+@media (max-width: 480px) {
+  /* Full-width primary action in the contact form, so its label stays on one line. */
+  .pg-contact form button[type="submit"] { align-self: stretch !important; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Dot & Ring cursor (components/effects/DotRingCursor.jsx): hide the system
+   cursor only inside a wrapped section, and only while the custom one shows. */
+.dr-cursor-on, .dr-cursor-on * { cursor: none !important; }
+/* While the Dot & Ring cursor is showing, hide the site-wide ring and trail. */
+.dr-cursor-active [data-site-cursor] { visibility: hidden !important; }

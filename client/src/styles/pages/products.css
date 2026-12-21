@@ -1,0 +1,79 @@
+/* Styles for the ProductsPage route. Scoped by the .pg-products class set in Layout. */
+.pg-products h1, .pg-products h2, .pg-products h3, .pg-products h4 {text-wrap:balance}
+.pg-products p, .pg-products li {text-wrap:pretty}
+.pg-products a {color:#0F5FC2}
+.pg-products a:hover {color:#003B82}
+.pg-products button:focus-visible, .pg-products a:focus-visible, .pg-products input:focus-visible {outline:2px solid #1677E8;outline-offset:3px}
+@keyframes products-drift {from{translate:0 0}to{translate:0 -12px}}
+/* The product on the stand turns slowly from side to side. */
+@keyframes products-sway {from{transform:rotateY(-26deg) rotateX(4deg)}to{transform:rotateY(18deg) rotateX(4deg)}}
+@keyframes products-spinz {from{transform:rotateZ(0deg)}to{transform:rotateZ(360deg)}}
+@keyframes products-popA {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes products-popB {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes products-rv {from{opacity:0;translate:0 56px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@supports (animation-timeline: view()) {
+}
+@media (prefers-reduced-motion: reduce) {
+.pg-products * {animation:none!important;transition:none!important}
+}
+
+/* ── Product showcase: info card, 3D stand, facts card, feature grid ───────────── */
+.pl-show{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,2fr) minmax(240px,.9fr);grid-template-areas:"info stage facts" "feat feat feat";gap:28px 32px;align-items:center}
+.pl-col-info{grid-area:info;display:flex;flex-direction:column;gap:20px;min-width:0}
+.pl-facts{grid-area:facts;min-width:0}
+.pl-features{grid-area:feat;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 0 0;padding:0;list-style:none}
+
+.pl-stage{grid-area:stage;position:relative;height:490px;min-width:0}
+.pl-stage::before{content:"";position:absolute;left:50%;top:46%;width:min(92%,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent 72%);opacity:.55;pointer-events:none}
+.pl-caption{position:absolute;left:50%;bottom:4px;translate:-50% 0;display:flex;gap:.7em;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5A7BB0;white-space:nowrap;pointer-events:none}
+.pl-hint{display:none}
+.pl-note + .pl-hint::before{content:"·";margin-right:.7em}
+@media (hover:hover) and (pointer:fine){.pl-stage[data-stage] .pl-hint{display:inline}}
+
+.pl-card{position:relative;box-sizing:border-box;border:1px solid rgba(255,255,255,.95);border-radius:16px;background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(255,255,255,.6));-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,59,130,.06),0 20px 44px -22px rgba(0,59,130,.32);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
+.pl-card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,59,130,.08),0 30px 56px -24px rgba(0,59,130,.42)}
+
+.pl-eyebrow{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0F5FC2}
+
+.pl-info{display:flex;flex-direction:column;gap:12px;padding:30px 28px 28px;overflow:hidden}
+.pl-info::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#1677E8)}
+.pl-name{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,2.5vw,38px);line-height:1.08;letter-spacing:-.015em;color:#003B82}
+.pl-sum{margin:0;font-size:16.5px;line-height:1.6;color:#3D5273}
+
+.pl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.pg-products .pl-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:52px;padding:0 22px;border:1.5px solid #003B82;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,color .25s}
+.pg-products .pl-btn svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.pg-products .pl-btn:hover{transform:translateY(-2px)}
+.pg-products .pl-btn:hover svg{transform:translateX(3px)}
+.pg-products .pl-btn-primary{background:#003B82;color:#FFFFFF;box-shadow:0 14px 28px -14px rgba(0,59,130,.75)}
+.pg-products .pl-btn-primary:hover{background:#0F5FC2;border-color:#0F5FC2;color:#FFFFFF;box-shadow:0 18px 32px -14px rgba(15,95,194,.8)}
+.pg-products .pl-btn-ghost{background:rgba(255,255,255,.8);color:#003B82}
+.pg-products .pl-btn-ghost:hover{background:#003B82;color:#FFFFFF}
+.pg-products .pl-link{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+
+.pl-facts{padding:26px 26px 12px}
+.pl-facts dl{margin:14px 0 0}
+.pl-fact{display:grid;grid-template-columns:36px minmax(0,1fr);grid-template-areas:"ico label" "ico value";column-gap:14px;row-gap:2px;align-items:center;padding:13px 0;border-top:1px solid #D5E3F7}
+.pl-fact-ico{grid-area:ico;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#EAF3FF;color:#0F5FC2}
+.pl-fact dt{grid-area:label;font-size:13px;color:#5A6E8C}
+.pl-fact dd{grid-area:value;margin:0;font-size:15.5px;font-weight:600;line-height:1.35;color:#0B2545}
+
+.pl-feat{display:flex;align-items:center;gap:14px;padding:18px 20px}
+.pl-feat-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(140deg,#003B82,#1677E8);color:#FFFFFF;box-shadow:0 10px 18px -10px rgba(0,59,130,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pl-feat:hover .pl-feat-ico{transform:scale(1.08) rotate(-4deg)}
+.pl-feat-text{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.35;color:#0B2545}
+.pl-feat-num{flex:0 0 auto;align-self:flex-start;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#9DB6DA}
+
+@media (max-width:1100px){
+.pl-show{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "info facts" "feat feat";align-items:start}
+.pl-stage{height:440px}
+.pl-features{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+.pl-show{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage" "info" "facts" "feat";gap:20px}
+.pl-stage{height:320px}
+.pl-features{grid-template-columns:minmax(0,1fr)}
+.pl-info{padding:26px 22px 22px}
+.pl-facts{padding:22px 22px 8px}
+.pl-actions .pl-btn{flex:1 1 100%}
+}

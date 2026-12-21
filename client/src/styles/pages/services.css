@@ -1,0 +1,23 @@
+/* Styles for the ServicesPage route. Scoped by the .pg-services class set in Layout. */
+.pg-services h1, .pg-services h2, .pg-services h3, .pg-services h4 {text-wrap:balance}
+.pg-services p, .pg-services li {text-wrap:pretty}
+.pg-services a {color:#0F5FC2}
+.pg-services a:hover {color:#003B82}
+.pg-services button:focus-visible, .pg-services a:focus-visible {outline:2px solid #62D9F5;outline-offset:3px}
+.pg-services .ob {transition:scale .3s ease}
+.pg-services .ob:hover {scale:1.1}
+@keyframes services-drift {from{translate:0 0}to{translate:0 -12px}}
+@keyframes services-turn {from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@keyframes services-spinz {from{transform:rotateZ(0deg)}to{transform:rotateZ(360deg)}}
+@keyframes services-wob {from{transform:rotateX(10deg) rotateY(-32deg)}to{transform:rotateX(10deg) rotateY(26deg)}}
+@keyframes services-dash {to{background-position:16px 0}}
+@keyframes services-popA {from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes services-popB {from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes services-rv {from{opacity:0;translate:0 56px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes services-cam {from{rotate:x 9deg}to{rotate:x -7deg}}
+@supports (animation-timeline: view()) {
+.pg-services .cam {animation:services-cam linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@media (prefers-reduced-motion: reduce) {
+.pg-services * {animation:none!important;transition:none!important}
+}

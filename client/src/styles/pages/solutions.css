@@ -1,0 +1,17 @@
+/* Styles for the SolutionsPage route. Scoped by the .pg-solutions class set in Layout. */
+.pg-solutions h1, .pg-solutions h2, .pg-solutions h3, .pg-solutions h4 {text-wrap:balance}
+.pg-solutions p, .pg-solutions li {text-wrap:pretty}
+.pg-solutions a {color:#0F5FC2}
+.pg-solutions a:hover {color:#003B82}
+.pg-solutions button:focus-visible, .pg-solutions a:focus-visible {outline:2px solid #62D9F5;outline-offset:3px}
+@keyframes solutions-flow {to{stroke-dashoffset:-2.4}}
+@keyframes solutions-popA {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes solutions-popB {from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+@keyframes solutions-rv {from{opacity:0;translate:0 56px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes solutions-cam {from{rotate:x 12deg}to{rotate:x -8deg}}
+@supports (animation-timeline: view()) {
+.pg-solutions .cam {animation:solutions-cam linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+}
+@media (prefers-reduced-motion: reduce) {
+.pg-solutions * {animation:none!important;transition:none!important}
+}

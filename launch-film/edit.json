@@ -1,0 +1,15 @@
+[
+  {"frame":0,"kind":"brand","label":"Selection frame opens and wipes the IYANEXT logo into view","readable":20},
+  {"frame":30,"kind":"copy","label":"What IYANEXT makes","line":"Websites, custom software and AI agents.","role":"promise","readable":30,"read_until":108,"carry":"the selection frame"},
+  {"frame":120,"kind":"copy","label":"Blocks snap into a browser one per 8th note","line":"Build the website.","role":"proof","readable":134,"read_until":204,"carry":"the page blocks"},
+  {"frame":204,"kind":"copy","label":"Same blocks reflow into a phone","line":"Build the app.","role":"proof","readable":216,"read_until":276,"carry":"the page blocks"},
+  {"frame":276,"kind":"copy","label":"Same blocks reflow into a dashboard; picture becomes chart","line":"Build custom software.","role":"proof","readable":288,"read_until":360,"carry":"the three cards"},
+  {"frame":360,"kind":"copy","label":"Cards become workflow nodes; three runs, each faster","line":"Automate the repetitive work.","role":"proof","readable":372,"read_until":591,"carry":"the middle node"},
+  {"frame":600,"kind":"copy","label":"Middle node opens into the revenue chart; line draws up","line":"Grow.","role":"payoff","readable":610,"read_until":713,"carry":"the white card"},
+  {"frame":720,"kind":"copy","label":"Floor plan: rooms selected, areas read off","line":"AI that reads drawings.","role":"proof","readable":734,"read_until":840},
+  {"frame":840,"kind":"copy","label":"Call: caller asks, agent confirms the booking","line":"AI that answers calls.","role":"proof","readable":850,"read_until":960},
+  {"frame":960,"kind":"copy","label":"Plate detected, read and checked","line":"AI that checks plates.","role":"proof","readable":970,"read_until":1080},
+  {"frame":1080,"kind":"copy","label":"Twelve services drift past in four rows","line":"One team, from first design to support.","role":"promise","readable":1100,"read_until":1296},
+  {"frame":1320,"kind":"brand","label":"Frame opens on the logo; tagline words land on 8ths; email","line":"Build. Automate. Grow.","role":"signature","readable":1385,"read_until":1560},
+  {"frame":1410,"kind":"copy","label":"Contact","line":"hello@iyanext.com","role":"action","readable":1420,"read_until":1560}
+]

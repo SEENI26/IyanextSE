@@ -1,0 +1,43 @@
+/* Styles for the AboutPage route. Scoped by the .pg-about class set in Layout. */
+.pg-about h1, .pg-about h2, .pg-about h3, .pg-about h4 {text-wrap:balance}
+.pg-about p, .pg-about li {text-wrap:pretty}
+.pg-about a {color:#0F5FC2}
+.pg-about a:hover {color:#003B82}
+.pg-about button:focus-visible, .pg-about a:focus-visible {outline:2px solid #1677E8;outline-offset:3px}
+@keyframes about-drift {from{translate:0 0}to{translate:0 -14px}}
+@keyframes about-flapL {from{transform:rotate(-11deg)}to{transform:rotate(9deg)}}
+@keyframes about-flapR {from{transform:rotate(12deg)}to{transform:rotate(-9deg)}}
+@keyframes about-spinz {from{transform:rotateZ(0deg)}to{transform:rotateZ(360deg)}}
+@keyframes about-sway {from{transform:rotateY(-16deg) rotateX(4deg)}to{transform:rotateY(16deg) rotateX(-3deg)}}
+@keyframes about-rise {from{opacity:0;translate:0 0.5em;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes about-popA {from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes about-popB {from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes about-rv {from{opacity:0;translate:0 56px;filter:blur(8px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@supports (animation-timeline: view()) {
+}
+@media (prefers-reduced-motion: reduce) {
+.pg-about * {animation:none!important;transition:none!important}
+}
+
+/* Founder journey: a timeline with a line down the left, the period, then the step. */
+.ab-journey{position:relative;margin:0;padding:0;list-style:none}
+.ab-step:not(:last-child)::before{content:"";position:absolute;left:11px;top:16px;bottom:-14px;width:2px;background:linear-gradient(#0F5FC2,#7FB4F0)}
+.ab-step{position:relative;display:grid;grid-template-columns:24px 190px minmax(0,1fr);column-gap:28px;padding:0 0 46px}
+.ab-step:last-child{padding-bottom:0}
+.ab-dot{position:relative;z-index:1;box-sizing:border-box;width:24px;height:24px;margin-top:3px;border:5px solid #0F5FC2;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 6px #FFFFFF}
+.ab-step:last-child .ab-dot{border-color:#003B82;background:#62D9F5}
+.ab-when{padding-top:3px;font-size:17px;font-weight:600;color:#0F5FC2}
+.ab-body h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;line-height:1.2;color:#003B82}
+.ab-body p{margin:10px 0 0;max-width:720px;font-size:18px;line-height:1.6;color:#3D5273}
+@media (max-width:720px){
+.ab-step{grid-template-columns:24px minmax(0,1fr);column-gap:18px;padding-bottom:36px}
+.ab-when{grid-column:2;margin-bottom:6px}
+.ab-body{grid-column:2}
+.ab-body h4{font-size:21px}
+.ab-body p{font-size:17px}
+}
+
+/* What the name means: the letters that spell IYANEXT are picked out in colour. */
+.ab-name{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(40px,7.4vw,112px);line-height:1.02;letter-spacing:-.03em;color:#0B2545}
+.ab-cap{color:#1677E8}
+.ab-next{background:linear-gradient(90deg,#1677E8,#0F5FC2 45%,#4B5FD9);-webkit-background-clip:text;background-clip:text;color:transparent}

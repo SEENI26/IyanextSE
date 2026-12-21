@@ -1,0 +1,16 @@
+[
+  {"frame":0,"kind":"copy","label":"Question builds word group by word group; underline draws","line":"Is your business ready for digital growth?","role":"question","readable":60,"read_until":165},
+  {"frame":180,"kind":"brand","label":"Frame opens on the logo","line":"Welcome to IYANEXT","role":"name","readable":200,"read_until":348},
+  {"frame":234,"kind":"copy","label":"Tagline lands in two halves","line":"Your Business. Our Technology.","role":"promise","readable":265,"read_until":348},
+  {"frame":360,"kind":"copy","label":"Items scanned into a bill; total; print; audiences","line":"Smart offline billing software.","role":"proof","readable":374,"read_until":593,"feature":"Offline billing"},
+  {"frame":600,"kind":"copy","label":"The same bill synced online; stock drops by one; locations in sync","line":"Online billing, from anywhere.","role":"proof","readable":614,"read_until":833,"feature":"Online billing"},
+  {"frame":840,"kind":"copy","label":"Store website; the product is added to cart","line":"Websites, web apps and e-commerce.","role":"proof","readable":854,"read_until":1073,"feature":"Websites"},
+  {"frame":1080,"kind":"copy","label":"Map pin and Business Profile; set up and managed","line":"Google Business Profile, set up and managed.","role":"proof","readable":1094,"read_until":1313,"feature":"Google Business Profile"},
+  {"frame":1320,"kind":"copy","label":"Customer asks about the product; AI agent replies","line":"WhatsApp AI agents answer enquiries.","role":"proof","readable":1334,"read_until":1553,"feature":"WhatsApp AI agents"},
+  {"frame":1560,"kind":"copy","label":"The enquiry moves Customers → Sales → Follow-ups","line":"Manage customers, sales and follow-ups.","role":"proof","readable":1574,"read_until":1793,"feature":"CRM"},
+  {"frame":1800,"kind":"copy","label":"All six scenes gather as tiles; frame visits each","line":"From billing software to complete business applications.","role":"summary","readable":1860,"read_until":2031},
+  {"frame":2040,"kind":"brand","label":"Logo; needs line; tagline; CTA","line":"We build technology around your business needs.","role":"promise","readable":2075,"read_until":2400},
+  {"frame":2100,"kind":"copy","label":"Tagline","line":"Your Business. Our Technology.","role":"signature","readable":2125,"read_until":2400},
+  {"frame":2160,"kind":"copy","label":"Call to action","line":"Visit iyanext.com","role":"action","readable":2170,"read_until":2400},
+  {"frame":2196,"kind":"copy","label":"Closing line","line":"Let's build your digital future together.","role":"close","readable":2215,"read_until":2400}
+]
