@@ -160,20 +160,6 @@ class Nav extends React.Component {
     const v = this.renderVals();
     return (
       <>
-      <div style={{ background: "#003B82", color: "#FFFFFF", fontFamily: "Inter, system-ui, sans-serif" }}>
-        <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "8px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "4px 24px", fontSize: "14px", letterSpacing: "0.04em" }}>
-          <span>
-            {"Software development & technology solutions"}
-          </span>
-          <span>
-            <a href="mailto:hello@iyanext.com" style={{ color: "#FFFFFF" }}>hello@iyanext.com</a>
-            {' '}
-            ·
-            {' '}
-            <a href="tel:+917540055280" style={{ color: "#FFFFFF" }}>+91 75400 55280</a>
-          </span>
-        </div>
-      </div>
       <header onMouseLeave={v.closeAll} style={{ position: "sticky", top: "0", zIndex: "20", fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", width: "100%", boxSizing: "border-box", padding: `${v.bar?.pad} clamp(12px, 3vw, 32px)`, transition: "padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
         <nav aria-label="Main" className={v.bar?.cls}>
           <Link aria-label="IYANEXT home" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "44px", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "24px", letterSpacing: "0.08em", color: "#003B82", textDecoration: "none" }} to="/">
