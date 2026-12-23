@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -11,6 +11,16 @@ import StepsScene from './scenes/StepsScene.jsx';
 import PortalScene from './scenes/PortalScene.jsx';
 import ContactScene from './scenes/ContactScene.jsx';
 import ProductScene from './scenes/ProductScene.jsx';
+// The restaurant scene brings the model and Draco loaders with it, so it loads only when its tour
+// starts; every other 3D scene keeps the small shared chunk.
+const RestaurantSceneCode = lazy(() => import('./scenes/RestaurantScene.jsx'));
+function RestaurantScene(props) {
+  return (
+    <Suspense fallback={null}>
+      <RestaurantSceneCode {...props} />
+    </Suspense>
+  );
+}
 
 const SCENES = {
   hero: { Component: HeroScene, camera: { position: [0, 0, 8], fov: 36 } },
@@ -21,6 +31,7 @@ const SCENES = {
   portal: { Component: PortalScene, camera: { position: [0, 0, 6], fov: 50 } },
   contact: { Component: ContactScene, camera: { position: [0, 1.3, 7.4], fov: 36 } },
   product: { Component: ProductScene, camera: { position: [0, 2.3, 9.4], fov: 30 } },
+  restaurant: { Component: RestaurantScene, shadows: true, camera: { position: [10.5, 8.5, 12.5], fov: 30, near: 0.5, far: 120 } },
 };
 
 // Reflections for the metallic materials, generated in code so no HDR file is downloaded.

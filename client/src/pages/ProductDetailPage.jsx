@@ -4,6 +4,7 @@ import { Icon } from '../components/products/ProductShowcase.jsx';
 import ProductEnquiry from '../components/products/ProductEnquiry.jsx';
 import ScreenCarousel from '../components/products/ScreenCarousel.jsx';
 import HotelShowcase from '../components/products/hotel/HotelShowcase.jsx';
+import RestaurantTour from '../components/products/RestaurantTour.jsx';
 import FaqSection from '../components/seo/FaqSection.jsx';
 import { PRODUCTS, PRODUCT_BY_PATH, productPath } from '../content/products.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
@@ -106,6 +107,16 @@ export default function ProductDetailPage() {
           </ul>
         </div>
       </section>
+
+      {p.key === 'rest' ? (
+        <section className="pd-sec" aria-labelledby="pd-model-h">
+          <div className="pd-in">
+            <p className="pd-eyebrow">3D tour</p>
+            <h2 id="pd-model-h" className="pd-h2">Walk through the restaurant</h2>
+            <RestaurantTour />
+          </div>
+        </section>
+      ) : null}
 
       {/* The 3D tour loads its scene only when it scrolls near the viewport. */}
       {p.tour === 'hotel' ? <HotelShowcase /> : null}

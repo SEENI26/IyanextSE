@@ -19,12 +19,15 @@ export function createApp() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
+          // 'wasm-unsafe-eval' lets WebAssembly compile (the Draco decoder for 3D models). It does not
+          // allow JavaScript eval or inline scripts.
+          scriptSrc: ["'self'", "'wasm-unsafe-eval'"],
           // The pages use inline style attributes; no inline scripts are allowed.
           styleSrc: ["'self'", "'unsafe-inline'"],
           imgSrc: ["'self'", 'data:', 'blob:'],
           fontSrc: ["'self'"],
-          connectSrc: ["'self'"],
+          // blob: lets the 3D model loader read textures it unpacked into memory itself.
+          connectSrc: ["'self'", 'blob:'],
           workerSrc: ["'self'", 'blob:'],
           objectSrc: ["'none'"],
           frameAncestors: ["'none'"],
