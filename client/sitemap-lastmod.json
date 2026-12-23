@@ -8,12 +8,12 @@
     "lastmod": "2026-12-21"
   },
   "/solutions": {
-    "hash": "42147b92eddb3c5a",
-    "lastmod": "2026-12-21"
+    "hash": "b5e471d2b0014611",
+    "lastmod": "2026-12-23"
   },
   "/products": {
-    "hash": "0b6e2dae64f089b3",
-    "lastmod": "2026-12-21"
+    "hash": "102a6a4be6972698",
+    "lastmod": "2026-12-23"
   },
   "/portfolio": {
     "hash": "d949c615d449e980",
@@ -36,7 +36,35 @@
     "lastmod": "2026-12-21"
   },
   "/sitemap": {
-    "hash": "24452624b9ed868e",
-    "lastmod": "2026-12-21"
+    "hash": "a6eb1d20dba5af6f",
+    "lastmod": "2026-12-23"
+  },
+  "/insights": {
+    "hash": "f0af5b3ce7f0fa51",
+    "lastmod": "2026-12-23"
+  },
+  "/products/school-erp": {
+    "hash": "a082ef21ef56fe4a",
+    "lastmod": "2026-12-23"
+  },
+  "/products/offline-billing-software": {
+    "hash": "c3cc4276a688740c",
+    "lastmod": "2026-12-23"
+  },
+  "/products/online-billing-software": {
+    "hash": "09c38e58a47b99a4",
+    "lastmod": "2026-12-23"
+  },
+  "/products/boutique-management-software": {
+    "hash": "a5a4dd5441653aff",
+    "lastmod": "2026-12-23"
+  },
+  "/products/restaurant-ordering-system": {
+    "hash": "81fc11e9ed04fa6d",
+    "lastmod": "2026-12-23"
+  },
+  "/products/hotel-management-system": {
+    "hash": "da3c8f2fe2ffb917",
+    "lastmod": "2026-12-23"
   }
 }

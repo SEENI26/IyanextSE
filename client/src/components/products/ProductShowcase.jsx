@@ -40,7 +40,7 @@ const ICONS = {
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
 };
 
-function Icon({ name, size = 20 }) {
+export function Icon({ name, size = 20 }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       {ICONS[name] || ICONS.check}
@@ -134,6 +134,7 @@ export default function ProductShowcase({ product, children }) {
             </Link>
           ) : null}
           {product.live || product.explore ? <Link className="pl-link" to="/contact">Request a demo</Link> : null}
+          {product.page ? <Link className="pl-link" to={product.page}>Full {product.name} details →</Link> : null}
         </div>
       </div>
 

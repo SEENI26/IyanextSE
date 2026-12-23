@@ -1,6 +1,7 @@
 import React from 'react';
 import ProductShowcase from '../components/products/ProductShowcase.jsx';
 import AtAGlance from '../components/seo/AtAGlance.jsx';
+import { PRODUCT_BY_KEY, productPath } from '../content/products.js';
 import '../styles/pages/products.css';
 
 // What the showcase adds to each product: category, industry, an icon per feature,
@@ -51,9 +52,9 @@ class ProductsPage extends React.Component {
   const c = P[key];
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
-  glance: Object.values(P).map((c) => ({ title: c.name, meta: [c.who, c.platform].filter((x) => x && !x.startsWith('[')).join(' · '), text: c.sum, points: c.f || [] })),
+  glance: keys.map((k) => ({ href: productPath(PRODUCT_BY_KEY[k]), ...P[k] })).map((c) => ({ href: c.href, title: c.name, meta: [c.who, c.platform].filter((x) => x && !x.startsWith('[')).join(' · '), text: c.sum, points: c.f || [] })),
   is: is,
-  show: { k: key, ...c, ...SHOW[key] },
+  show: { k: key, ...c, ...SHOW[key], page: productPath(PRODUCT_BY_KEY[key]) },
   cur: { name: c.name, tag: c.tag, acc: c.acc, glow: c.glow, w: c.w, sum: c.sum, platform: c.platform, who: c.who, works: c.works, f0: (c.f && c.f[0]) || F(1), f1: (c.f && c.f[1]) || F(2), f2: (c.f && c.f[2]) || F(3), f3: (c.f && c.f[3]) || F(4) },
   tags: keys.map((k) => ({ name: P[k].name, acc: P[k].acc, on: key === k, bg: key === k ? '#003B82' : '#FFFFFF', fg: key === k ? '#FFFFFF' : '#003B82', bd: key === k ? '#003B82' : '#B9D0EE', pick: pick(k) })),
   goOff: () => { pick('off')(); const el = document.getElementById('lab'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); },
@@ -182,9 +183,9 @@ class ProductsPage extends React.Component {
             {v.is?.glee ? (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>GleeDesks — screen 1</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>GleeDesks — screen 2</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>GleeDesks — screen 3</div>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#EAF3FF", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/gleedesks/gleedesks-dashboard.jpg" alt="The GleeDesks admin dashboard, with totals for students, teachers, vehicles, attendance and fee arrears, and live bus tracking on a map" width="1200" height="750" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#EAF3FF", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/gleedesks/gleedesks-parent-app.jpg" alt="The GleeDesks Parent App, where a parent asks the school assistant about their child" width="800" height="1000" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#EAF3FF", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/gleedesks/gleedesks-website.jpg" alt="The gleedesks.com home page: One platform to run your entire school, with a phone showing attendance, fees and live bus tracking" width="1600" height="824" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
                 </div>
               </>
             ) : null}

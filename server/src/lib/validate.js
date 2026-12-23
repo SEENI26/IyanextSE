@@ -2,7 +2,7 @@
 // and the error keys match the form's field names so messages land on the right input.
 
 // phone and budget are no longer on the form; they stay optional so older pages still send cleanly.
-const LIMITS = { name: 120, email: 200, phone: 40, company: 160, country: 80, service: 80, budget: 80, description: 5000 };
+const LIMITS = { name: 120, email: 200, phone: 40, company: 160, country: 80, service: 80, budget: 80, description: 5000, page: 120 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function clean(value, max) {

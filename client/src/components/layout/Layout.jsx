@@ -6,6 +6,7 @@ import Footer from './Footer.jsx';
 import MobileMenu from './MobileMenu.jsx';
 import IyaChat from '../iya/IyaChat.jsx';
 import { routeFor } from '../../routes.js';
+import { listenForContactClicks } from '../../lib/track.js';
 
 // Shared frame for every page: navigation on top, call to action and footer below.
 export default function Layout({ children }) {
@@ -14,6 +15,8 @@ export default function Layout({ children }) {
   const slug = route ? route.slug : 'home';
   const [menuOpen, setMenuOpen] = useState(false);
   const openMenu = useCallback(() => setMenuOpen(true), []);
+  // WhatsApp and phone clicks anywhere on the site go to the first-party event log.
+  useEffect(() => listenForContactClicks(), []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {

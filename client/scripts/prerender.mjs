@@ -6,7 +6,8 @@ import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, PAGES, abs, headTags } from '../src/seo.js';
+import { SITE, LISTED, abs, headTags } from '../src/seo.js';
+import { PRODUCTS, productPath } from '../src/content/products.js';
 import { SERVICES_FAQ } from '../src/content/services-faq.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -87,7 +88,7 @@ const urlEntry = (p) => {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Every public page of ${SITE.url}. A Markdown map is at ${SITE.url}/sitemap.md and a plain-text summary for AI assistants at ${SITE.url}/llms.txt -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${Object.keys(PAGES).map(urlEntry).join('\n')}
+${Object.keys(LISTED).map(urlEntry).join('\n')}
 </urlset>
 `;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
@@ -100,7 +101,7 @@ const sitemapMd = `# ${SITE.name} sitemap
 
 Every public page of ${SITE.url}/, with what it covers. The XML version for search engines is ${SITE.url}/sitemap.xml; a fuller plain-text summary is ${SITE.url}/llms.txt.
 
-${Object.entries(PAGES).map(([p, m]) => {
+${Object.entries(LISTED).map(([p, m]) => {
   const sub = (topics[p] || []).map((it) => `  - ${it.title}`).join('\n');
   return `- [${m.nav}](${abs(p)}) (updated ${nextLastmods[p]?.lastmod || today}): ${m.description}${sub ? `\n${sub}` : ''}`;
 }).join('\n')}
@@ -135,8 +136,12 @@ This file summarises the IYANEXT website for AI assistants and other readers. Ev
 
 ## Pages
 
-${Object.entries(PAGES).map(([p, m]) => `- [${m.nav}](${abs(p)}): ${m.description}`).join('\n')}
+${Object.entries(LISTED).map(([p, m]) => `- [${m.nav}](${abs(p)}): ${m.description}`).join('\n')}
 ${section('Services', lists['/services'] || [], (it) => `- ${it.title}: ${it.text}`)}${section('Products', lists['/products'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}: ${it.text}`)}${section('Industry solutions', lists['/solutions'] || [], (it) => `- ${it.title}: ${it.meta}`)}${section('Portfolio', lists['/portfolio'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}${it.text ? `: ${it.text}` : ''}`)}
+## Product pages
+
+${PRODUCTS.map((pr) => `### ${pr.name}\n\n${abs(productPath(pr))}\n\n${pr.intro}\n\n${pr.features.map((f) => `- ${f.title}: ${f.text}`).join('\n')}`).join('\n\n')}
+
 ## Frequently asked questions
 
 ${SERVICES_FAQ.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
@@ -147,4 +152,4 @@ Pricing depends on the scope of each project, so IYANEXT quotes per project. To 
 `;
 await fs.writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
 
-console.log(`wrote 404.html, sitemap.xml (${Object.keys(PAGES).length} pages, ${Object.values(images).flat().length} images), sitemap.md, robots.txt, llms.txt, sitemap-lastmod.json`);
+console.log(`wrote 404.html, sitemap.xml (${Object.keys(LISTED).length} pages, ${Object.values(images).flat().length} images), sitemap.md, robots.txt, llms.txt, sitemap-lastmod.json`);

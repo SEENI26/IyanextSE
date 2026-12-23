@@ -6,6 +6,7 @@ import path from 'node:path';
 import { config } from './config.js';
 import contactRouter from './routes/contact.js';
 import chatRouter from './routes/chat.js';
+import eventsRouter from './routes/events.js';
 
 export function createApp() {
   const app = express();
@@ -50,6 +51,7 @@ export function createApp() {
   app.get('/api/health', (req, res) => res.json({ ok: true, uptime: Math.round(process.uptime()) }));
   app.use('/api/contact', contactRouter);
   app.use('/api/chat', chatRouter);
+  app.use('/api/events', eventsRouter);
   app.use('/api', (req, res) => res.status(404).json({ ok: false, message: 'Not found.' }));
 
   // ----- built client -----

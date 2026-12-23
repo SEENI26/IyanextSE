@@ -17,6 +17,12 @@ const SERVICES = [
   'Digital Marketing',
   'UI/UX Design',
   'Maintenance & Support',
+  'GleeDesks School ERP',
+  'Offline Billing Software',
+  'Online Billing Software',
+  'Boutique Management Software',
+  'Restaurant Ordering System',
+  'Hotel Management System',
   'A product demo',
 ];
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 // A plain, always-visible list of everything an interactive section shows one item at a time.
 // Visitors can scan it without clicking, and search engines and AI assistants read every item.
@@ -25,7 +26,7 @@ export default function AtAGlance({ id, eyebrow, title, intro, items }) {
         <ul className="glance-grid">
           {list.map((it) => (
             <li key={it.title} className="glance-card">
-              <h3>{it.title}</h3>
+              <h3>{it.href ? <Link to={it.href}>{it.title}</Link> : it.title}</h3>
               {it.meta ? <p className="glance-meta">{it.meta}</p> : null}
               {it.text ? <p className="glance-text">{it.text}</p> : null}
               {it.rows.length ? (

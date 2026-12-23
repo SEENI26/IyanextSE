@@ -44,12 +44,12 @@ class Footer extends React.Component {
             </div>
             <div style={{ flex: "1 1 180px", display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Products</span>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">GleeDesks School ERP</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">Offline Billing</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">Online Billing</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">Boutique Management</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">Restaurant Ordering</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products">Hotel Management</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/school-erp">GleeDesks School ERP</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/offline-billing-software">Offline Billing</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/online-billing-software">Online Billing</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/boutique-management-software">Boutique Management</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/restaurant-ordering-system">Restaurant Ordering</Link>
+              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/hotel-management-system">Hotel Management</Link>
             </div>
             <div style={{ flex: "1 1 110px", display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Company</span>

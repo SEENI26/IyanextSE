@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { PAGES } from '../seo.js';
+import { LISTED } from '../seo.js';
 
 // A plain list of every page, for visitors. Built from the same data as sitemap.xml.
 const SECTIONS = {
@@ -11,7 +11,9 @@ const SECTIONS = {
 };
 
 export default function SitemapPage() {
-  const entries = Object.entries(PAGES).filter(([path]) => path !== '/sitemap');
+  // Top-level pages as cards; pages with a parent (each product) are listed inside their parent's card.
+  const entries = Object.entries(LISTED).filter(([path, page]) => path !== '/sitemap' && !page.parent);
+  const children = (parent) => Object.entries(LISTED).filter(([, page]) => page.parent === parent);
   return (
     <section className="sitemap">
       <div className="sitemap-in">
@@ -23,6 +25,11 @@ export default function SitemapPage() {
             <li key={path} className="glance-card">
               <h2 className="sitemap-card-h"><Link to={path}>{page.nav}</Link></h2>
               <p className="glance-text">{page.description}</p>
+              {children(path).length ? (
+                <ul className="sitemap-children">
+                  {children(path).map(([to, child]) => <li key={to}><Link to={to}>{child.nav}</Link></li>)}
+                </ul>
+              ) : null}
               {SECTIONS[path] ? <Link className="sitemap-sub" to={SECTIONS[path].to}>{SECTIONS[path].label} →</Link> : null}
             </li>
           ))}

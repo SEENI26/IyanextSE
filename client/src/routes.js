@@ -1,4 +1,6 @@
 import { lazy } from 'react';
+import { PRODUCTS, productPath } from './content/products.js';
+import { ARTICLES, PUBLISHED_ARTICLES, articlePath } from './content/insights.js';
 
 // Pages whose code has already been loaded, by path. Rendering one of these skips React.lazy,
 // so prerendered HTML and the first paint in the browser never show a loading placeholder.
@@ -16,7 +18,20 @@ export const ROUTES = [
   { path: '/privacy-policy', slug: 'privacy', title: 'Privacy Policy | IYANEXT', load: () => import('./pages/PrivacyPage.jsx'), Page: lazy(() => import('./pages/PrivacyPage.jsx')) },
   { path: '/terms-of-service', slug: 'terms', title: 'Terms of Service | IYANEXT', load: () => import('./pages/TermsPage.jsx'), Page: lazy(() => import('./pages/TermsPage.jsx')) },
   { path: '/sitemap', slug: 'sitemap', title: 'Sitemap | IYANEXT', load: () => import('./pages/SitemapPage.jsx'), Page: lazy(() => import('./pages/SitemapPage.jsx')) },
+  { path: '/insights', slug: 'insights', title: 'Insights | IYANEXT', load: () => import('./pages/InsightsPage.jsx'), Page: lazy(() => import('./pages/InsightsPage.jsx')) },
 ];
+
+// One page per product, all drawn by the same template (it reads the product from the URL).
+// slug 'products' keeps "Products" marked in the navigation.
+const loadProduct = () => import('./pages/ProductDetailPage.jsx');
+const ProductPage = lazy(loadProduct);
+PRODUCTS.forEach((p) => ROUTES.push({ path: productPath(p), slug: 'products', title: p.title, load: loadProduct, Page: ProductPage }));
+
+// Published articles are built and listed. Drafts open only on the dev server, for review.
+const loadArticle = () => import('./pages/ArticlePage.jsx');
+const ArticleRoute = lazy(loadArticle);
+const showDrafts = Boolean(import.meta.env && import.meta.env.DEV);
+(showDrafts ? ARTICLES : PUBLISHED_ARTICLES).forEach((a) => ROUTES.push({ path: articlePath(a), slug: 'insights', title: a.title, load: loadArticle, Page: ArticleRoute }));
 
 export function routeFor(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';

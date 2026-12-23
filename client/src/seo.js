@@ -4,6 +4,8 @@
 // Only facts already stated on the site belong here.
 
 import { SERVICES_FAQ } from './content/services-faq.js';
+import { PRODUCTS, productPath, PRODUCT_BY_PATH } from './content/products.js';
+import { ARTICLES, PUBLISHED_ARTICLES, articlePath, ARTICLE_BY_PATH } from './content/insights.js';
 
 export const SITE = {
   name: 'IYANEXT',
@@ -67,21 +69,47 @@ export const PAGES = {
     type: 'ContactPage',
     nav: 'Contact',
   },
+  ...Object.fromEntries(PRODUCTS.map((p) => [productPath(p), {
+    title: p.title,
+    description: p.description,
+    type: 'WebPage',
+    nav: p.name,
+    parent: '/products',
+    product: p.slug,
+    image: p.shots[0] ? { url: p.shots[0].src, width: p.shots[0].width, height: p.shots[0].height, alt: p.shots[0].alt } : null,
+  }])),
+  // Insights stays out of the navigation, the sitemap and search results (noindex) until the
+  // first article is approved and published. Then remove `unlisted`.
+  '/insights': {
+    title: 'Insights: Software Guides for Schools and Shops | IYANEXT',
+    description: 'Practical guides from IYANEXT for schools, shops and growing businesses choosing software: school ERP, billing software, automation and more.',
+    type: 'CollectionPage',
+    nav: 'Insights',
+    unlisted: !PUBLISHED_ARTICLES.length,
+  },
+  ...Object.fromEntries(PUBLISHED_ARTICLES.map((a) => [articlePath(a), {
+    title: a.title,
+    description: a.description,
+    type: 'WebPage',
+    nav: a.h1,
+    parent: '/insights',
+    article: a.slug,
+  }])),
   '/privacy-policy': {
-    title: 'Privacy Policy | IYANEXT',
-    description: 'How IYANEXT collects, uses and protects the information you share through our website, our chat assistant and our projects.',
+    title: 'Privacy Policy and Data Protection | IYANEXT',
+    description: 'How IYANEXT collects, uses, shares and protects the information you give us through our website, our chat assistant and our projects, and the requests you can make.',
     type: 'WebPage',
     nav: 'Privacy Policy',
   },
   '/terms-of-service': {
-    title: 'Terms of Service | IYANEXT',
+    title: 'Terms of Service for Projects and Payments | IYANEXT',
     description: 'The terms IYANEXT works under: services, project changes, pricing and payments, delivery, ownership of completed work, and hosting and third-party costs.',
     type: 'WebPage',
     nav: 'Terms of Service',
   },
   '/sitemap': {
-    title: 'Sitemap | IYANEXT',
-    description: 'Every page on the IYANEXT website: services, industry solutions, products, portfolio, about, contact and the legal pages.',
+    title: 'Sitemap: Every Page on the IYANEXT Website | IYANEXT',
+    description: 'Every page on the IYANEXT website: services, industry solutions, each product, the portfolio, about, contact and the legal pages, in one list.',
     type: 'WebPage',
     nav: 'Sitemap',
   },
@@ -91,6 +119,10 @@ export const NOT_FOUND = {
   title: 'Page not found | IYANEXT',
   description: 'This page does not exist. Find IYANEXT websites, custom software, products and contact details from the home page.',
 };
+
+// Pages that belong in sitemap.xml, sitemap.md, llms.txt and the /sitemap page.
+export const LISTED = Object.fromEntries(Object.entries(PAGES).filter(([, m]) => !m.unlisted));
+const robotsFor = (page) => (page && !page.unlisted ? 'index, follow, max-image-preview:large' : 'noindex, follow');
 
 export const abs = (p) => (p.startsWith('http') ? p : SITE.url + (p === '/' ? '/' : p));
 
@@ -115,7 +147,7 @@ export function applyHead(pathname) {
   setMeta('property', 'og:description', meta.description);
   setMeta('name', 'twitter:title', meta.title);
   setMeta('name', 'twitter:description', meta.description);
-  setMeta('name', 'robots', page ? 'index, follow, max-image-preview:large' : 'noindex, follow');
+  setMeta('name', 'robots', robotsFor(page));
   if (page) {
     setMeta('property', 'og:url', abs(pathname));
     let link = document.head.querySelector('link[rel="canonical"]');
@@ -141,9 +173,10 @@ export function headTags(pathname, { lists = {}, notFound = false } = {}) {
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
-    `<meta name="robots" content="${page ? 'index, follow, max-image-preview:large' : 'noindex, follow'}" />`,
+    `<meta name="robots" content="${robotsFor(page)}" />`,
   ];
   if (page) tags.push(`<link rel="canonical" href="${abs(pathname)}" />`);
+  const img = (page && page.image) || SITE.image;
   tags.push(
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${SITE.name}" />`,
@@ -151,14 +184,15 @@ export function headTags(pathname, { lists = {}, notFound = false } = {}) {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     ...(page ? [`<meta property="og:url" content="${abs(pathname)}" />`] : []),
-    `<meta property="og:image" content="${abs(SITE.image.url)}" />`,
-    `<meta property="og:image:width" content="${SITE.image.width}" />`,
-    `<meta property="og:image:height" content="${SITE.image.height}" />`,
-    `<meta property="og:image:alt" content="${esc(SITE.image.alt)}" />`,
+    `<meta property="og:image" content="${abs(img.url)}" />`,
+    `<meta property="og:image:width" content="${img.width}" />`,
+    `<meta property="og:image:height" content="${img.height}" />`,
+    `<meta property="og:image:alt" content="${esc(img.alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
-    `<meta name="twitter:image" content="${abs(SITE.image.url)}" />`,
+    `<meta name="twitter:image" content="${abs(img.url)}" />`,
+    `<meta name="twitter:image:alt" content="${esc(img.alt)}" />`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png" />`,
   );
   if (page) {
@@ -174,6 +208,45 @@ const SITE_ID = `${SITE.url}/#website`;
 const FOUNDER_ID = `${SITE.url}/about#founder`;
 
 // lists: items read from the page's own "at a glance" section, so the data matches the page.
+// Home › Section › Page, following each page's `parent`.
+export function breadcrumbTrail(pathname) {
+  const trail = [];
+  for (let p = pathname; p && PAGES[p]; p = PAGES[p].parent) trail.unshift({ name: PAGES[p].nav, path: p });
+  if (pathname !== '/') trail.unshift({ name: 'Home', path: '/' });
+  return trail;
+}
+
+function faqPage(url, faqs) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    isPartOf: { '@id': `${url}#webpage` },
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+}
+
+// Article structured data. Exported so drafts can be checked before they are published.
+export function articleSchema(a, url = abs(articlePath(a))) {
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: a.h1,
+    name: a.title,
+    description: a.description,
+    url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    ...(a.published ? { datePublished: a.published, dateModified: a.updated || a.published } : {}),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    image: abs(SITE.image.url),
+    inLanguage: 'en',
+    ...(a.product ? { about: { '@id': `${abs('/products/' + a.product)}#software` } } : {}),
+    ...(a.sources?.length ? { citation: a.sources.map((s) => s.url) } : {}),
+  };
+}
+
+export { ARTICLES };
+
 export function structuredData(pathname, lists = {}) {
   const page = PAGES[pathname];
   const url = abs(pathname);
@@ -211,10 +284,7 @@ export function structuredData(pathname, lists = {}) {
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-        { '@type': 'ListItem', position: 2, name: page.nav, item: url },
-      ],
+      itemListElement: breadcrumbTrail(pathname).map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
     });
   }
 
@@ -240,7 +310,13 @@ export function structuredData(pathname, lists = {}) {
     });
   }
   if (pathname === '/products' && lists.items?.length) {
-    const list = itemList('SoftwareApplication', lists.items, () => ({ applicationCategory: 'BusinessApplication', publisher: { '@id': ORG_ID } }));
+    const pageFor = (name) => PRODUCTS.find((p) => p.name === name);
+    const list = itemList('SoftwareApplication', lists.items, (it) => {
+      const p = pageFor(it.title);
+      return p
+        ? { '@id': `${abs(productPath(p))}#software`, url: abs(productPath(p)), applicationCategory: p.schema.applicationCategory, publisher: { '@id': ORG_ID } }
+        : { applicationCategory: 'BusinessApplication', publisher: { '@id': ORG_ID } };
+    });
     webpage.mainEntity = { '@id': list['@id'] };
     graph.push(list);
   }
@@ -261,6 +337,39 @@ export function structuredData(pathname, lists = {}) {
     });
   }
   if (pathname === '/contact') webpage.mainEntity = { '@id': ORG_ID };
+
+  const product = PRODUCT_BY_PATH[pathname];
+  if (product) {
+    // The product as software. No offers, prices, ratings or reviews: none have been supplied.
+    const app = {
+      '@type': 'SoftwareApplication',
+      '@id': `${url}#software`,
+      name: product.name,
+      url,
+      description: product.description,
+      applicationCategory: product.schema.applicationCategory,
+      ...(product.schema.operatingSystem ? { operatingSystem: product.schema.operatingSystem } : {}),
+      featureList: product.features.map((f) => f.title),
+      audience: { '@type': 'Audience', audienceType: product.facts.find((f) => f.label === 'Built for')?.value || product.name },
+      ...(product.shots.length ? { image: product.shots.map((s) => abs(s.src)), screenshot: product.shots.map((s) => ({ '@type': 'ImageObject', url: abs(s.src), caption: s.alt, width: s.width, height: s.height })) } : {}),
+      ...(product.schema.sameAs ? { sameAs: product.schema.sameAs } : {}),
+      publisher: { '@id': ORG_ID },
+      provider: { '@id': ORG_ID },
+    };
+    webpage.mainEntity = { '@id': app['@id'] };
+    if (product.shots.length) webpage.primaryImageOfPage = { '@type': 'ImageObject', url: abs(product.shots[0].src) };
+    graph.push(app, faqPage(url, product.faqs));
+  }
+
+  const article = ARTICLE_BY_PATH[pathname];
+  if (article) graph.push(articleSchema(article, url));
+
+  if (pathname === '/insights' && PUBLISHED_ARTICLES.length) {
+    const list = itemList('Article', PUBLISHED_ARTICLES.map((a) => ({ title: a.h1, text: a.summary })));
+    list.itemListElement.forEach((it, i) => { it.item.url = abs(articlePath(PUBLISHED_ARTICLES[i])); });
+    webpage.mainEntity = { '@id': list['@id'] };
+    graph.push(list);
+  }
 
   return { '@context': 'https://schema.org', '@graph': graph };
 }

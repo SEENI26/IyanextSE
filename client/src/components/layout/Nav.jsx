@@ -359,7 +359,7 @@ class Nav extends React.Component {
                   <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }} to="/products">All products →</Link>
                 </div>
                 <div style={{ flex: "4 1 560px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 270px), 1fr))", gap: "4px 8px" }}>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/school-erp">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#62D9F5" }} />
                     </span>
@@ -368,7 +368,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>School ERP</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/offline-billing-software">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#003B82" }} />
                     </span>
@@ -377,7 +377,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Windows desktop</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/online-billing-software">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#1677E8" }} />
                     </span>
@@ -386,7 +386,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Cloud</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/boutique-management-software">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#4B5FD9" }} />
                     </span>
@@ -395,7 +395,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>For boutiques</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/restaurant-ordering-system">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#0E8FA8" }} />
                     </span>
@@ -404,7 +404,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>For restaurants</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/hotel-management-system">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#2F6FD0" }} />
                     </span>
