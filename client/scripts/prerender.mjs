@@ -112,6 +112,10 @@ await fs.writeFile(path.join(dist, 'sitemap.md'), sitemapMd, 'utf8');
 const robots = `# ${SITE.name}: ${SITE.url}
 # A plain-text summary of IYANEXT for AI assistants: ${SITE.url}/llms.txt
 # A Markdown map of every page: ${SITE.url}/sitemap.md
+# Copying this website is not permitted (see ${SITE.url}/terms-of-service), so tools made for
+# copying whole websites are asked to stay out. Search engines and AI assistants are welcome.
+${['HTTrack', 'WebCopier', 'WebZIP', 'Teleport', 'TeleportPro', 'SiteSnagger', 'SiteSucker', 'WebReaper', 'WebStripper', 'Offline Explorer', 'Wget'].map((b) => `User-agent: ${b}\nDisallow: /`).join('\n\n')}
+
 User-agent: *
 Allow: /
 Disallow: /api/

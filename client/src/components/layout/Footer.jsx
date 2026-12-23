@@ -67,7 +67,7 @@ class Footer extends React.Component {
             </div>
           </div>
           <div style={{ borderTop: "1px solid rgba(214,230,251,0.25)", paddingTop: "22px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "8px 24px", fontSize: "14px" }}>
-            <span>© 2026 IYANEXT. All rights reserved.</span>
+            <span>© 2026 IYANEXT. All rights reserved. The content, screenshots and designs on this site may not be copied or reused without permission.</span>
             <span><Link to="/privacy-policy" style={{ color: "inherit" }}>Privacy Policy</Link>{"  \u00B7  "}<Link to="/terms-of-service" style={{ color: "inherit" }}>Terms of Service</Link>{"  \u00B7  "}<Link to="/sitemap" style={{ color: "inherit" }}>Sitemap</Link></span>
           </div>
         </div>

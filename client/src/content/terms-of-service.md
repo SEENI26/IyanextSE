@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Last updated: December 21, 2026**
+**Last updated: December 23, 2026**
 
 Welcome to IYANEXT.
 
@@ -156,7 +156,24 @@ Clients must not use services developed by IYANEXT for unlawful activities, frau
 
 We reserve the right to decline or discontinue work where a project involves unlawful or harmful activities, subject to applicable contractual and legal obligations.
 
-## 14. Limitation of Responsibility
+## 14. Website Content and Intellectual Property
+
+Everything on the IYANEXT website belongs to IYANEXT unless we say otherwise. This includes the text, screenshots, product demonstrations, 3D scenes, graphics, page designs, logos and source code.
+
+You may view the website, share links to its pages and quote short passages with a link back to the page they came from.
+
+Without our written permission, you may not:
+
+- Copy, download or mirror the website, in whole or in part, by hand or with automated tools.
+- Reproduce, redistribute, sell or commercially reuse our content, screenshots, 3D scenes or designs.
+- Reuse our page designs, layouts or code to build another website or product.
+- Use the IYANEXT name or logo in a way that suggests we endorse you or your work.
+
+Names, logos and screenshots of other businesses shown on the website belong to their respective owners.
+
+To ask for permission, email hello@iyanext.com.
+
+## 15. Limitation of Responsibility
 
 We aim to deliver reliable and practical technology solutions.
 
@@ -166,7 +183,7 @@ To the extent permitted by law, IYANEXT is not responsible for indirect losses c
 
 Nothing in these terms limits any legal responsibility that cannot be excluded under applicable law.
 
-## 15. Changes to These Terms
+## 16. Changes to These Terms
 
 As our services and business develop, we may update these terms.
 
@@ -174,13 +191,13 @@ Any changes will be published on this page with a revised update date.
 
 For an existing project, the terms of the specific project agreement will continue to apply unless both parties agree otherwise or applicable law requires a different result.
 
-## 16. Governing Law
+## 17. Governing Law
 
 These Terms of Service are governed by the laws of India.
 
 Any disputes will be handled by the competent courts having jurisdiction in Tiruchirappalli, Tamil Nadu, subject to applicable law and any valid project-specific agreement.
 
-## 17. Get in Touch
+## 18. Get in Touch
 
 If you have questions about these terms or want to understand how we work before starting a project, feel free to contact us.
 

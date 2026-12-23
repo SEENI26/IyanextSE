@@ -260,3 +260,7 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .faq-icon, .faq-icon::before, .faq-icon::after { transition: none; }
 }
+
+/* Images and 3D scenes: no dragging out, no long-press "save image" on phones. Images inside
+   links keep their normal behaviour. Text is not affected. */
+img:not(a img), canvas { -webkit-user-drag: none; -webkit-touch-callout: none; user-select: none; }

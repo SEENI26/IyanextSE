@@ -17,6 +17,20 @@ export default function Layout({ children }) {
   const openMenu = useCallback(() => setMenuOpen(true), []);
   // WhatsApp and phone clicks anywhere on the site go to the first-party event log.
   useEffect(() => listenForContactClicks(), []);
+  // Images and 3D scenes can't be dragged out or saved from the right-click menu. Text stays
+  // selectable and copyable, and images inside links keep the normal menu ("open in new tab").
+  useEffect(() => {
+    const guard = (e) => {
+      const t = e.target;
+      if (t && t.closest && t.closest('img, canvas, picture, video') && !t.closest('a')) e.preventDefault();
+    };
+    document.addEventListener('contextmenu', guard);
+    document.addEventListener('dragstart', guard);
+    return () => {
+      document.removeEventListener('contextmenu', guard);
+      document.removeEventListener('dragstart', guard);
+    };
+  }, []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   useEffect(() => {

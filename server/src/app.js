@@ -7,6 +7,7 @@ import { config } from './config.js';
 import contactRouter from './routes/contact.js';
 import chatRouter from './routes/chat.js';
 import eventsRouter from './routes/events.js';
+import { trafficGuard } from './lib/traffic.js';
 
 export function createApp() {
   const app = express();
@@ -32,6 +33,7 @@ export function createApp() {
     })
   );
   app.use(compression());
+  app.use(trafficGuard);
 
   // One address per page: www.iyanext.com and URLs with a trailing slash redirect to the
   // canonical address, so search engines do not see the same page twice.
@@ -48,7 +50,7 @@ export function createApp() {
   app.use(express.json({ limit: '20kb' }));
 
   // ----- API -----
-  app.get('/api/health', (req, res) => res.json({ ok: true, uptime: Math.round(process.uptime()) }));
+  app.get('/api/health', (req, res) => res.json({ ok: true }));
   app.use('/api/contact', contactRouter);
   app.use('/api/chat', chatRouter);
   app.use('/api/events', eventsRouter);
@@ -58,8 +60,8 @@ export function createApp() {
   const indexHtml = path.join(config.clientDist, 'index.html');
   if (fs.existsSync(indexHtml)) {
     // Hashed build assets never change, so browsers may cache them for a year.
-    app.use('/assets', express.static(path.join(config.clientDist, 'assets'), { immutable: true, maxAge: '1y' }));
-    app.use('/fonts', express.static(path.join(config.clientDist, 'fonts'), { immutable: true, maxAge: '1y' }));
+    app.use('/assets', express.static(path.join(config.clientDist, 'assets'), { immutable: true, maxAge: '1y', redirect: false }));
+    app.use('/fonts', express.static(path.join(config.clientDist, 'fonts'), { immutable: true, maxAge: '1y', redirect: false }));
     app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h' }));
     // Each page was prerendered to <path>/index.html at build time (client/scripts/prerender.mjs).
     // Anything else is a real 404, so stray URLs are not indexed as copies of the home page.
