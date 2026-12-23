@@ -115,7 +115,7 @@ export default function ProductDetailPage() {
               <figcaption>{lead.caption}</figcaption>
             </figure>
             {rest.length ? (
-              <div className="pd-shots">
+              <div className={'pd-shots' + (rest.every((s) => s.width > s.height) ? ' pd-shots-land' : '')}>
                 {rest.map((s) => (
                   <figure className={'pd-shot rv' + (s.wide ? ' pd-shot-wide' : '')} key={s.src}>
                     <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />

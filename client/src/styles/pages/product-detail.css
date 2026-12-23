@@ -48,6 +48,7 @@
 .pd-shot-wide{margin-top:12px}
 .pd-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;gap:20px;align-items:start}
 .pd-shots .pd-shot-wide{grid-column:1/-1;margin-top:0}
+.pd-shots-land{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:28px}
 
 /* Product website */
 .pd-site{flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -106,4 +107,5 @@
   .pd-form-wrap{padding:22px 18px}
   .pd-actions .pl-btn{flex:1 1 100%}
   .pd-shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .pd-shots-land{grid-template-columns:minmax(0,1fr);gap:24px}
 }

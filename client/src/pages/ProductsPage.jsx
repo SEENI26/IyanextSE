@@ -14,9 +14,15 @@ const SHOW = {
     phones: ['/images/gleedesks/app-parent.jpg', '/images/gleedesks/app-teacher.jpg', '/images/gleedesks/app-driver.jpg'],
     live: { href: 'https://www.gleedesks.com' }, caseKey: 'glee',
   },
-  off: { cat: 'Billing software', industry: 'Retail', icons: ['receipt', 'barcode', 'box', 'wifiOff'], caseKey: 'bill' },
+  off: {
+    cat: 'Billing software', industry: 'Retail', icons: ['receipt', 'barcode', 'box', 'wifiOff'], caseKey: 'bill',
+    shot: { src: '/images/billing/billing-screen.jpg', aspect: 1600 / 914, bg: '#F0F0F0' },
+  },
   on: { cat: 'Billing software', industry: 'Retail', icons: ['cloud'], caseKey: 'bill' },
-  bout: { cat: 'Management software', industry: 'Fashion boutiques', icons: ['bag', 'ruler', 'scissors', 'calendar'] },
+  bout: {
+    cat: 'Management software', industry: 'Fashion boutiques', icons: ['bag', 'ruler', 'scissors', 'calendar'],
+    shot: { src: '/images/boutique/boutique-pos.jpg', aspect: 1600 / 1000, bg: '#F6F4F3' },
+  },
   rest: { cat: 'Ordering system', industry: 'Restaurants', icons: ['utensils', 'globe', 'bell'] },
   hotel: {
     cat: 'Hotel Management Software', industry: 'Hospitality', deploy: 'Online', who: null,
@@ -104,7 +110,7 @@ class ProductsPage extends React.Component {
                     {v.is?.off ? (
                       <>
                         <div style={{ boxSizing: "border-box", border: "12px solid #0B2545", borderRadius: "12px", background: "#FFFFFF", boxShadow: "0 40px 80px rgba(0,59,130,0.25)" }}>
-                          <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "16 / 9", background: "#F4F8FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "15px" }}>Offline Billing screenshot</div>
+                          <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "16 / 9", background: "#F0F0F0", overflow: "hidden" }}><img src="/images/billing/billing-screen.jpg" alt="The Offline Billing Software billing screen, with items, weights, Cash and UPI payment and change" width="1600" height="914" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></div>
                         </div>
                         <div style={{ width: "14%", height: "46px", margin: "0 auto", background: "#0B2545" }} />
                         <div style={{ width: "38%", height: "12px", margin: "0 auto", borderRadius: "6px", background: "#0B2545" }} />
@@ -131,7 +137,7 @@ class ProductsPage extends React.Component {
                     {v.is?.bout ? (
                       <>
                         <div style={{ boxSizing: "border-box", border: "16px solid #0B2545", borderRadius: "30px", background: "#FFFFFF", boxShadow: "0 40px 80px rgba(0,59,130,0.25)" }}>
-                          <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "4 / 3", background: "#F4F8FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "15px" }}>Boutique Management screenshot</div>
+                          <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "4 / 3", background: "#F6F4F3", overflow: "hidden" }}><img src="/images/boutique/boutique-pos.jpg" alt="The Boutique Management Software point of sale, with product photos and a bill showing GST" width="1600" height="1000" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></div>
                         </div>
                       </>
                     ) : null}
@@ -192,9 +198,9 @@ class ProductsPage extends React.Component {
             {v.is?.off ? (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Offline Billing — screen 1</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Offline Billing — screen 2</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Offline Billing — screen 3</div>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F0F0F0", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/billing/billing-screen.jpg" alt="The Offline Billing Software billing screen, with items, weights, Cash and UPI payment and change" width="1600" height="914" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F0F0F0", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/billing/billing-tamil-search.jpg" alt="Searching products in Tamil or English on the billing screen, with matching products listed with price and stock" width="1600" height="914" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F0F0F0", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/billing/billing-dashboard.jpg" alt="The Offline Billing Software dashboard, with today’s sales, cash, UPI and credit, recent invoices and low stock" width="1600" height="914" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
                 </div>
               </>
             ) : null}
@@ -210,9 +216,9 @@ class ProductsPage extends React.Component {
             {v.is?.bout ? (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Boutique Management — screen 1</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Boutique Management — screen 2</div>
-                  <div data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", background: "#EAF3FF", border: "1px dashed #7FA8E0", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "14px" }}>Boutique Management — screen 3</div>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F6F4F3", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/boutique/boutique-pos.jpg" alt="The Boutique Management Software point of sale, with product photos and a bill showing GST" width="1600" height="1000" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F6F4F3", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/boutique/boutique-products.jpg" alt="The Products screen, listing each boutique item with its price, GST, stock and whether it is published to the website" width="1600" height="1000" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
+                  <figure data-picture-slot="contain" style={{ flex: "1 1 300px", aspectRatio: "16 / 10", margin: "0", background: "#F6F4F3", border: "1px solid #C9DBF3", borderRadius: "8px", overflow: "hidden" }}><img src="/images/boutique/boutique-catalogue.jpg" alt="The public catalogue customers see, with each item’s price and an Enquire on WhatsApp button" width="1600" height="1000" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></figure>
                 </div>
               </>
             ) : null}
