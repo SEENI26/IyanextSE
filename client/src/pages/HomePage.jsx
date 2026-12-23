@@ -177,7 +177,7 @@ class HomePage extends React.Component {
   const cityInfo = {
   school: { kind: 'School', name: 'GleeDesks School ERP', desc: 'Admissions, fees, attendance and parent updates in one system.' },
   store: { kind: 'Retail store', name: 'Billing Software', desc: 'GST-ready invoices, barcode scanning and stock tracking at the counter.' },
-  boutique: { kind: 'Boutique', name: 'Boutique Management Software', desc: 'Orders, measurements and delivery dates for every customer.' },
+  boutique: { kind: 'Boutique', name: 'Boutique Management Software', desc: 'GST billing, stock and a public catalogue with WhatsApp enquiries.' },
   dine: { kind: 'Restaurant', name: 'Restaurant Ordering', desc: 'Table and online orders sent straight to the kitchen.' },
   hotel: { kind: 'Hotel', name: 'Hotel Management', desc: 'Reservations, check-ins, billing and housekeeping in one system.' }
   };
@@ -200,7 +200,7 @@ class HomePage extends React.Component {
   const prods = [
   { key: 'erp', kind: 'Schools · laptop dashboard', name: 'GleeDesks School ERP', desc: 'Admissions, fees, attendance and parent updates in one place.' },
   { key: 'bill', kind: 'Counter sales · desktop software', name: 'Billing Software', desc: 'GST-ready invoices, barcode scanning and stock tracking.' },
-  { key: 'bout', kind: 'Boutiques · tablet', name: 'Boutique Management Software', desc: 'Orders, measurements and delivery dates for boutique shops.' },
+  { key: 'bout', kind: 'Boutiques · tablet', name: 'Boutique Management Software', desc: 'GST billing, stock and an online catalogue for boutique shops.' },
   { key: 'rest', kind: 'Restaurants · phone app', name: 'Restaurant Ordering', desc: 'Table and online orders sent straight to the kitchen.' },
   { key: 'hotel', kind: 'Hotels · booking panel', name: 'Hotel Management', desc: 'Reservations, check-ins, billing and housekeeping in one system.' }
   ];

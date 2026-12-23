@@ -41,6 +41,21 @@
 .pd-feat h3{margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;line-height:1.25;color:#0B2545}
 .pd-feat p{margin:0;font-size:15.5px;line-height:1.55;color:#3D5273}
 
+/* How it works (product guide) */
+.pd-answer{margin:4px 0 0;max-width:70ch;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:#22395C}
+.pd-guide-sub{margin:28px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,2vw,26px);font-weight:700;color:#003B82}
+.pd-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:8px 0 0;padding:0;list-style:none;counter-reset:none}
+.pd-step{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 24px;border:1px solid #C9DBF3;border-radius:12px;background:linear-gradient(160deg,#FFFFFF,#F2F7FF)}
+.pd-step-n{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;color:#1677E8}
+.pd-step h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;color:#0B2545}
+.pd-step p{margin:0;font-size:15.5px;line-height:1.6;color:#3D5273}
+.pd-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:36px}
+.pd-qa-item h3{margin:0 0 10px;font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;line-height:1.3;color:#003B82}
+.pd-qa-item p{margin:0;font-size:16.5px;line-height:1.7;color:#3D5273}
+.pd-guide-fit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:36px;background:#F5F9FF}
+.pd-guide-fit p{margin:0;max-width:68ch;font-size:17px;line-height:1.6;color:#22395C}
+@media (max-width:720px){.pd-qa{grid-template-columns:minmax(0,1fr);gap:24px}}
+
 /* Screenshots */
 .pd-shot{margin:0;display:flex;flex-direction:column;gap:10px}
 .pd-shot img{display:block;width:100%;height:auto;border:1px solid #C9DBF3;border-radius:10px;background:#F4F8FF;box-shadow:0 24px 48px -28px rgba(0,59,130,.45)}

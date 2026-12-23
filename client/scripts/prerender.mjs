@@ -140,7 +140,7 @@ ${Object.entries(LISTED).map(([p, m]) => `- [${m.nav}](${abs(p)}): ${m.descripti
 ${section('Services', lists['/services'] || [], (it) => `- ${it.title}: ${it.text}`)}${section('Products', lists['/products'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}: ${it.text}`)}${section('Industry solutions', lists['/solutions'] || [], (it) => `- ${it.title}: ${it.meta}`)}${section('Portfolio', lists['/portfolio'] || [], (it) => `- ${it.title}${it.meta ? ` (${it.meta})` : ''}${it.text ? `: ${it.text}` : ''}`)}
 ## Product pages
 
-${PRODUCTS.map((pr) => `### ${pr.name}\n\n${abs(productPath(pr))}\n\n${pr.intro}\n\n${pr.features.map((f) => `- ${f.title}: ${f.text}`).join('\n')}`).join('\n\n')}
+${PRODUCTS.map((pr) => `### ${pr.name}\n\n${abs(productPath(pr))}\n\n${pr.intro}\n\n${pr.features.map((f) => `- ${f.title}: ${f.text}`).join('\n')}${pr.guide ? `\n\n${pr.guide.title}: ${pr.guide.answer}\n\n${pr.guide.qa.map((x) => `- ${x.q} ${x.a}`).join('\n')}` : ''}`).join('\n\n')}
 
 ## Frequently asked questions
 

@@ -2,6 +2,8 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Icon } from '../components/products/ProductShowcase.jsx';
 import ProductEnquiry from '../components/products/ProductEnquiry.jsx';
+import ScreenCarousel from '../components/products/ScreenCarousel.jsx';
+import HotelShowcase from '../components/products/hotel/HotelShowcase.jsx';
 import FaqSection from '../components/seo/FaqSection.jsx';
 import { PRODUCTS, PRODUCT_BY_PATH, productPath } from '../content/products.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
@@ -105,11 +107,50 @@ export default function ProductDetailPage() {
         </div>
       </section>
 
+      {/* The 3D tour loads its scene only when it scrolls near the viewport. */}
+      {p.tour === 'hotel' ? <HotelShowcase /> : null}
+
+      {p.guide ? (
+        <section className="pd-sec pd-guide" aria-labelledby="pd-guide-h">
+          <div className="pd-in">
+            <p className="pd-eyebrow">{p.guide.eyebrow}</p>
+            <h2 id="pd-guide-h" className="pd-h2">{p.guide.title}</h2>
+            <p className="pd-answer">{p.guide.answer}</p>
+            <h3 className="pd-guide-sub">{p.guide.stepsTitle}</h3>
+            <ol className="pd-steps">
+              {p.guide.steps.map((st, k) => (
+                <li className="pd-step rv" key={st.title}>
+                  <span className="pd-step-n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
+                  <h4>{st.title}</h4>
+                  <p>{st.text}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="pd-qa">
+              {p.guide.qa.map((x) => (
+                <div className="pd-qa-item rv" key={x.q}>
+                  <h3>{x.q}</h3>
+                  <p>{x.a}</p>
+                </div>
+              ))}
+            </div>
+            <div className="pd-panel pd-guide-fit">
+              <p>{p.guide.fit}</p>
+              <a className="pl-btn pl-btn-primary" href="#enquire">
+                Ask for a demo
+                <Icon name="arrowRight" size={18} />
+              </a>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {lead ? (
         <section className="pd-sec" aria-labelledby="pd-shots-h">
           <div className="pd-in">
             <p className="pd-eyebrow">On the screen</p>
             <h2 id="pd-shots-h" className="pd-h2">{p.short}, as it really looks</h2>
+            {p.gallery === 'carousel' ? <ScreenCarousel shots={p.shots} label={`${p.name} screens`} /> : (<>
             <figure className="pd-shot pd-shot-wide rv">
               <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} loading="lazy" decoding="async" />
               <figcaption>{lead.caption}</figcaption>
@@ -124,6 +165,7 @@ export default function ProductDetailPage() {
                 ))}
               </div>
             ) : null}
+            </>)}
           </div>
         </section>
       ) : null}
