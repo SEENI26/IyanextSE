@@ -1,3 +1,5 @@
+import { emailEnquiry } from './emailjs.js';
+
 // Thin client for the IYANEXT API.
 
 export async function sendEnquiry(data) {
@@ -19,7 +21,10 @@ export async function sendEnquiry(data) {
     body = null;
   }
 
-  if (response.ok && body && body.ok) return body;
+  if (response.ok && body && body.ok) {
+    emailEnquiry(data, body.id);
+    return body;
+  }
 
   const error = new Error((body && body.message) || 'Something went wrong on our side. Please try again, or email hello@iyanext.com.');
   // Field-level problems come back keyed by form field name.

@@ -1,3 +1,5 @@
+import { emailEnquiry } from './emailjs.js';
+
 // Client for Nex's chat API (server/src/routes/chat.js). Errors carry a message that is safe to show.
 
 async function post(path, data) {
@@ -27,5 +29,9 @@ async function post(path, data) {
 
 export const startChat = (visitorId) => post('session', { visitorId });
 export const sendChatMessage = (sessionId, message, lang) => post('message', { sessionId, message, lang });
-export const sendChatLead = (lead) => post('lead', lead);
+export const sendChatLead = async (lead) => {
+  const body = await post('lead', lead);
+  emailEnquiry({ ...lead, page: 'Nex chat' }, body.id);
+  return body;
+};
 export const sendChatFeedback = (sessionId, messageId, rating) => post('feedback', { sessionId, messageId, rating });

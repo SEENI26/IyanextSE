@@ -27,7 +27,7 @@ export function createApp() {
           imgSrc: ["'self'", 'data:', 'blob:'],
           fontSrc: ["'self'"],
           // blob: lets the 3D model loader read textures it unpacked into memory itself.
-          connectSrc: ["'self'", 'blob:'],
+          connectSrc: ["'self'", 'blob:', 'https://api.emailjs.com'],
           workerSrc: ["'self'", 'blob:'],
           objectSrc: ["'none'"],
           frameAncestors: ["'none'"],
