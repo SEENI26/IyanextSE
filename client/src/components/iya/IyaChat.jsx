@@ -298,6 +298,7 @@ export default function IyaChat() {
   const [draft, setDraft] = useState('');
   const [seen, setSeen] = useState(() => { try { return localStorage.getItem(OPENED_KEY) === '1'; } catch (e) { return true; } });
   const [copied, setCopied] = useState(null);
+  const [away, setAway] = useState(false);
   const listRef = useRef(null);
   const inputRef = useRef(null);
   const panelRef = useRef(null);
@@ -325,6 +326,21 @@ export default function IyaChat() {
     setMinimized(false);
     if (!seen) { setSeen(true); try { localStorage.setItem(OPENED_KEY, '1'); } catch (e) { /* ignore */ } }
   };
+
+  // Scrolling down moves the button out of the way, scrolling up brings it back. Only the phone
+  // styles use this (iya.css); small movements are ignored so the button does not flicker.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y < 80) setAway(false);
+      else if (Math.abs(y - last) < 12) return;
+      else setAway(y > last);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Focus the input on open (not on touch screens, where it would pop the keyboard up at once).
   useEffect(() => {
@@ -451,7 +467,7 @@ export default function IyaChat() {
   return (
     <>
       {!open ? (
-        <div className="iya-launch">
+        <div className={'iya-launch' + (away ? ' is-away' : '')}>
           <button type="button" className="iya-fab" onClick={openChat} aria-label={t.tooltip} aria-haspopup="dialog">
             <Icon name="spark" size={26} />
             {!seen ? <span className="iya-dot" aria-hidden="true" /> : null}

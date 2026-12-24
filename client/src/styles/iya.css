@@ -135,6 +135,9 @@
 @media (max-width: 640px) {
   .iya-launch { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
   .iya-fab { width: 56px; height: 56px; }
+  /* Out of the way while reading down the page; back on scrolling up (see IyaChat.jsx). */
+  .iya-launch { transition: transform 0.25s ease, opacity 0.25s ease; }
+  .iya-launch.is-away:not(:focus-within) { transform: translateY(88px); opacity: 0; }
   .iya-panel:not(.is-min) { inset: 0 0 auto 0; width: 100%; height: var(--iya-vh, 100dvh); max-height: 100dvh; border: 0; border-radius: 0; }
   .iya-panel.is-min { right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); }
   .iya-head { padding-top: max(12px, env(safe-area-inset-top)); }
@@ -145,6 +148,6 @@ html.iya-lock, html.iya-lock body { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .iya-panel, .iya-dot::after, .iya-typing i, .iya-tip.is-first, .iya-spin { animation: none; }
-  .iya-fab, .iya-tip { transition: none; }
+  .iya-launch, .iya-fab, .iya-tip { transition: none; }
   .iya-list { scroll-behavior: auto; }
 }
