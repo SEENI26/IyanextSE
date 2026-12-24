@@ -166,6 +166,15 @@ p, li { text-wrap: pretty; }
 }
 
 /* ---------- small screens ---------- */
+/* The hero's "Automation run" card stands forward in 3D, which pushes it past the right edge
+   wherever the page has little side margin. Bring it in; phones hide it, as they do the others. */
+@media (max-width: 1365px) {
+  .hero-run { right: 14% !important; }
+}
+@media (max-width: 640px) {
+  .hero-run { display: none !important; }
+}
+
 @media (max-width: 640px) {
   /* 3D stages are sized for desktop; give them less height on a phone. */
   [data-stage='hero'] { height: 400px !important; }

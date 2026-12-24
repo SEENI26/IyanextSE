@@ -77,7 +77,7 @@ class SolutionsPage extends React.Component {
             <div style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industry solutions</p>
               <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Software for the way your industry works.</h1>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Six kinds of business, each with software built around its working day. Hover over a building to see the problem we solve there, or click it for the details.</p>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Six kinds of business, each with software built around its working day. Tap or hover over a building to see the problem we solve there, or select it for the details.</p>
               <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: "6px", minHeight: "84px", padding: "18px 20px", border: "1px solid rgba(98,217,245,0.55)", borderRadius: "8px", background: "rgba(1,27,61,0.7)" }}>
                 <strong style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px" }}>
                   {v.tip?.name}

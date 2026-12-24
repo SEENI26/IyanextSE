@@ -315,7 +315,7 @@ class HomePage extends React.Component {
           <Stage3D scene="hero" role="img" aria-label="Interactive 3D sculpture: metallic blue rings turning around a faceted core, with glass interface panels and a glowing particle network that reacts to the pointer" onMouseMove={v.heroMove} onMouseLeave={v.heroRest} style={{ position: "relative", flex: "1 1 520px", minWidth: "0", height: "580px", perspective: "1400px" }}
             overlay={(
               <>
-                <div style={{ position: "absolute", right: "0", top: "30px", width: "190px", boxSizing: "border-box", padding: "14px", border: "1px solid rgba(255,255,255,0.9)", borderRadius: "14px", background: "rgba(255,255,255,0.55)", WebkitBackdropFilter: "blur(14px)", backdropFilter: "blur(14px)", boxShadow: "0 18px 44px rgba(0,59,130,0.18)", transform: "translateZ(210px)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "11px", color: "#0B2545", animation: "home-drift 6s ease-in-out -2s infinite alternate" }}>
+                <div className="hero-run" style={{ position: "absolute", right: "0", top: "30px", width: "190px", boxSizing: "border-box", padding: "14px", border: "1px solid rgba(255,255,255,0.9)", borderRadius: "14px", background: "rgba(255,255,255,0.55)", WebkitBackdropFilter: "blur(14px)", backdropFilter: "blur(14px)", boxShadow: "0 18px 44px rgba(0,59,130,0.18)", transform: "translateZ(210px)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "11px", color: "#0B2545", animation: "home-drift 6s ease-in-out -2s infinite alternate" }}>
                   <span style={{ fontWeight: "700" }}>Automation run</span>
                   <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                     <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#1677E8" }} />
@@ -382,7 +382,7 @@ class HomePage extends React.Component {
                     </div>
                   </div>
                   {' '}
-                  <div style={{ position: "absolute", right: "0", top: "30px", width: "190px", boxSizing: "border-box", padding: "14px", border: "1px solid rgba(255,255,255,0.9)", borderRadius: "14px", background: "rgba(255,255,255,0.55)", WebkitBackdropFilter: "blur(14px)", backdropFilter: "blur(14px)", boxShadow: "0 18px 44px rgba(0,59,130,0.18)", transform: "translateZ(210px)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "11px", color: "#0B2545", animation: "home-drift 6s ease-in-out -2s infinite alternate" }}>
+                  <div className="hero-run" style={{ position: "absolute", right: "0", top: "30px", width: "190px", boxSizing: "border-box", padding: "14px", border: "1px solid rgba(255,255,255,0.9)", borderRadius: "14px", background: "rgba(255,255,255,0.55)", WebkitBackdropFilter: "blur(14px)", backdropFilter: "blur(14px)", boxShadow: "0 18px 44px rgba(0,59,130,0.18)", transform: "translateZ(210px)", display: "flex", flexDirection: "column", gap: "8px", fontSize: "11px", color: "#0B2545", animation: "home-drift 6s ease-in-out -2s infinite alternate" }}>
                     <span style={{ fontWeight: "700" }}>Automation run</span>
                     <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                       <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#1677E8" }} />
@@ -490,7 +490,7 @@ class HomePage extends React.Component {
             <div className="rv" style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industries we serve</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, each with its own product.</h2>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Every building here runs on an IYANEXT product. Hover a building, or pick one below.</p>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Every building here runs on an IYANEXT product. Tap or hover over a building, or pick one below.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 <button type="button" onClick={v.c?.school?.on} aria-pressed={v.c?.school?.sel} style={{ minHeight: "44px", padding: "0 11px", borderRadius: "4px", border: `1.5px solid ${v.c?.school?.bd}`, background: v.c?.school?.bg, color: v.c?.school?.fg, fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>School</button>
                 <button type="button" onClick={v.c?.store?.on} aria-pressed={v.c?.store?.sel} style={{ minHeight: "44px", padding: "0 11px", borderRadius: "4px", border: `1.5px solid ${v.c?.store?.bd}`, background: v.c?.store?.bg, color: v.c?.store?.fg, fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>Store</button>
