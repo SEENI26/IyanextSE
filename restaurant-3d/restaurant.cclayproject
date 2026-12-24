@@ -1,0 +1,2849 @@
+{
+	"app": "cozyclay",
+	"kind": "project",
+	"version": 5,
+	"name": "SCENE 01",
+	"castStyle": "hybrid",
+	"scenes": {
+		"version": 5,
+		"activeSceneId": "scene-mxzh8aye-2",
+		"scenes": [
+			{
+				"id": "scene-mxzh8aye-2",
+				"name": "SCENE 01",
+				"objects": [
+					{
+						"id": "sculpt",
+						"name": "Restaurant / Shell",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p1",
+									"shape": "box",
+									"size": [
+										12,
+										0.04,
+										9
+									],
+									"position": [
+										0,
+										0.02,
+										0
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b98a5e",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p2",
+									"shape": "box",
+									"size": [
+										4.8,
+										0.05,
+										3.1
+									],
+									"position": [
+										3.6,
+										0.025,
+										-2.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#e6e6e2",
+									"roundness": 0.1,
+									"material": "ceramic"
+								},
+								{
+									"id": "p3",
+									"shape": "box",
+									"size": [
+										12.15,
+										3,
+										0.15
+									],
+									"position": [
+										-0.075,
+										1.5,
+										-4.575
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ece7dd",
+									"roundness": 0.1,
+									"material": "concrete"
+								},
+								{
+									"id": "leftwall",
+									"shape": "box",
+									"size": [
+										0.15,
+										3,
+										9
+									],
+									"position": [
+										-6.075,
+										1.5,
+										0
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ece7dd",
+									"roundness": 0.1,
+									"material": "concrete"
+								},
+								{
+									"id": "p5",
+									"shape": "box",
+									"size": [
+										0.5,
+										2.1,
+										1
+									],
+									"position": [
+										0,
+										-0.45,
+										-1.1
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#000000",
+									"parent": "leftwall",
+									"roundness": 0.1,
+									"op": "subtract"
+								},
+								{
+									"id": "p6",
+									"shape": "box",
+									"size": [
+										0.5,
+										1.4,
+										1.4
+									],
+									"position": [
+										0,
+										0.1,
+										1.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#000000",
+									"parent": "leftwall",
+									"roundness": 0.1,
+									"op": "subtract"
+								},
+								{
+									"id": "p7",
+									"shape": "box",
+									"size": [
+										0.5,
+										1.4,
+										1.4
+									],
+									"position": [
+										0,
+										0.1,
+										3.5
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#000000",
+									"parent": "leftwall",
+									"roundness": 0.1,
+									"op": "subtract"
+								},
+								{
+									"id": "p8",
+									"shape": "box",
+									"size": [
+										0.03,
+										1.4,
+										1.4
+									],
+									"position": [
+										-6.075,
+										1.6,
+										1.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#bfe3f2",
+									"roundness": 0.1,
+									"material": "glass"
+								},
+								{
+									"id": "p9",
+									"shape": "box",
+									"size": [
+										0.03,
+										1.4,
+										1.4
+									],
+									"position": [
+										-6.075,
+										1.6,
+										3.5
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#bfe3f2",
+									"roundness": 0.1,
+									"material": "glass"
+								},
+								{
+									"id": "p10",
+									"shape": "box",
+									"size": [
+										0.12,
+										1.1,
+										3.1
+									],
+									"position": [
+										1.2,
+										0.55,
+										-2.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ece7dd",
+									"roundness": 0.1,
+									"material": "concrete"
+								}
+							]
+						},
+						"footprint": {
+							"width": 12.3,
+							"depth": 9.3
+						},
+						"height": 3,
+						"made": {
+							"by": "agent"
+						}
+					},
+					{
+						"id": "sculpt-2",
+						"name": "Restaurant / Counter",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p11",
+									"shape": "box",
+									"size": [
+										4.8,
+										1,
+										0.7
+									],
+									"position": [
+										-2.8,
+										0.5,
+										-2.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#1f3a5f",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p12",
+									"shape": "box",
+									"size": [
+										4.9,
+										0.05,
+										0.8
+									],
+									"position": [
+										-2.8,
+										1.025,
+										-2.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#e9e4da",
+									"roundness": 0.1,
+									"material": "stone",
+									"finish": "gloss"
+								},
+								{
+									"id": "p13",
+									"shape": "box",
+									"size": [
+										0.36,
+										0.26,
+										0.04
+									],
+									"position": [
+										-1.1,
+										1.3,
+										-2.6
+									],
+									"rotation": [
+										-15,
+										0,
+										0
+									],
+									"color": "#15181d",
+									"roundness": 0.1,
+									"material": "plastic"
+								},
+								{
+									"id": "p14",
+									"shape": "box",
+									"size": [
+										0.2,
+										0.12,
+										0.2
+									],
+									"position": [
+										-1.1,
+										1.11,
+										-2.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#15181d",
+									"roundness": 0.1,
+									"material": "plastic"
+								},
+								{
+									"id": "p15",
+									"shape": "box",
+									"size": [
+										0.5,
+										0.45,
+										0.45
+									],
+									"position": [
+										-4.4,
+										1.275,
+										-2.65
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p16",
+									"shape": "box",
+									"size": [
+										0.9,
+										0.4,
+										0.5
+									],
+									"position": [
+										-2.9,
+										1.25,
+										-2.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#cfe8f2",
+									"roundness": 0.1,
+									"material": "glass"
+								},
+								{
+									"id": "p17",
+									"shape": "box",
+									"size": [
+										4.6,
+										0.04,
+										0.3
+									],
+									"position": [
+										-2.8,
+										1.45,
+										-4.32
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p18",
+									"shape": "box",
+									"size": [
+										4.6,
+										0.04,
+										0.3
+									],
+									"position": [
+										-2.8,
+										1.9,
+										-4.32
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p19",
+									"shape": "box",
+									"size": [
+										2.2,
+										0.7,
+										0.04
+									],
+									"position": [
+										-2.8,
+										2.5,
+										-4.47
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#1b1e24",
+									"roundness": 0.1,
+									"material": "plastic"
+								},
+								{
+									"id": "p20",
+									"shape": "cylinder",
+									"size": [
+										0.36,
+										0.06,
+										0.36
+									],
+									"position": [
+										-4.4,
+										0.74,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "fabric"
+								},
+								{
+									"id": "p21",
+									"shape": "cylinder",
+									"size": [
+										0.06,
+										0.72,
+										0.06
+									],
+									"position": [
+										-4.4,
+										0.36,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p22",
+									"shape": "cylinder",
+									"size": [
+										0.36,
+										0.06,
+										0.36
+									],
+									"position": [
+										-3.4,
+										0.74,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "fabric"
+								},
+								{
+									"id": "p23",
+									"shape": "cylinder",
+									"size": [
+										0.06,
+										0.72,
+										0.06
+									],
+									"position": [
+										-3.4,
+										0.36,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p24",
+									"shape": "cylinder",
+									"size": [
+										0.36,
+										0.06,
+										0.36
+									],
+									"position": [
+										-2.4,
+										0.74,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "fabric"
+								},
+								{
+									"id": "p25",
+									"shape": "cylinder",
+									"size": [
+										0.06,
+										0.72,
+										0.06
+									],
+									"position": [
+										-2.4,
+										0.36,
+										-1.95
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"taper": 0,
+									"material": "metal"
+								}
+							]
+						},
+						"footprint": {
+							"width": 10.5,
+							"depth": 8.98
+						},
+						"height": 2.85,
+						"made": {
+							"by": "agent"
+						}
+					},
+					{
+						"id": "sculpt-3",
+						"name": "Restaurant / Kitchen",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p26",
+									"shape": "box",
+									"size": [
+										3.9,
+										1.1,
+										0.6
+									],
+									"position": [
+										3.15,
+										0.55,
+										-1.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p27",
+									"shape": "box",
+									"size": [
+										1.1,
+										0.9,
+										0.75
+									],
+									"position": [
+										2.05,
+										0.45,
+										-4.1
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p28",
+									"shape": "box",
+									"size": [
+										1,
+										0.9,
+										0.75
+									],
+									"position": [
+										3.25,
+										0.45,
+										-4.1
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p29",
+									"shape": "box",
+									"size": [
+										1,
+										0.9,
+										0.7
+									],
+									"position": [
+										4.5,
+										0.45,
+										-4.1
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p30",
+									"shape": "box",
+									"size": [
+										0.8,
+										2,
+										0.75
+									],
+									"position": [
+										5.5,
+										1,
+										-4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p31",
+									"shape": "box",
+									"size": [
+										1.8,
+										0.9,
+										0.7
+									],
+									"position": [
+										3.6,
+										0.45,
+										-2.75
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p32",
+									"shape": "box",
+									"size": [
+										2.4,
+										0.5,
+										0.85
+									],
+									"position": [
+										2.65,
+										2.25,
+										-4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p33",
+									"shape": "box",
+									"size": [
+										0.5,
+										0.5,
+										0.5
+									],
+									"position": [
+										2.65,
+										2.75,
+										-4.15
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#b9bec6",
+									"roundness": 0.1,
+									"material": "metal"
+								},
+								{
+									"id": "p34",
+									"shape": "box",
+									"size": [
+										1.1,
+										0.66,
+										0.05
+									],
+									"position": [
+										4.5,
+										2.05,
+										-4.44
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#0c1a2e",
+									"roundness": 0.1,
+									"material": "plastic",
+									"finish": "gloss"
+								}
+							]
+						},
+						"footprint": {
+							"width": 11.8,
+							"depth": 8.95
+						},
+						"height": 3,
+						"made": {
+							"by": "agent"
+						}
+					},
+					{
+						"id": "sculpt-4",
+						"name": "Restaurant / Dining back row",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p53",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										-4,
+										0.75,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p54",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										-4,
+										0.36,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p55",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-4.3,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p56",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-4.3,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p57",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-4.3,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p58",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-4.3,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p59",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-3.7,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p60",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-3.7,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p61",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-3.7,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p62",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-3.7,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p63",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										-1.3,
+										0.75,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p64",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										-1.3,
+										0.36,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p65",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1.6,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p66",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1.6,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p67",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1.6,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p68",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1.6,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p69",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p70",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p71",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p72",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p73",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										1.4,
+										0.75,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p74",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										1.4,
+										0.36,
+										0.6
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p75",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.1,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p76",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.1,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p77",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.1,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p78",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.1,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p79",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.7,
+										0.45,
+										-0.02
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p80",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.7,
+										0.72,
+										-0.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p81",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.7,
+										0.45,
+										1.22
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p82",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.7,
+										0.72,
+										1.42
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								}
+							]
+						},
+						"footprint": {
+							"width": 9.2,
+							"depth": 2.89
+						},
+						"height": 0.945,
+						"made": {
+							"by": "agent"
+						}
+					},
+					{
+						"id": "sculpt-5",
+						"name": "Restaurant / Dining front row",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p83",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										-4,
+										0.75,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p84",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										-4,
+										0.36,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p85",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-4.3,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p86",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-4.3,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p87",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-4.3,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p88",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-4.3,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p89",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-3.7,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p90",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-3.7,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p91",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-3.7,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p92",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-3.7,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p93",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										-1.3,
+										0.75,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p94",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										-1.3,
+										0.36,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p95",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1.6,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p96",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1.6,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p97",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1.6,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p98",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1.6,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p99",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p100",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p101",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										-1,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p102",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										-1,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p103",
+									"shape": "box",
+									"size": [
+										1.2,
+										0.05,
+										0.8
+									],
+									"position": [
+										1.4,
+										0.75,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.2,
+									"material": "wood"
+								},
+								{
+									"id": "p104",
+									"shape": "cylinder",
+									"size": [
+										0.12,
+										0.72,
+										0.12
+									],
+									"position": [
+										1.4,
+										0.36,
+										3
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p105",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.1,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p106",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.1,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p107",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.1,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p108",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.1,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p109",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.7,
+										0.45,
+										2.38
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p110",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.7,
+										0.72,
+										2.18
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p111",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										1.7,
+										0.45,
+										3.62
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p112",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.45,
+										0.05
+									],
+									"position": [
+										1.7,
+										0.72,
+										3.82
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								}
+							]
+						},
+						"footprint": {
+							"width": 9.2,
+							"depth": 7.69
+						},
+						"height": 0.945,
+						"made": {
+							"by": "agent"
+						}
+					},
+					{
+						"id": "sculpt-6",
+						"name": "Restaurant / Two-tops and plants",
+						"renderer": "sculpt",
+						"x": 0,
+						"y": 0,
+						"z": 0,
+						"rot": 0,
+						"rotX": 0,
+						"rotZ": 0,
+						"scaleX": 1,
+						"scaleY": 1,
+						"scaleZ": 1,
+						"path": null,
+						"color": "#c2c6c8",
+						"parent": null,
+						"attach": null,
+						"hidden": false,
+						"recipe": {
+							"version": 1,
+							"parts": [
+								{
+									"id": "p35",
+									"shape": "cylinder",
+									"size": [
+										0.8,
+										0.05,
+										0.8
+									],
+									"position": [
+										4.4,
+										0.75,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"taper": 0,
+									"material": "wood"
+								},
+								{
+									"id": "p36",
+									"shape": "cylinder",
+									"size": [
+										0.1,
+										0.72,
+										0.1
+									],
+									"position": [
+										4.4,
+										0.36,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p37",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										3.78,
+										0.45,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p38",
+									"shape": "box",
+									"size": [
+										0.05,
+										0.45,
+										0.42
+									],
+									"position": [
+										3.58,
+										0.72,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p39",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										5.02,
+										0.45,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p40",
+									"shape": "box",
+									"size": [
+										0.05,
+										0.45,
+										0.42
+									],
+									"position": [
+										5.22,
+										0.72,
+										0.4
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p41",
+									"shape": "cylinder",
+									"size": [
+										0.8,
+										0.05,
+										0.8
+									],
+									"position": [
+										4.4,
+										0.75,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"taper": 0,
+									"material": "wood"
+								},
+								{
+									"id": "p42",
+									"shape": "cylinder",
+									"size": [
+										0.1,
+										0.72,
+										0.1
+									],
+									"position": [
+										4.4,
+										0.36,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"taper": 0,
+									"material": "metal"
+								},
+								{
+									"id": "p43",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										3.78,
+										0.45,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p44",
+									"shape": "box",
+									"size": [
+										0.05,
+										0.45,
+										0.42
+									],
+									"position": [
+										3.58,
+										0.72,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p45",
+									"shape": "box",
+									"size": [
+										0.42,
+										0.06,
+										0.42
+									],
+									"position": [
+										5.02,
+										0.45,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#2b2f38",
+									"roundness": 0.1,
+									"material": "fabric"
+								},
+								{
+									"id": "p46",
+									"shape": "box",
+									"size": [
+										0.05,
+										0.45,
+										0.42
+									],
+									"position": [
+										5.22,
+										0.72,
+										2.9
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#9a6a43",
+									"roundness": 0.1,
+									"material": "wood"
+								},
+								{
+									"id": "p47",
+									"shape": "cylinder",
+									"size": [
+										0.42,
+										0.45,
+										0.42
+									],
+									"position": [
+										-5.5,
+										0.225,
+										4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ecebe6",
+									"taper": -0.25,
+									"material": "ceramic"
+								},
+								{
+									"id": "p48",
+									"shape": "blob",
+									"size": [
+										0.75,
+										0.95,
+										0.75
+									],
+									"position": [
+										-5.5,
+										0.95,
+										4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#3f6b34",
+									"roundness": 0.5,
+									"taper": 0,
+									"material": "foliage",
+									"detail": {
+										"amount": 0.5,
+										"scale": 4,
+										"seed": 0
+									}
+								},
+								{
+									"id": "p49",
+									"shape": "cylinder",
+									"size": [
+										0.42,
+										0.45,
+										0.42
+									],
+									"position": [
+										0.62,
+										0.225,
+										-1.8
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ecebe6",
+									"taper": -0.25,
+									"material": "ceramic"
+								},
+								{
+									"id": "p50",
+									"shape": "blob",
+									"size": [
+										0.75,
+										0.95,
+										0.75
+									],
+									"position": [
+										0.62,
+										0.95,
+										-1.8
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#3f6b34",
+									"roundness": 0.5,
+									"taper": 0,
+									"material": "foliage",
+									"detail": {
+										"amount": 0.5,
+										"scale": 4,
+										"seed": 0
+									}
+								},
+								{
+									"id": "p51",
+									"shape": "cylinder",
+									"size": [
+										0.42,
+										0.45,
+										0.42
+									],
+									"position": [
+										5.55,
+										0.225,
+										4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#ecebe6",
+									"taper": -0.25,
+									"material": "ceramic"
+								},
+								{
+									"id": "p52",
+									"shape": "blob",
+									"size": [
+										0.75,
+										0.95,
+										0.75
+									],
+									"position": [
+										5.55,
+										0.95,
+										4.05
+									],
+									"rotation": [
+										0,
+										0,
+										0
+									],
+									"color": "#3f6b34",
+									"roundness": 0.5,
+									"taper": 0,
+									"material": "foliage",
+									"detail": {
+										"amount": 0.5,
+										"scale": 4,
+										"seed": 0
+									}
+								}
+							]
+						},
+						"footprint": {
+							"width": 11.85,
+							"depth": 8.85
+						},
+						"height": 1.425,
+						"made": {
+							"by": "agent"
+						}
+					}
+				],
+				"shotDocument": {
+					"version": 8,
+					"frameCount": 360,
+					"waypoints": [],
+					"shots": [
+						{
+							"id": "shot-mxzhr0od-22",
+							"name": "Shot 1",
+							"startFrame": 0,
+							"endFrame": 359,
+							"cameraKeys": [
+								{
+									"id": "camera-key-mxzhr0od-23",
+									"frame": 0,
+									"framing": {
+										"pos": {
+											"x": 10.5,
+											"y": 8.5,
+											"z": 12.5
+										},
+										"yaw": 0.6794138054078485,
+										"pitch": -0.4317827765788724,
+										"fovDeg": 37.84928883210247
+									}
+								}
+							],
+							"camera": {
+								"mode": "keys",
+								"followCam": {
+									"distance": 3,
+									"height": 1.6,
+									"response": 0.7,
+									"lead": 0.25,
+									"railStartMode": "head",
+									"pitchOffsetDeg": 0,
+									"orbitOffsetDeg": 0
+								},
+								"cameraRail": null,
+								"railFollow": null,
+								"craneHeight": null,
+								"dollyTiming": null
+							},
+							"subjectIds": [
+								"char-1"
+							]
+						}
+					]
+				},
+				"stage": {
+					"hasCharSheet": false,
+					"environmentImage": null,
+					"shotAspect": "4:3",
+					"cameraPresetId": null,
+					"sensorId": "fullFrame",
+					"keyLight": {
+						"x": 6,
+						"y": 9,
+						"z": 4,
+						"intensity": 0.9,
+						"warmth": 0,
+						"color": null
+					},
+					"lighting": {
+						"preset": "studio",
+						"sky": null,
+						"skyTop": null,
+						"ambient": 1,
+						"hemiSky": "#ffffff",
+						"hemiGround": "#5a5d64",
+						"fill": 1,
+						"fog": 0,
+						"exposure": 1,
+						"shadowSoftness": 0,
+						"envLight": 0,
+						"ao": 0,
+						"hdr": null,
+						"hdrRotation": 0,
+						"hdrIntensity": 1,
+						"hdrBackground": true
+					},
+					"floor": true,
+					"environment": "",
+					"style": "",
+					"hasEnvSheet": false,
+					"figureBody": 0.943,
+					"characters": [
+						{
+							"id": "char-1",
+							"model": "x-bot-tpose",
+							"posture": "stand",
+							"x": 0,
+							"y": 0,
+							"z": 0,
+							"rot": 0,
+							"hidden": false,
+							"parent": null,
+							"tint": null,
+							"pose": {
+								"id": "default",
+								"label": "Default",
+								"prompt": "standing relaxed with arms hanging naturally at their sides",
+								"bones": {
+									"lArm": [
+										1.5632,
+										0.1164,
+										-0.2889
+									],
+									"rArm": [
+										1.5632,
+										-0.1164,
+										0.2889
+									],
+									"lForeArm": [
+										-0.0076,
+										0.0003,
+										-0.0874
+									],
+									"rForeArm": [
+										-0.0076,
+										-0.0003,
+										0.0874
+									]
+								}
+							},
+							"identityImage": null,
+							"scale": 1,
+							"subject": "",
+							"layer": {
+								"waypoints": []
+							},
+							"ikEdits": null,
+							"motionTake": null
+						}
+					],
+					"authoringCamera": {
+						"x": 10.5,
+						"y": 8.5,
+						"z": 12.5,
+						"focalMm": 35
+					}
+				},
+				"order": 0
+			}
+		]
+	},
+	"workspace": null,
+	"workflow": {
+		"version": 1,
+		"nodes": [],
+		"edges": []
+	},
+	"resources": {
+		"assets": []
+	}
+}

@@ -28,3 +28,6 @@ launch-film/audio/downloads/
 
 # Build-time render bundle (client/scripts/prerender.mjs)
 client/dist-ssr/
+
+# Restaurant film: rendered frames and test stills (restaurant-3d/film/shots.py makes them again)
+restaurant-3d/film/work/
