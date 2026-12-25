@@ -53,7 +53,7 @@
 .ai{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;color:#102A4C}
 .ai-cell{position:relative;min-width:0;box-sizing:border-box;padding:clamp(22px,2.6vw,34px);border:1px solid #D6E3F5;border-radius:24px;background:#FFFFFF;box-shadow:0 30px 60px -48px rgba(49,86,163,.65)}
 .ai-cell-voice{background:linear-gradient(180deg,#F4F8FF,#FFFFFF 55%)}
-.ai-cell-chat{background:#F4F8FF}
+.ai-cell-chat{background:#F4F8FF;grid-column:1/-1}
 .ai-cell-flow{container-type:inline-size;overflow:hidden;border-color:#173765;background:radial-gradient(70% 60% at 82% 42%,rgba(49,86,163,.55) 0%,rgba(49,86,163,0) 70%),radial-gradient(60% 50% at 0% 0%,rgba(72,217,245,.10) 0%,rgba(72,217,245,0) 70%),linear-gradient(160deg,#0D2850 0%,#071A35 72%);color:#F5F8FF;box-shadow:0 40px 80px -50px rgba(7,26,53,.9)}
 .ai-in{display:flex;flex-direction:column;height:100%}
 
@@ -97,7 +97,7 @@
 .ai-row{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;padding:0 12px;border-top:1px solid #EDF2FA;color:#22395C;transition:background .4s,color .4s,box-shadow .4s}
 .ai-row span:last-child{font-weight:600}
 .ai-row.is-on{background:#E3F6FC;color:#0B4F86;box-shadow:inset 3px 0 0 #35C6E8}
-.ai-row-h{flex:none;min-height:30px;border-top:0;background:#F5F8FE;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7083A3}
+.ai-row-h{flex:none;min-height:30px;border-top:0;background:#F5F8FE;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#55678a}
 .ai-row-h span:last-child{font-weight:700}
 .ai-row-total{flex:none;background:#102A4C;color:#FFFFFF}
 .ai-sheet-foot{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
@@ -124,7 +124,7 @@
 .ai-msg{display:flex;flex-direction:column;gap:4px;max-width:92%;margin:0;padding:10px 13px;font-size:13.5px;line-height:1.45;color:#102A4C}
 .ai-msg-in{align-self:flex-start;border-radius:4px 14px 14px 14px;background:#F1F5FC}
 .ai-msg-out{align-self:flex-end;border-radius:14px 4px 14px 14px;background:#E3EEFF}
-.ai-who{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7083A3}
+.ai-who{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#55678a}
 .ai-msg-out .ai-who{color:#1F5FD0}
 .ai-say{position:relative;display:block}
 .ai-say-text{opacity:0;transition:opacity .5s ease}
@@ -158,7 +158,17 @@
 .ai-result dd{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;color:#102A4C}
 .ai-result dd.ai-ok{color:#147A44}
 .ai-plate{display:inline-block;padding:1px 7px;border:1.5px solid #102A4C;border-radius:5px;background:#FFFFFF;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.ai-note{margin:auto 0 0;font-size:11.5px;line-height:1.45;text-align:center;color:#7083A3}
+.ai-note{margin:auto 0 0;font-size:11.5px;line-height:1.45;text-align:center;color:#55678a}
+/* The plate card sits alone on its row (three cards, not four), so on wide screens it lays out as picture left, steps and result right. */
+@media (min-width:1181px){
+.ai-cell-chat .ai-chat{margin-top:26px}
+.ai-cell-chat .ai-chat>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "shot steps" "shot result" "note note";gap:16px 32px;align-items:start}
+.ai-cell-chat .ai-chat-head{grid-area:head}
+.ai-cell-chat .ai-shot{grid-area:shot;max-height:none}
+.ai-cell-chat .ai-steps{grid-area:steps}
+.ai-cell-chat .ai-result{grid-area:result}
+.ai-cell-chat .ai-note{grid-area:note}
+}
 
 /* Career intelligence: copy left, AI sphere with four capability cards right.
    Lays out by the cell's own width (container query), so it fits the 2:1 grid

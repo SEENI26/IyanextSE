@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, LISTED, abs, headTags } from '../src/seo.js';
 import { PRODUCTS, productPath } from '../src/content/products.js';
+import { SERVICE_PAGES, servicePath } from '../src/content/service-pages.js';
 import { SERVICES_FAQ } from '../src/content/services-faq.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -21,17 +22,40 @@ const decode = (s) => s
   .replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
   .replace(/\s+/g, ' ').trim();
 
-// Reads the items of a page's "at a glance" section (components/seo/AtAGlance.jsx).
+// Reads the items of a page's "at a glance" section (components/seo/AtAGlance.jsx), or of the
+// Portfolio page's bento (components/ProjectsSection.jsx) or the Solutions page's industries section
+// (components/IndustriesSection.jsx), which have the same role.
 function glanceItems(html) {
-  const start = html.indexOf('class="glance"');
+  let start = html.indexOf('class="glance"');
+  if (start >= 0) {
+    const section = html.slice(start, html.indexOf('</section>', start));
+    return [...section.matchAll(/<li class="glance-card">([\s\S]*?)<\/li>(?=<li class="glance-card">|<\/ul>)/g)].map((m) => {
+      const card = m[1];
+      const title = decode((card.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1] || '');
+      const meta = decode((card.match(/<p class="glance-meta">([\s\S]*?)<\/p>/) || [])[1] || '');
+      const text = decode((card.match(/<p class="glance-text">([\s\S]*?)<\/p>/) || [])[1] || '');
+      return { title, meta, text: text || meta };
+    }).filter((it) => it.title);
+  }
+  start = html.indexOf('class="pj"');
+  if (start >= 0) {
+    const section = html.slice(start, html.indexOf('</section>', start));
+    return [...section.matchAll(/<article class="pj-card[^"]*">([\s\S]*?)<\/article>/g)].map((m) => {
+      const card = m[1];
+      const title = decode((card.match(/<h3 class="pj-title">([\s\S]*?)<\/h3>/) || [])[1] || '');
+      const meta = [...card.matchAll(/<li class="pj-(?:chip|own)">([\s\S]*?)<\/li>/g)].map((x) => decode(x[1])).join(' · ');
+      const text = decode((card.match(/<p class="pj-text">([\s\S]*?)<\/p>/) || [])[1] || '');
+      return { title, meta, text: text || meta };
+    }).filter((it) => it.title);
+  }
+  start = html.indexOf('class="ind"');
   if (start < 0) return [];
   const section = html.slice(start, html.indexOf('</section>', start));
-  return [...section.matchAll(/<li class="glance-card">([\s\S]*?)<\/li>(?=<li class="glance-card">|<\/ul>)/g)].map((m) => {
+  return [...section.matchAll(/<article class="ind-card">([\s\S]*?)<\/article>/g)].map((m) => {
     const card = m[1];
-    const title = decode((card.match(/<h3>([\s\S]*?)<\/h3>/) || [])[1] || '');
-    const meta = decode((card.match(/<p class="glance-meta">([\s\S]*?)<\/p>/) || [])[1] || '');
-    const text = decode((card.match(/<p class="glance-text">([\s\S]*?)<\/p>/) || [])[1] || '');
-    return { title, meta, text: text || meta };
+    const title = decode((card.match(/<h3 class="ind-title">([\s\S]*?)<\/h3>/) || [])[1] || '');
+    const meta = decode((card.match(/<p class="ind-tagline">([\s\S]*?)<\/p>/) || [])[1] || '');
+    return { title, meta, text: meta };
   }).filter((it) => it.title);
 }
 
@@ -145,6 +169,10 @@ ${section('Services', lists['/services'] || [], (it) => `- ${it.title}: ${it.tex
 ## Product pages
 
 ${PRODUCTS.map((pr) => `### ${pr.name}\n\n${abs(productPath(pr))}\n\n${pr.intro}\n\n${pr.features.map((f) => `- ${f.title}: ${f.text}`).join('\n')}${pr.guide ? `\n\n${pr.guide.title}: ${pr.guide.answer}\n\n${pr.guide.qa.map((x) => `- ${x.q} ${x.a}`).join('\n')}` : ''}`).join('\n\n')}
+
+## Service pages
+
+${SERVICE_PAGES.map((sv) => `### ${sv.name}\n\n${abs(servicePath(sv))}\n\n${sv.intro}\n\n${sv.included.map((i) => `- ${i.title}`).join('\n')}`).join('\n\n')}
 
 ## Frequently asked questions
 

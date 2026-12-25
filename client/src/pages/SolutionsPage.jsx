@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Stage3D from '../components/three/Stage3D.jsx';
-import AtAGlance from '../components/seo/AtAGlance.jsx';
+import IndustriesSection from '../components/IndustriesSection.jsx';
 import '../styles/pages/solutions.css';
 
 // Ported from the IYANEXT design source (Solutions.dc.html).
@@ -23,11 +23,11 @@ class SolutionsPage extends React.Component {
   const hov = s.hov || ind;
   const D = {
   edu: { name: 'Education', acc: '#62D9F5', h: 'One system from admission to report card.', start: 'Fees in one register, attendance in another, and parents asking for updates on WhatsApp.', place: 'One school system for admissions, fees, attendance and report cards, with parent updates built in.', prod: 'GleeDesks School ERP', href: '/products/school-erp' },
-  retail: { name: 'Retail', acc: '#1677E8', h: 'Every sale and stock count in view.', start: 'Bills written by hand and stock counted from memory.', place: 'Billing at the counter on a Windows desktop that works offline, or cloud billing you can reach online.', prod: 'Offline Billing · Online Billing', href: '/products/offline-billing-software' },
+  retail: { name: 'Retail', acc: '#1677E8', h: 'Every sale and stock count in view.', start: 'Bills written by hand and stock counted from memory.', place: 'Billing at the counter on a Windows desktop that works offline, or cloud billing you simply open online.', prod: 'Offline Billing · Online Billing', href: '/products/offline-billing-software' },
   fashion: { name: 'Fashion boutiques', acc: '#7FA8E0', h: 'Every piece, bill and return on record.', start: 'Bills, stock, customer details and returns kept in separate books.', place: 'GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges on record.', prod: 'Boutique Management Software', href: '/products/boutique-management-software' },
   food: { name: 'Restaurants', acc: '#0F5FC2', h: 'Orders that reach the kitchen in one tap.', start: 'Orders called across the floor, and online orders arriving on a separate tablet.', place: 'Table and online ordering on one screen, with each order sent straight to the kitchen board.', prod: 'Restaurant Ordering System', href: '/products/restaurant-ordering-system' },
   stay: { name: 'Hotels', acc: '#003B82', h: 'Reservations, check-ins and billing in one place.', start: 'Bookings, guest check-ins, bills and housekeeping each tracked in a different place.', place: 'One online platform for room reservations, guest check-ins, billing and housekeeping, covering the daily running of the hotel.', prod: 'Hotel Management System', href: '/products/hotel-management-system' },
-  corp: { name: 'Growing enterprises', acc: '#012552', h: 'Software that grows with the business.', start: 'Teams held together by spreadsheets, email and tools that do not talk to each other.', place: 'Custom software built around your workflow, with automation and AI added where they save real hours.', prod: 'Custom Software · Automation · AI', href: '/services' }
+  corp: { name: 'Growing enterprises', acc: '#012552', h: 'Software that grows with the business.', start: 'Teams held together by spreadsheets, email and tools that do not talk to each other, and a lot of patience.', place: 'Custom software built around your workflow, with automation and AI added where they save real hours.', prod: 'Custom Software · Automation · AI', href: '/services' }
   };
   const keys = Object.keys(D);
   const c = {};
@@ -44,7 +44,7 @@ class SolutionsPage extends React.Component {
   });
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
-  glance: Object.values(D).map((c) => ({ title: c.name, meta: c.h, rows: [{ label: 'Where it starts', value: c.start }, { label: 'What we put in place', value: c.place }, { label: 'Built on', value: c.prod }] })),
+  glance: Object.values(D).map((c) => ({ title: c.name, tagline: c.h, starts: c.start, place: c.place, builtOn: c.prod.split(' · ') })),
   c: c,
   is: is,
   cur: D[ind],
@@ -77,7 +77,7 @@ class SolutionsPage extends React.Component {
             <div style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industry solutions</p>
               <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Software for the way your industry works.</h1>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Six kinds of business, each with software built around its working day. Tap or hover over a building to see the problem we solve there, or select it for the details.</p>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Six kinds of business, each with software built around its working day. Tap or hover over a building to see the problem we solve there, or select one for the full picture.</p>
               <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: "6px", minHeight: "84px", padding: "18px 20px", border: "1px solid rgba(98,217,245,0.55)", borderRadius: "8px", background: "rgba(1,27,61,0.7)" }}>
                 <strong style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px" }}>
                   {v.tip?.name}
@@ -422,7 +422,7 @@ class SolutionsPage extends React.Component {
           </div>
         </section>
         {' '}
-        <AtAGlance id="all-industries" eyebrow="Industry solutions" title="All six industries at a glance." items={v.glance} />
+        <IndustriesSection id="all-industries" eyebrow="Industries we serve" title="Software shaped around how your business actually runs" intro="Pick your industry to see where teams like yours usually start, and what we put in place for them." items={v.glance} />
         {' '}
         <section>
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
@@ -434,12 +434,12 @@ class SolutionsPage extends React.Component {
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
                 <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 1</span>
                 <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Map the work</h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We watch how orders, fees or bookings move through your business today, and where they get stuck.</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We watch how orders, fees or bookings move through your business today, and notice where they get stuck.</p>
               </div>
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
                 <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 2</span>
                 <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Start from a proven core</h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Where one of our products fits, we begin there instead of rebuilding what already works.</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Where one of our products already fits, we begin there rather than rebuilding what works.</p>
               </div>
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
                 <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 3</span>

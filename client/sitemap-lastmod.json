@@ -1,31 +1,31 @@
 {
   "/": {
-    "hash": "0b4b806cbf45ed09",
-    "lastmod": "2026-12-24"
+    "hash": "d2b05892ed4f2c0a",
+    "lastmod": "2026-12-25"
   },
   "/services": {
-    "hash": "f2676e50c9e89633",
-    "lastmod": "2026-12-21"
+    "hash": "e928a52886ba05c2",
+    "lastmod": "2026-12-25"
   },
   "/solutions": {
-    "hash": "cc60bf0f5f82fd3c",
-    "lastmod": "2026-12-24"
+    "hash": "d435218efd7fdfad",
+    "lastmod": "2026-12-25"
   },
   "/products": {
-    "hash": "76aff245ac87bec4",
-    "lastmod": "2026-12-23"
+    "hash": "fa54311e31004b7e",
+    "lastmod": "2026-12-25"
   },
   "/portfolio": {
-    "hash": "d949c615d449e980",
-    "lastmod": "2026-12-21"
+    "hash": "759b16fb15481a78",
+    "lastmod": "2026-12-25"
   },
   "/about": {
-    "hash": "d48b56f513a21b4c",
-    "lastmod": "2026-12-21"
+    "hash": "e5f047a1829e94cc",
+    "lastmod": "2026-12-25"
   },
   "/contact": {
-    "hash": "dcf15af97a00794f",
-    "lastmod": "2026-12-21"
+    "hash": "228e3182d0a083db",
+    "lastmod": "2026-12-25"
   },
   "/privacy-policy": {
     "hash": "699fe9915042ac5c",
@@ -36,35 +36,59 @@
     "lastmod": "2026-12-23"
   },
   "/sitemap": {
-    "hash": "a6eb1d20dba5af6f",
-    "lastmod": "2026-12-23"
+    "hash": "48b3dd25c4368208",
+    "lastmod": "2026-12-25"
   },
   "/insights": {
     "hash": "f0af5b3ce7f0fa51",
     "lastmod": "2026-12-23"
   },
   "/products/school-erp": {
-    "hash": "a082ef21ef56fe4a",
-    "lastmod": "2026-12-23"
+    "hash": "dbe0df3d427c0a4b",
+    "lastmod": "2026-12-25"
   },
   "/products/offline-billing-software": {
-    "hash": "bb116a39c13c9e3c",
-    "lastmod": "2026-12-23"
+    "hash": "a79dbaad612910d3",
+    "lastmod": "2026-12-25"
   },
   "/products/online-billing-software": {
-    "hash": "09c38e58a47b99a4",
-    "lastmod": "2026-12-23"
+    "hash": "644824717c70641e",
+    "lastmod": "2026-12-25"
   },
   "/products/boutique-management-software": {
-    "hash": "1553a2b0d9e535a3",
-    "lastmod": "2026-12-23"
+    "hash": "fe476108c322c7fa",
+    "lastmod": "2026-12-25"
   },
   "/products/restaurant-ordering-system": {
-    "hash": "95cb690d2447af38",
-    "lastmod": "2026-12-23"
+    "hash": "99facea43258733a",
+    "lastmod": "2026-12-25"
   },
   "/products/hotel-management-system": {
-    "hash": "b352714128f07fb7",
-    "lastmod": "2026-12-23"
+    "hash": "0c27f715fc312249",
+    "lastmod": "2026-12-25"
+  },
+  "/services/website-development": {
+    "hash": "c99a8e731cf8cb30",
+    "lastmod": "2026-12-25"
+  },
+  "/services/custom-software-development": {
+    "hash": "3195313b68cd2850",
+    "lastmod": "2026-12-25"
+  },
+  "/services/ai-development": {
+    "hash": "916cf8f570dda679",
+    "lastmod": "2026-12-25"
+  },
+  "/services/mobile-app-development": {
+    "hash": "1e1b742dfbd0d0d7",
+    "lastmod": "2026-12-25"
+  },
+  "/portfolio/gleedesks": {
+    "hash": "94d41dc406d903f3",
+    "lastmod": "2026-12-25"
+  },
+  "/portfolio/nsk-computer-zone": {
+    "hash": "79e7c8b2d51a2acf",
+    "lastmod": "2026-12-25"
   }
 }

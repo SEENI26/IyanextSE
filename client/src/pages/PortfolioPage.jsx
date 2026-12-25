@@ -1,5 +1,7 @@
 import React from 'react';
-import AtAGlance from '../components/seo/AtAGlance.jsx';
+import { Link } from 'react-router-dom';
+import { CASE_BY_KEY, casePath } from '../content/case-studies.js';
+import ProjectsSection from '../components/ProjectsSection.jsx';
 import '../styles/pages/portfolio.css';
 
 // Ported from the IYANEXT design source (Portfolio.dc.html).
@@ -46,13 +48,6 @@ const PROJECTS = [
     built: 'GST-ready invoices, barcode scanning and stock tracking at the counter, in an offline Windows desktop version and an online cloud version.',
     tech: 'Windows desktop (offline) and cloud (online). [FRAMEWORKS AND LANGUAGES]', link: '[LIVE LINK, IF PUBLIC]',
     shots: ['Retail billing — invoice screen', 'Retail billing — detail'] },
-  { k: 'grow', name: 'Grow Tech Services Website', kind: 'Website', client: 'Grow Tech Services', year: '[YEAR]',
-    about: 'The company website for Grow Tech Services. [WHAT GROW TECH SERVICES DOES AND WHO THE SITE IS FOR]',
-    need: '[WHAT THE CLIENT ASKED FOR, in their words]',
-    hard: '[WHAT MADE IT HARD: deadlines, old data, existing systems]',
-    built: '[WHAT WE BUILT: pages, enquiry forms, search set-up]',
-    tech: '[FRAMEWORKS, LANGUAGES AND SERVICES USED]', link: '[LIVE LINK, IF PUBLIC]',
-    shots: ['Grow Tech Services — home page', 'Grow Tech Services — mobile'] },
   { k: 'gleeai', name: 'GleeDesks AI', kind: 'Website and digital marketing', client: 'GleeDesks AI', year: '[YEAR]',
     img: { src: '/images/gleedesks/gleedesks-website.jpg', alt: 'The gleedesks.com home page: One platform to run your entire school, with a phone showing attendance, fees and live bus tracking' },
     about: 'The product website for GleeDesks, and the digital marketing around it. GleeDesks is a school management platform used by more than 117 private schools in Tamil Nadu.',
@@ -152,13 +147,19 @@ class PortfolioPage extends React.Component {
   const story = [['Overview', shown(c.about)], ['What was needed', shown(c.need)], ['What made it hard', shown(c.hard)], ['What we built', shown(c.built)]].filter((x) => x[1]);
   const tech = shown(c.tech);
   const link = c.link && c.link.href ? c.link : null;
+  const study = CASE_BY_KEY[c.k] ? casePath(CASE_BY_KEY[c.k]) : null;
   return {
-  glance: PROJECTS.map((c) => ({ title: c.name, meta: [c.kind, c.client].filter((x) => x && !x.startsWith('[')).join(' · '), text: c.about })),
+  // Bento order: the featured GleeDesks card first, the two half-width cards, then the four small ones.
+  glance: ['glee', 'bill', 'gleeai', 'shop', 'nsk', 'mahdi'].map((k) => PROJECTS.find((c) => c.k === k)).map((c) => ({
+    title: c.name, kind: c.kind, client: c.client, own: c.client === 'Our own product', text: c.about,
+    featured: c.k === 'glee' ? { stat: '117+', caption: 'private schools across Tamil Nadu', modules: ['Attendance', 'Fees', 'Exams', 'Transport', 'AI-based learning'] } : null,
+  })),
   side: { main: shots[0], beside: besideOk ? shots[1] : null, rest: shots.slice(besideOk ? 2 : 1) },
   facts: facts,
   story: story,
   tech: tech,
   link: link,
+  study: study,
   cards: P.map((p) => f[p.k]),
   cur: { ...P[sel], count: '0' + (sel + 1) + ' / 0' + N },
   wipe: (s.n || 0) % 2 ? 'portfolio-wipeA' : 'portfolio-wipeB'
@@ -178,7 +179,7 @@ class PortfolioPage extends React.Component {
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Portfolio</p>
                 <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>Our work.</h1>
               </div>
-              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>Seven projects we've designed, built or marketed. Click any one to bring it to the front, then read its case study below.</p>
+              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>Six projects we've designed, built or marketed. Click any one to bring it to the front, then scroll down for its case study.</p>
             </div>
             <div onMouseEnter={this.pauseAuto} onMouseLeave={this.resumeAuto} style={{ position: "relative", height: "500px", marginTop: "12px", perspective: "1500px" }} className="fit-phone">
               <div aria-hidden="true" style={{ position: "absolute", left: "-10%", right: "-10%", bottom: "-30px", height: "300px", transformOrigin: "50% 100%", transform: "rotateX(78deg)", backgroundImage: "linear-gradient(rgba(98,217,245,0.32) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(98,217,245,0.32) 1.5px, transparent 1.5px)", backgroundSize: "60px 60px", WebkitMaskImage: "linear-gradient(transparent, #000 70%)", maskImage: "linear-gradient(transparent, #000 70%)" }} />
@@ -250,7 +251,7 @@ class PortfolioPage extends React.Component {
                 </div>
               ))}
             </div>
-            {v.tech || v.link ? (
+            {v.tech || v.link || v.study ? (
               <div style={{ display: "flex", flexWrap: "wrap", gap: "24px 56px", padding: "28px 32px", background: "#EAF3FF", borderRadius: "8px" }}>
                 {v.tech ? (
                   <div style={{ flex: "2 1 380px", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -262,6 +263,12 @@ class PortfolioPage extends React.Component {
                   <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px" }}>
                     <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Live project</span>
                     <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}><a href={v.link.href} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "600" }}>{v.link.label} ↗</a></p>
+                  </div>
+                ) : null}
+                {v.study ? (
+                  <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Case study</span>
+                    <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}><Link to={v.study} style={{ fontWeight: "600" }}>Read the full case study →</Link></p>
                   </div>
                 ) : null}
               </div>
@@ -281,7 +288,7 @@ class PortfolioPage extends React.Component {
         </section>
         {' '}
         {' '}
-        <AtAGlance id="all-projects" eyebrow="Portfolio" title="All seven projects at a glance." items={v.glance} />
+        <ProjectsSection id="all-projects" eyebrow="Our work" title="All six projects at a glance." items={v.glance} />
         {' '}
       </div>
       </>

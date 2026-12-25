@@ -209,7 +209,7 @@ class Nav extends React.Component {
                   <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }} to="/services">All services →</Link>
                 </div>
                 <div style={{ flex: "4 1 560px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 270px), 1fr))", gap: "4px 8px" }}>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services/custom-software-development">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <svg viewBox="0 0 220 150" width="26" height="18" fill="none" stroke="#003B82" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round">
                         <path d="M30 30h60v36H30zM130 30h60v36h-60zM80 92h60v36H80zM90 48h40M60 66v44h20M160 66v44h-20" />
@@ -220,7 +220,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Systems shaped around how you work</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services/website-development">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <svg viewBox="0 0 220 150" width="26" height="18" fill="none" stroke="#003B82" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round">
                         <path d="M30 24h160v104H30zM30 46h160M44 60h60v50H44zM118 64h56M118 80h56M118 96h36" />
@@ -231,7 +231,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Fast, search-ready sites</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services/mobile-app-development">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <svg viewBox="0 0 220 150" width="26" height="18" fill="none" stroke="#003B82" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round">
                         <path d="M90 16h40a10 10 0 0 1 10 10v98a10 10 0 0 1-10 10H90a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10zM92 40h36M92 56h36M92 72h24M92 100h36" />
@@ -242,7 +242,7 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Android and iOS</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services">
+                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services/ai-development">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <svg viewBox="0 0 220 150" width="26" height="18" fill="none" stroke="#003B82" strokeWidth="10" strokeLinejoin="round" strokeLinecap="round">
                         <path d="M50 40l60 35 60-35M50 110l60-35 60 35M110 60a15 15 0 1 0 0.1 0M50 31a9 9 0 1 0 0.1 0M170 31a9 9 0 1 0 0.1 0M50 101a9 9 0 1 0 0.1 0M170 101a9 9 0 1 0 0.1 0" />

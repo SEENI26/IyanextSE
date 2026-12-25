@@ -44,12 +44,12 @@ class ProductsPage extends React.Component {
   const key = s.p || 'glee';
   const F = (n) => '[FEATURE ' + n + ' — FROM YOUR PRODUCT SHEET]';
   const P = {
-  glee: { name: 'GleeDesks', tag: '01 · School ERP', acc: '#62D9F5', glow: 'rgba(98,217,245,0.55)', w: '470px', sum: 'A school ERP that keeps admissions, fees, attendance and parent updates in one system.', f: ['Admissions and student records', 'Fee collection', 'Daily attendance', 'Report cards and parent updates'], platform: 'Apps for administrators, teachers, parents and drivers', who: 'Private schools', works: '[ONLINE / OFFLINE]' },
-  off: { name: 'Offline Billing Software', tag: '02 · Windows desktop', acc: '#003B82', glow: 'rgba(0,59,130,0.35)', w: '470px', sum: 'Billing software installed on a Windows desktop. It keeps working without an internet connection.', f: ['GST-ready invoices', 'Barcode scanning at the counter', 'Stock tracking', 'Works without an internet connection'], platform: 'Windows desktop', who: 'Shops that bill at the counter', works: 'Offline' },
-  on: { name: 'Online Billing Software', tag: '03 · Cloud', acc: '#1677E8', glow: 'rgba(22,119,232,0.42)', w: '470px', sum: 'Billing software that runs in the cloud. You open it online.', f: ['Runs in the cloud and opens online'], platform: 'Cloud', who: 'Shops that bill at the counter', works: 'Online' },
+  glee: { name: 'GleeDesks', tag: '01 · School ERP', acc: '#62D9F5', glow: 'rgba(98,217,245,0.55)', w: '470px', sum: 'A school ERP that keeps admissions, fees, attendance and parent updates together in one system.', f: ['Admissions and student records', 'Fee collection', 'Daily attendance', 'Report cards and parent updates'], platform: 'Apps for administrators, teachers, parents and drivers', who: 'Private schools', works: '[ONLINE / OFFLINE]' },
+  off: { name: 'Offline Billing Software', tag: '02 · Windows desktop', acc: '#003B82', glow: 'rgba(0,59,130,0.35)', w: '470px', sum: 'Billing software installed on a Windows desktop, so it keeps working even when the internet does not.', f: ['GST-ready invoices', 'Barcode scanning at the counter', 'Stock tracking', 'Works without an internet connection'], platform: 'Windows desktop', who: 'Shops that bill at the counter', works: 'Offline' },
+  on: { name: 'Online Billing Software', tag: '03 · Cloud', acc: '#1677E8', glow: 'rgba(22,119,232,0.42)', w: '470px', sum: 'Billing software that runs in the cloud. You simply open it online.', f: ['Runs in the cloud and opens online'], platform: 'Cloud', who: 'Shops that bill at the counter', works: 'Online' },
   bout: { name: 'Boutique Management Software', tag: '04 · Boutiques', acc: '#4B5FD9', glow: 'rgba(75,95,217,0.4)', w: '430px', sum: 'GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges.', f: ['Point of sale with GST invoices', 'Products with photos, price and stock', 'Public catalogue with WhatsApp enquiries', 'Returns and exchanges'], platform: '[PLATFORM]', who: 'Boutiques', works: '[ONLINE / OFFLINE]' },
   rest: { name: 'Restaurant Ordering System', tag: '05 · Restaurants', acc: '#0E8FA8', glow: 'rgba(14,143,168,0.4)', w: '200px', sum: 'Takes table and online orders on one screen and sends each one straight to the kitchen.', f: ['Table orders', 'Online orders on the same screen', 'Orders sent straight to the kitchen board'], platform: '[PLATFORM]', who: 'Restaurants', works: '[ONLINE / OFFLINE]' },
-  hotel: { name: 'Hotel Management System', tag: '06 · Hotels', acc: '#2F6FD0', glow: 'rgba(47,111,208,0.4)', w: '470px', sum: 'Manage hotel operations in one platform, from room reservations and guest check-ins to billing, housekeeping and daily business management.', f: ['Room reservations', 'Guest check-ins', 'Billing', 'Housekeeping'], platform: 'Web Application', who: 'Hotels', works: '[ONLINE / OFFLINE]' }
+  hotel: { name: 'Hotel Management System', tag: '06 · Hotels', acc: '#2F6FD0', glow: 'rgba(47,111,208,0.4)', w: '470px', sum: 'Run the hotel from one platform, from room reservations and guest check-ins to billing, housekeeping and the day-to-day of the business.', f: ['Room reservations', 'Guest check-ins', 'Billing', 'Housekeeping'], platform: 'Web Application', who: 'Hotels', works: '[ONLINE / OFFLINE]' }
   };
   const keys = Object.keys(P);
   const pick = (k) => () => {
@@ -83,7 +83,7 @@ class ProductsPage extends React.Component {
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our products</p>
                 <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em", color: "#003B82" }}>Software we build and run ourselves.</h1>
               </div>
-              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>Six products for schools, shops, boutiques, restaurants and hotels. Pick one to see what it does and who it is for.</p>
+              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>Six products, built for schools, shops, boutiques, restaurants and hotels. Pick one to see what it does and who it's for.</p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {(v.tags || []).map((t, $index) => (
@@ -241,7 +241,7 @@ class ProductsPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Billing, two ways</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Two separate products: one installed on your desktop, one in the cloud.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Two separate products: one lives on your desktop, the other in the cloud.</h2>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
               <div style={{ flex: "1 1 380px", minWidth: "0", boxSizing: "border-box", padding: "32px", border: "1px solid rgba(98,217,245,0.5)", borderTop: "6px solid #D8F6FF", borderRadius: "10px", background: "rgba(1,27,61,0.7)", display: "flex", flexDirection: "column", gap: "16px" }}>
@@ -250,7 +250,6 @@ class ProductsPage extends React.Component {
                 <ul style={{ margin: "0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>
                   <li>Installed on a Windows desktop</li>
                   <li>Works without an internet connection</li>
-                  <li>[WHAT ELSE SETS IT APART]</li>
                 </ul>
                 <button type="button" onClick={v.goOff} style={{ alignSelf: "flex-start", minHeight: "48px", padding: "0 22px", border: "1.5px solid #FFFFFF", borderRadius: "4px", background: "none", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>View this product</button>
               </div>
@@ -260,7 +259,6 @@ class ProductsPage extends React.Component {
                 <ul style={{ margin: "0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>
                   <li>Runs in the cloud</li>
                   <li>Reached online</li>
-                  <li>[WHAT ELSE SETS IT APART]</li>
                 </ul>
                 <button type="button" onClick={v.goOn} style={{ alignSelf: "flex-start", minHeight: "48px", padding: "0 22px", border: "1.5px solid #FFFFFF", borderRadius: "4px", background: "none", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>View this product</button>
               </div>

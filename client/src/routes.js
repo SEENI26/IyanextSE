@@ -1,6 +1,8 @@
 import { lazy } from 'react';
 import { PRODUCTS, productPath } from './content/products.js';
 import { ARTICLES, PUBLISHED_ARTICLES, articlePath } from './content/insights.js';
+import { CASE_STUDIES, casePath } from './content/case-studies.js';
+import { SERVICE_PAGES, servicePath } from './content/service-pages.js';
 
 // Pages whose code has already been loaded, by path. Rendering one of these skips React.lazy,
 // so prerendered HTML and the first paint in the browser never show a loading placeholder.
@@ -26,6 +28,16 @@ export const ROUTES = [
 const loadProduct = () => import('./pages/ProductDetailPage.jsx');
 const ProductPage = lazy(loadProduct);
 PRODUCTS.forEach((p) => ROUTES.push({ path: productPath(p), slug: 'products', title: p.title, load: loadProduct, Page: ProductPage }));
+
+// Service pages (/services/<slug>), one template. slug 'services' keeps Services marked in the navigation.
+const loadService = () => import('./pages/ServicePage.jsx');
+const ServiceRoute = lazy(loadService);
+SERVICE_PAGES.forEach((s) => ROUTES.push({ path: servicePath(s), slug: 'services', title: s.title, load: loadService, Page: ServiceRoute }));
+
+// Case studies (/portfolio/<slug>), one template. slug 'portfolio' keeps Portfolio marked in the navigation.
+const loadCase = () => import('./pages/CaseStudyPage.jsx');
+const CasePage = lazy(loadCase);
+CASE_STUDIES.forEach((c) => ROUTES.push({ path: casePath(c), slug: 'portfolio', title: c.title, load: loadCase, Page: CasePage }));
 
 // Published articles are built and listed. Drafts open only on the dev server, for review.
 const loadArticle = () => import('./pages/ArticlePage.jsx');

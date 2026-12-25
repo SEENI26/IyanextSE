@@ -5,6 +5,8 @@
 
 import { SERVICES_FAQ } from './content/services-faq.js';
 import { PRODUCTS, productPath, PRODUCT_BY_PATH } from './content/products.js';
+import { CASE_STUDIES, casePath, isComplete } from './content/case-studies.js';
+import { SERVICE_PAGES, servicePath, SERVICE_BY_PATH, SERVICE_PATH_BY_NAME } from './content/service-pages.js';
 import { ARTICLES, PUBLISHED_ARTICLES, articlePath, ARTICLE_BY_PATH } from './content/insights.js';
 
 export const SITE = {
@@ -12,7 +14,7 @@ export const SITE = {
   url: 'https://iyanext.com',
   locale: 'en_IN',
   slogan: 'Build. Automate. Grow.',
-  description: 'IYANEXT designs and engineers websites, custom software, mobile apps and AI agents for businesses in India and worldwide.',
+  description: 'We design and build websites, custom software, mobile apps and AI agents for businesses in India and around the world.',
   email: 'hello@iyanext.com',
   phones: ['+91 75400 55280', '+91 97903 80280'],
   whatsapp: 'https://wa.me/917540055280',
@@ -29,43 +31,43 @@ export const SITE = {
 export const PAGES = {
   '/': {
     title: 'IYANEXT | Websites, Custom Software & AI Agents',
-    description: 'IYANEXT designs and engineers websites, custom software, mobile apps and AI agents for businesses in India and worldwide. One team from design to support.',
+    description: 'IYANEXT designs and builds websites, custom software, mobile apps and AI agents for businesses in India and worldwide. One team, from the first design to support.',
     type: 'WebPage',
     nav: 'Home',
   },
   '/services': {
     title: 'Services: Websites, Software, Apps & AI | IYANEXT',
-    description: 'Twelve services from one team: website development, custom software, mobile apps, AI agents, voice AI, automation, digital marketing, UI/UX design and support.',
+    description: 'Twelve services, one team: websites, custom software, mobile apps, AI agents, voice AI, automation, digital marketing, UI/UX design and support after launch.',
     type: 'WebPage',
     nav: 'Services',
   },
   '/solutions': {
     title: 'Software for Schools, Shops, Hotels & More | IYANEXT',
-    description: 'Software built around the working day of schools, shops, boutiques, restaurants, hotels and growing enterprises, from admissions and billing to orders and bookings.',
+    description: 'Software shaped around the working day of schools, shops, boutiques, restaurants, hotels and growing businesses, from admissions and billing to orders and bookings.',
     type: 'WebPage',
     nav: 'Solutions',
   },
   '/products': {
     title: 'School ERP, Billing & Hotel Software | IYANEXT',
-    description: 'Six IYANEXT products: GleeDesks School ERP, offline and online billing software, boutique management, a restaurant ordering system and hotel management.',
+    description: 'Six products we build and run ourselves: GleeDesks School ERP, offline and online billing software, boutique management, restaurant ordering and hotel management.',
     type: 'WebPage',
     nav: 'Products',
   },
   '/portfolio': {
     title: 'Portfolio: Websites, Software & Apps | IYANEXT',
-    description: 'Seven projects IYANEXT has designed, built or marketed, including the GleeDesks School ERP, retail billing software and websites for businesses in Trichy.',
+    description: 'Six projects we have designed, built or marketed, including the GleeDesks School ERP, our retail billing software and websites for businesses in Trichy.',
     type: 'CollectionPage',
     nav: 'Portfolio',
   },
   '/about': {
     title: 'About IYANEXT | Software & AI Development Company',
-    description: 'IYANEXT is a software development and technology solutions company building websites, custom software and AI agents. Meet the founder and see how we work.',
+    description: 'IYANEXT is a software development and technology solutions company. We build websites, custom software and AI agents. Meet the founder and see how we work.',
     type: 'AboutPage',
     nav: 'About',
   },
   '/contact': {
     title: 'Contact IYANEXT | Start a Website or Software Project',
-    description: 'Tell IYANEXT what you want to build. Email hello@iyanext.com, call +91 75400 55280 or send a project enquiry. You do not need a finished brief.',
+    description: 'Tell us what you want to build. Email hello@iyanext.com, call +91 75400 55280 or send an enquiry. You do not need a finished brief, just an idea.',
     type: 'ContactPage',
     nav: 'Contact',
   },
@@ -78,11 +80,30 @@ export const PAGES = {
     product: p.slug,
     image: p.shots[0] ? { url: p.shots[0].src, width: p.shots[0].width, height: p.shots[0].height, alt: p.shots[0].alt } : null,
   }])),
+  ...Object.fromEntries(SERVICE_PAGES.map((sv) => [servicePath(sv), {
+    title: sv.title,
+    description: sv.description,
+    type: 'WebPage',
+    nav: sv.name,
+    parent: '/services',
+    service: sv.slug,
+  }])),
+  // Case studies. One that still lacks a problem or a result (see content/case-studies.js) stays
+  // noindex and out of the sitemap until the owner supplies those facts.
+  ...Object.fromEntries(CASE_STUDIES.map((c) => [casePath(c), {
+    title: c.title,
+    description: c.description,
+    type: 'WebPage',
+    nav: c.name,
+    parent: '/portfolio',
+    unlisted: !isComplete(c),
+    image: c.shots[0] ? { url: c.shots[0].src, width: c.shots[0].width, height: c.shots[0].height, alt: c.shots[0].alt } : null,
+  }])),
   // Insights stays out of the navigation, the sitemap and search results (noindex) until the
   // first article is approved and published. Then remove `unlisted`.
   '/insights': {
     title: 'Insights: Software Guides for Schools and Shops | IYANEXT',
-    description: 'Practical guides from IYANEXT for schools, shops and growing businesses choosing software: school ERP, billing software, automation and more.',
+    description: 'Practical guides for schools, shops and growing businesses choosing software, written by the team behind IYANEXT: school ERP, billing, automation and more.',
     type: 'CollectionPage',
     nav: 'Insights',
     unlisted: !PUBLISHED_ARTICLES.length,
@@ -97,19 +118,19 @@ export const PAGES = {
   }])),
   '/privacy-policy': {
     title: 'Privacy Policy and Data Protection | IYANEXT',
-    description: 'How IYANEXT collects, uses, shares and protects the information you give us through our website, our chat assistant and our projects, and the requests you can make.',
+    description: 'How we collect, use, share and protect the information you give us through our website, our chat assistant and our projects, and the requests you can make about it.',
     type: 'WebPage',
     nav: 'Privacy Policy',
   },
   '/terms-of-service': {
     title: 'Terms of Service for Projects and Payments | IYANEXT',
-    description: 'The terms IYANEXT works under: services, project changes, pricing and payments, delivery, ownership of completed work, and hosting and third-party costs.',
+    description: 'The terms we work under at IYANEXT: services, project changes, pricing and payments, delivery, who owns the finished work, and hosting and third-party costs.',
     type: 'WebPage',
     nav: 'Terms of Service',
   },
   '/sitemap': {
     title: 'Sitemap: Every Page on the IYANEXT Website | IYANEXT',
-    description: 'Every page on the IYANEXT website: services, industry solutions, each product, the portfolio, about, contact and the legal pages, in one list.',
+    description: 'Every page on the IYANEXT website in one list: services, industry solutions, each product, the portfolio, about us, contact and the legal pages.',
     type: 'WebPage',
     nav: 'Sitemap',
   },
@@ -117,7 +138,7 @@ export const PAGES = {
 
 export const NOT_FOUND = {
   title: 'Page not found | IYANEXT',
-  description: 'This page does not exist. Find IYANEXT websites, custom software, products and contact details from the home page.',
+  description: 'That page is not here. Head back to the home page to find our websites, custom software, products and contact details.',
 };
 
 // Pages that belong in sitemap.xml, sitemap.md, llms.txt and the /sitemap page.
@@ -296,7 +317,7 @@ export function structuredData(pathname, lists = {}) {
   });
 
   if (pathname === '/services' && lists.items?.length) {
-    const list = itemList('Service', lists.items, () => ({ provider: { '@id': ORG_ID } }));
+    const list = itemList('Service', lists.items, (it) => ({ provider: { '@id': ORG_ID }, ...(SERVICE_PATH_BY_NAME[it.title] ? { url: abs(SERVICE_PATH_BY_NAME[it.title]) } : {}) }));
     webpage.mainEntity = { '@id': list['@id'] };
     graph.push(list);
   }
@@ -359,6 +380,25 @@ export function structuredData(pathname, lists = {}) {
     webpage.mainEntity = { '@id': app['@id'] };
     if (product.shots.length) webpage.primaryImageOfPage = { '@type': 'ImageObject', url: abs(product.shots[0].src) };
     graph.push(app, faqPage(url, product.faqs));
+  }
+
+  const service = SERVICE_BY_PATH[pathname];
+  if (service) {
+    // The service as the company offers it. No offers, prices, ratings or reviews: none have been supplied.
+    const svc = {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: service.name,
+      serviceType: service.serviceType,
+      url,
+      description: service.description,
+      provider: { '@id': ORG_ID },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
+      areaServed: [{ '@type': 'Country', name: 'India' }, { '@type': 'Place', name: 'Worldwide' }],
+      audience: { '@type': 'Audience', audienceType: service.who.replace(/\.$/, '') },
+    };
+    webpage.mainEntity = { '@id': svc['@id'] };
+    graph.push(svc, faqPage(url, service.faqs));
   }
 
   const article = ARTICLE_BY_PATH[pathname];

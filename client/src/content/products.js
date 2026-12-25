@@ -9,7 +9,7 @@
 
 const PRICE_FAQ = (name) => ({
   q: `How much does ${name} cost?`,
-  a: `IYANEXT does not publish fixed prices. The cost depends on what you need, so details, pricing and fit are confirmed with our team. Send an enquiry on this page or message us on WhatsApp, and we will reply by email with the next steps.`,
+  a: `We do not publish fixed prices, because the cost depends on what you need. Details, pricing and fit are confirmed with our team. Send an enquiry on this page or message us on WhatsApp, and we will reply by email with the next steps.`,
 });
 
 export const PRODUCTS = [
@@ -21,9 +21,9 @@ export const PRODUCTS = [
     category: 'School ERP',
     service: 'GleeDesks School ERP',
     title: 'GleeDesks School ERP Software for Private Schools | IYANEXT',
-    description: 'GleeDesks is school ERP software for private schools: admissions, student records, fees, attendance, report cards and parent updates, with apps for every role.',
+    description: 'GleeDesks is school ERP software for private schools. Admissions, student records, fees, attendance, report cards and parent updates, with an app for every role.',
     h1: 'School ERP software for private schools',
-    intro: 'GleeDesks keeps admissions, student records, fees, attendance, report cards and parent updates in one system, with its own app for administrators, teachers, parents and drivers. More than 117 private schools across Tamil Nadu use it.',
+    intro: 'GleeDesks keeps admissions, student records, fees, attendance, report cards and parent updates in one system, with a dedicated app for administrators, teachers, parents and drivers. More than 117 private schools across Tamil Nadu already run on it.',
     facts: [
       { label: 'Built for', value: 'Private schools', icon: 'users' },
       { label: 'Apps', value: 'Administrators, teachers, parents and drivers', icon: 'devices' },
@@ -67,19 +67,19 @@ export const PRODUCTS = [
     category: 'Billing software',
     service: 'Offline Billing Software',
     title: 'Offline Billing Software for Windows, GST-Ready | IYANEXT',
-    description: 'Offline billing software for Windows: GST-ready invoices, barcode scanning at the counter and stock tracking, and it keeps working without an internet connection.',
+    description: 'Offline billing software for Windows: GST-ready invoices, barcode scanning at the counter and stock tracking, and it keeps working even when the internet drops.',
     h1: 'Offline billing software for Windows',
-    intro: 'Billing software installed on a Windows desktop. It makes GST-ready invoices, scans barcodes at the counter and tracks your stock, and it keeps working without an internet connection.',
+    intro: 'Billing software that lives on your Windows desktop. It makes GST-ready invoices, scans barcodes at the counter and keeps track of your stock, and it carries on working when the internet connection drops.',
     facts: [
       { label: 'Built for', value: 'Shops that bill at the counter', icon: 'users' },
       { label: 'Platform', value: 'Windows desktop', icon: 'devices' },
       { label: 'Works', value: 'Offline, without an internet connection', icon: 'wifiOff' },
     ],
     who: 'Shops that bill at the counter and need billing to carry on even when the internet connection does not.',
-    problem: 'Bills written by hand and stock counted from memory. With every sale billed at the counter, each sale and stock count is in one place.',
+    problem: 'Bills written by hand and stock counted from memory. Once every sale goes through the counter, each sale and every stock count sits in one place.',
     features: [
       { icon: 'receipt', title: 'GST-ready invoices', text: 'Invoices made at the counter, ready for GST.' },
-      { icon: 'barcode', title: 'Barcode scanning', text: 'Barcode scanning at the counter.' },
+      { icon: 'barcode', title: 'Barcode scanning', text: 'Scan barcodes right at the counter.' },
       { icon: 'box', title: 'Stock tracking', text: 'Keep track of your stock instead of counting it from memory.' },
       { icon: 'wifiOff', title: 'Works without internet', text: 'Installed on a Windows desktop, so billing keeps working when the connection drops.' },
     ],
@@ -94,7 +94,7 @@ export const PRODUCTS = [
     portfolio: { key: 'bill', label: 'Retail Billing Software case study' },
     schema: { applicationCategory: 'BusinessApplication', operatingSystem: 'Windows' },
     faqs: [
-      { q: 'Does the Offline Billing Software need an internet connection?', a: 'No. It is installed on a Windows desktop and keeps working without an internet connection.' },
+      { q: 'Does the Offline Billing Software need an internet connection?', a: 'No. It is installed on a Windows desktop and keeps working even when the internet drops.' },
       { q: 'Which computer does it run on?', a: 'A Windows desktop computer at your counter.' },
       { q: 'Can it make GST invoices?', a: 'Yes. It makes GST-ready invoices at the counter.' },
       { q: 'Can I scan barcodes and track stock?', a: 'Yes. It has barcode scanning at the counter and stock tracking.' },
@@ -110,7 +110,7 @@ export const PRODUCTS = [
     category: 'Billing software',
     service: 'Online Billing Software',
     title: 'Online Billing Software That Runs in the Cloud | IYANEXT',
-    description: 'Online billing software for shops that bill at the counter. It runs in the cloud and you open it online. A Windows version that works offline is also available.',
+    description: 'Online billing software for shops that bill at the counter. It runs in the cloud and you simply open it online. There is also a Windows version that works offline.',
     h1: 'Online billing software in the cloud',
     intro: 'Our billing software for shops comes in two versions. This one runs in the cloud and you open it online. The other is installed on a Windows desktop and works offline.',
     facts: [
@@ -119,10 +119,10 @@ export const PRODUCTS = [
       { label: 'Works', value: 'Online', icon: 'wifi' },
     ],
     who: 'Shops that bill at the counter and would rather open their billing software online.',
-    problem: 'Bills written by hand and stock counted from memory. Billing in software puts every sale in one place, and the cloud version is opened online.',
+    problem: 'Bills written by hand and stock counted from memory. Moving billing into software puts every sale in one place, and with the cloud version you simply open it online.',
     features: [
       { icon: 'cloud', title: 'Runs in the cloud', text: 'The software runs in the cloud.' },
-      { icon: 'globe', title: 'Opens online', text: 'You open it online.' },
+      { icon: 'globe', title: 'Opens online', text: 'You simply open it online.' },
     ],
     shots: [],
     solution: { industry: 'retail', label: 'Software for retail shops' },
@@ -131,8 +131,8 @@ export const PRODUCTS = [
     faqs: [
       { q: 'What is the Online Billing Software?', a: 'It is the cloud version of IYANEXT\u2019s billing software for shops that bill at the counter. It runs in the cloud and you open it online.' },
       { q: 'How is it different from the Offline Billing Software?', a: 'The Offline Billing Software is installed on a Windows desktop and keeps working without an internet connection. The Online Billing Software runs in the cloud, so you open it online.', link: { to: '/products/offline-billing-software', label: 'See the Offline Billing Software' } },
-      { q: 'Which version should my shop choose?', a: 'If your counter has to keep billing when the internet connection drops, choose the offline version. If you would rather open your billing online, choose the cloud version. Tell us how your shop works and we will help you decide.' },
-      { q: 'Can I see a demo?', a: 'Yes. Send an enquiry on this page with the Online Billing Software selected, or message us on WhatsApp, and we will arrange it.' },
+      { q: 'Which version should my shop choose?', a: 'If your counter has to keep billing when the internet connection drops, choose the offline version. If you would rather open your billing online, choose the cloud version. Tell us how your shop works and we will happily help you decide.' },
+      { q: 'Can I see a demo?', a: 'Of course. Send an enquiry on this page with the Online Billing Software selected, or message us on WhatsApp, and we will set one up.' },
       PRICE_FAQ('the Online Billing Software'),
     ],
   },
@@ -145,7 +145,7 @@ export const PRODUCTS = [
     service: 'Boutique Management Software',
     // Written from the software's own screens (screenshots supplied by IYANEXT, demo data).
     title: 'Boutique Management Software: GST Billing & Stock | IYANEXT',
-    description: 'Boutique management software with GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges.',
+    description: 'Run your boutique from one place: GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges on record.',
     h1: 'Boutique management software for billing, stock and your online catalogue',
     intro: 'Run your boutique from one workspace: GST billing at the counter, every piece with its photo, price and stock, a public catalogue where customers enquire on WhatsApp, and returns and exchanges kept on record.',
     facts: [
@@ -198,14 +198,14 @@ export const PRODUCTS = [
     category: 'Ordering system',
     service: 'Restaurant Ordering System',
     title: 'Restaurant Ordering System for Table & Online Orders | IYANEXT',
-    description: 'A restaurant ordering system that takes table orders and online orders on one screen and sends each order straight to the kitchen board. Ask IYANEXT for a demo.',
+    description: 'A restaurant ordering system that takes table and online orders on one screen and sends each one straight to the kitchen board. Ask us for a demo.',
     h1: 'Restaurant ordering system for table and online orders',
     intro: 'Takes table orders and online orders on one screen and sends each one straight to the kitchen board.',
     facts: [
       { label: 'Built for', value: 'Restaurants', icon: 'users' },
       { label: 'Category', value: 'Ordering system', icon: 'layers' },
     ],
-    who: 'Restaurants that take orders at the table and online, and want both in one place.',
+    who: 'Restaurants that take orders at the table and online, and would rather see both in one place.',
     problem: 'Orders called across the floor, and online orders arriving on a separate tablet. Here, table and online orders arrive on one screen.',
     features: [
       { icon: 'utensils', title: 'Table orders', text: 'Orders taken at the table go onto the same screen.' },
@@ -220,7 +220,7 @@ export const PRODUCTS = [
       { q: 'What does the Restaurant Ordering System do?', a: 'It takes table orders and online orders on one screen and sends each one straight to the kitchen board.' },
       { q: 'Can it handle online orders as well as table orders?', a: 'Yes. Online orders arrive on the same screen as table orders, instead of on a separate tablet.' },
       { q: 'How does the kitchen get each order?', a: 'Each order is sent straight to the kitchen board, so it does not have to be called across the floor.' },
-      { q: 'Can I see a demo?', a: 'Yes. Send an enquiry on this page with the Restaurant Ordering System selected, or message us on WhatsApp, and we will arrange it.' },
+      { q: 'Can I see a demo?', a: 'Of course. Send an enquiry on this page with the Restaurant Ordering System selected, or message us on WhatsApp, and we will set one up.' },
       PRICE_FAQ('the Restaurant Ordering System'),
     ],
   },
@@ -232,7 +232,7 @@ export const PRODUCTS = [
     category: 'Hotel management software',
     service: 'Hotel Management System',
     title: 'Hotel Management Software: Reservations & Billing | IYANEXT',
-    description: 'Hotel management software in one online platform: room reservations, guest check-ins, billing and housekeeping, covering the daily running of the hotel.',
+    description: 'Hotel management software in one online platform: room reservations, guest check-ins, billing and housekeeping, covering the whole daily running of your hotel.',
     h1: 'Hotel management software for reservations, check-ins and billing',
     intro: 'One online platform for room reservations, guest check-ins, billing and housekeeping, covering the daily running of the hotel.',
     facts: [
@@ -240,7 +240,7 @@ export const PRODUCTS = [
       { label: 'Platform', value: 'Web application', icon: 'devices' },
       { label: 'Deployment', value: 'Online', icon: 'cloud' },
     ],
-    who: 'Hotels that want reservations, check-ins, billing and housekeeping in one place.',
+    who: 'Hotels that would rather keep reservations, check-ins, billing and housekeeping in one place.',
     problem: 'Bookings, guest check-ins, bills and housekeeping each tracked in a different place. Here they share one online platform.',
     features: [
       { icon: 'calendarCheck', title: 'Room reservations', text: 'Take and keep room reservations in one place.' },

@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
-import CareerIntel from './CareerIntel.jsx';
 
-// Four AI builds in one bordered grid (narrow and wide cells alternate), each with a small working sample.
-// The floor plan, the call, the vehicle and the plate are illustrations, not client data.
-// The career intelligence cell (CareerIntel.jsx) has no sample data at all.
+// Three AI builds in one bordered grid (narrow and wide cells alternate), each with a small working sample.
+// The floor plan, the call and the plate are illustrations, not client data.
+// CareerIntel.jsx is no longer shown on the home page: it speaks to job seekers, and the buyers here are businesses.
 
 const I = {
   doc: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6M8 13h8M8 17h6" /></>,
@@ -160,7 +159,7 @@ function VoiceDemo({ live, still }) {
     <>
       <figure className="ai-card ai-call" role="img" aria-label="Sample call: a caller asks to book a table for four tomorrow at 7, and the agent confirms the booking and sends the confirmation by SMS.">
         <div aria-hidden="true">
-          <div className="ai-call-head"><span className="ai-live"><span className="ai-live-dot" />Live call</span><span className="ai-time">00:{String(36 + t).padStart(2, '0')}</span></div>
+          <div className="ai-call-head"><span className="ai-live"><span className="ai-live-dot" />Example call</span><span className="ai-time">00:{String(36 + t).padStart(2, '0')}</span></div>
           <div className="ai-call-wave">
             <span className="ai-mic">
               <span className="ai-mic-ring" /><span className="ai-mic-ring ai-mic-ring2" />
@@ -250,7 +249,7 @@ export default function AiShowcase() {
         <motion.div className="ai-in" {...rise(0)}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="doc" size={14} stroke={2.1} /></span>Documents</span>
           <h3 className="ai-title">Document Data Extraction</h3>
-          <p className="ai-text">Upload a PDF floor plan or drawing. The AI outlines every room and hands back areas, schedules and quantities, ready to export.</p>
+          <p className="ai-text">Upload a PDF floor plan or drawing, and the AI outlines every room, then hands back the areas, schedules and quantities, ready to export.</p>
           <DocDemo live={live} still={still} />
         </motion.div>
       </article>
@@ -259,14 +258,8 @@ export default function AiShowcase() {
         <motion.div className="ai-in" {...rise(0.08)}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="phone" size={14} stroke={2.1} /></span>Phone calls</span>
           <h3 className="ai-title">Voice AI Assistants</h3>
-          <p className="ai-text">AI agents that pick up the phone, hold a natural conversation and finish the task: bookings, support and follow-up calls, day or night.</p>
+          <p className="ai-text">AI agents that answer the phone, hold a natural conversation and see the job through, whether that is a booking, a support call or a follow-up, day or night.</p>
           <VoiceDemo live={live} still={still} />
-        </motion.div>
-      </article>
-
-      <article className="ai-cell ai-cell-flow">
-        <motion.div className="ai-in" {...rise(0.12)}>
-          <CareerIntel live={live} still={still} />
         </motion.div>
       </article>
 
@@ -274,7 +267,7 @@ export default function AiShowcase() {
         <motion.div className="ai-in" {...rise(0.16)}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="camera" size={14} stroke={2.1} /></span>Vehicles</span>
           <h3 className="ai-title">Number Plate Recognition & Fine Check</h3>
-          <p className="ai-text">Reads a vehicle's number plate from a photo and checks it for pending fines.</p>
+          <p className="ai-text">Reads a vehicle's number plate from a photo and checks whether any fines are pending.</p>
           <PlateDemo live={live} still={still} />
         </motion.div>
       </article>

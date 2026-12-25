@@ -1,4 +1,24 @@
 /* Site-wide base styles. Page-specific rules live in styles/pages and are scoped per route. */
+/* Design tokens from the FigCraft redesign (industries, projects and founder sections). */
+:root {
+  --navy-950: #06173A;
+  --navy-900: #0B2A5B;
+  --navy-700: #0F3F8F;
+  --blue-600: #1F5FD6;
+  --blue-500: #1B6FE0;
+  --sky-300: #7FD3FF;
+  --ink-700: #3D4A63;
+  --ink-500: #52607A;
+  --label: #7A8AA8;
+  --line: #DCE5F5;
+  --line-soft: #E3EAF7;
+  --chip-bg: #EAF1FF;
+  --chip-text: #1F4FB5;
+  --page-tint-top: #F7F9FE;
+  --page-tint-bottom: #EEF3FC;
+  --page-tint: linear-gradient(180deg, var(--page-tint-top) 0%, var(--page-tint-bottom) 100%);
+  --shadow-card: 0 8px 24px rgba(11, 42, 91, 0.08);
+}
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

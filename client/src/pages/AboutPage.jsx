@@ -1,5 +1,6 @@
 import React from 'react';
 import Stage3D from '../components/three/Stage3D.jsx';
+import FounderSection from '../components/FounderSection.jsx';
 import '../styles/pages/about.css';
 
 // The founder profile shown after "Our story". Fill these in to replace the
@@ -9,10 +10,13 @@ import '../styles/pages/about.css';
 const FOUNDER = {
   name: 'Seenivasan I',
   title: 'Founder & CEO',
-  photo: '/images/founder/founder.jpg',
+  // Same photo in three formats: browsers take the first they can show. Keep the width and
+  // height as the file's real pixel size.
+  photo: { jpg: '/images/founder/founder.jpg', webp: '/images/founder/founder.webp', avif: '/images/founder/founder.avif', width: 900, height: 1124, alt: 'Seenivasan I, Founder & CEO of IYANEXT' },
+  skills: ['Computer Science', 'Software testing', 'Custom software', 'Web & mobile', 'AI'],
   bio: [
-    "I'm Seenivasan, Founder & CEO of IYANEXT. I started IYANEXT with a simple belief: technology should make business easier, smarter, and more accessible to everyone.",
-    "With a background in Computer Science and experience in software testing and technology, I enjoy turning ideas into practical digital solutions. Today, I'm focused on building meaningful products and helping businesses grow through custom software, web and mobile applications, AI, and digital solutions.",
+    "I'm Seenivasan, Founder & CEO of IYANEXT. I started the company with a simple belief: technology should make running a business easier, smarter and more accessible to everyone.",
+    "My background is in Computer Science, with experience in software testing and technology, and what I enjoy most is turning ideas into practical digital solutions. Today I'm focused on building meaningful products and helping businesses grow through custom software, web and mobile applications, AI and digital solutions.",
   ],
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/seenivasan-i' },
@@ -20,11 +24,11 @@ const FOUNDER = {
   ],
   // The founder's journey, in his own words, oldest first.
   journey: [
-    { when: '2023', title: 'Entered the software industry', text: 'First role in building digital products: I learned how teams ship, how customers actually use what gets built, and where the gaps are.' },
+    { when: '2023', title: 'Entered the software industry', text: 'My first role building digital products. I learned how teams ship, how customers actually use what gets built, and where the gaps are.' },
     { when: '2023 to 2024', title: 'Quality Control Engineer', text: 'Worked at Singapore Digital Name Card on software quality control, testing, and the day-to-day of product development.' },
     { when: '2024', title: 'A new beginning', text: 'Faced setbacks that forced a hard reset. Instead of walking away, I started over: new skills, new direction, same conviction.' },
     { when: '2024 to 2025', title: 'Digital marketing & business growth', text: 'Learned how businesses grow online: branding, customer engagement, and the channels that actually move revenue.' },
-    { when: 'Now', title: 'AI research & building IYANEXT', text: 'Exploring AI, emerging technologies, and shipping customised software for real businesses through IYANEXT and GleeDesks.' },
+    { when: 'Now', title: 'AI research & building IYANEXT', text: 'Exploring AI and emerging technologies, and shipping customised software for real businesses through IYANEXT and GleeDesks.' },
   ],
 };
 
@@ -44,10 +48,10 @@ class AboutPage extends React.Component {
   { short: 'Where we are now', title: 'Where we are now', text: '[WHERE THINGS STAND TODAY — what the team does now. No figures unless you can confirm them.]' }
   ];
   const T = [
-  { name: 'Discover', text: 'We learn how your business works today and what is getting in the way.' },
+  { name: 'Discover', text: 'We start by learning how your business works today, and what is getting in the way.' },
   { name: 'Design', text: 'Flows and screens you can click through before anything is built.' },
-  { name: 'Build', text: 'Working software in stages, demonstrated to you as it grows.' },
-  { name: 'Launch', text: 'Deployment, data moved across and your staff trained to use it.' },
+  { name: 'Build', text: 'Working software, built in stages and shown to you as it grows.' },
+  { name: 'Launch', text: 'We deploy it, move your data across and train your staff to use it.' },
   { name: 'Support', text: 'Updates, fixes and improvements for as long as the system is in use.' }
   ];
   return {
@@ -88,7 +92,7 @@ class AboutPage extends React.Component {
               {' '}
               <span style={{ display: "inline-block", color: "#1677E8", animation: "about-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both" }}>on.</span>
             </h1>
-            <p style={{ margin: "0", maxWidth: "620px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "500", lineHeight: "1.4", color: "#003B82" }}>IYANEXT is a software development and technology solutions company. We build websites, custom software and AI agents for businesses in India and worldwide.</p>
+            <p style={{ margin: "0", maxWidth: "620px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "500", lineHeight: "1.4", color: "#003B82" }}>IYANEXT is a software development and technology solutions company. We build websites, custom software and AI agents for businesses in India and around the world.</p>
           </div>
           <div role="img" aria-label="The IYANEXT bird symbol, wings moving slowly inside a turning ring" style={{ position: "relative", flex: "1 1 360px", minWidth: "0", height: "420px" }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: "400px", height: "400px", margin: "-200px 0 0 -200px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(98,217,245,0.42), rgba(98,217,245,0))" }} />
@@ -183,81 +187,15 @@ class AboutPage extends React.Component {
               <span className="ab-cap">I</span>nnovating <span className="ab-cap">Y</span>our <span className="ab-cap">A</span>mbitions, <span className="ab-next">NEX</span>t.
             </h2>
             <p style={{ margin: "0", maxWidth: "760px", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>
-              The goal behind every project: take what a business wants to achieve and build the next step towards it. That{"\u2019"}s also the order of the tagline: <strong style={{ fontWeight: "600", color: "#0B2545" }}>build, automate, grow.</strong>
+              It sums up the goal behind every project: take what a business wants to achieve, and build the next step towards it. That{"\u2019"}s also the order of our tagline: <strong style={{ fontWeight: "600", color: "#0B2545" }}>build, automate, grow.</strong>
             </p>
           </div>
         </section>
         {' '}
-        <section style={{ background: "#EAF3FF" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "44px" }}>
-            <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
-              <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our story</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Four chapters so far. Pick one.</h2>
-            </div>
-            <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "0" }}>
-              <span aria-hidden="true" style={{ position: "absolute", left: "12.5%", right: "12.5%", top: "21px", height: "3px", background: "#B9D0EE" }} />
-              <span aria-hidden="true" style={{ position: "absolute", left: "12.5%", top: "21px", height: "3px", width: v.fill, background: "#003B82", transition: "width 0.5s cubic-bezier(0.65, 0, 0.2, 1)" }} />
-              {(v.chapters || []).map((c, $index) => (
-                <React.Fragment key={$index}>
-                  <button type="button" onClick={c?.pick} aria-pressed={c?.on} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "12px", padding: "0 6px", border: "0", background: "none", cursor: "pointer", fontFamily: "inherit", color: "#003B82" }}>
-                    <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "50%", border: "3px solid #003B82", background: c?.bg, color: c?.fg, fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", transition: "background 0.3s" }}>
-                      {c?.n}
-                    </span>
-                    <span style={{ fontSize: "16px", fontWeight: "600", textAlign: "center" }}>
-                      {c?.short}
-                    </span>
-                  </button>
-                </React.Fragment>
-              ))}
-            </div>
-            <div aria-live="polite" style={{ display: "flex", flexWrap: "wrap", gap: "20px 56px", padding: "36px", background: "#FFFFFF", border: "1px solid #C9DBF3", borderRadius: "10px", animation: `${v.popCh} 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)` }}>
-              <div style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>
-                  {"Chapter "}
-                  {v.ch?.n}
-                  {" · [YEAR]"}
-                </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.12", color: "#003B82" }}>
-                  {v.ch?.title}
-                </h3>
-              </div>
-              <p style={{ flex: "2 1 420px", margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>
-                {v.ch?.text}
-              </p>
-            </div>
-          </div>
-        </section>
+        {/* The "Our story" chapters are left out until the owner supplies the real history (start year, first product, first clients, where things stand). */}
         {' '}
-        <section id="founder">
-          <div className="rv" style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px) 64px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "48px 72px" }}>
-            <div style={{ flex: "0 1 360px", minWidth: "min(100%, 260px)", position: "relative", margin: "0 0 14px 14px" }}>
-              <div aria-hidden="true" style={{ position: "absolute", inset: "0", translate: "-14px 14px", border: "2px solid #003B82", borderRadius: "12px" }} />
-              {FOUNDER.photo ? (
-                <img src={FOUNDER.photo} alt={FOUNDER.name} loading="lazy" style={{ position: "relative", display: "block", width: "100%", aspectRatio: "4 / 5", objectFit: "cover", borderRadius: "12px", background: "#EAF3FF" }} />
-              ) : (
-                <div data-picture-slot="cover" style={{ position: "relative", width: "100%", aspectRatio: "4 / 5", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", border: "1px dashed #7FA8E0", borderRadius: "12px", background: "#EAF3FF", color: "#3D5273", fontSize: "16px", textAlign: "center" }}>[YOUR PHOTO]</div>
-              )}
-            </div>
-            <div style={{ flex: "1 1 440px", minWidth: "0", display: "flex", flexDirection: "column", gap: "18px" }}>
-              <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Meet the founder</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(36px, 5vw, 64px)", lineHeight: "1", letterSpacing: "-0.02em", color: "#003B82" }}>{FOUNDER.name}</h2>
-              <p style={{ margin: "0", fontSize: "20px", fontWeight: "600", color: "#0F5FC2" }}>{FOUNDER.title}</p>
-              {FOUNDER.bio.map((para, n) => (
-                <p key={n} style={{ margin: "0", maxWidth: "640px", fontSize: "18px", lineHeight: "1.65", color: "#3D5273" }}>{para}</p>
-              ))}
-              <ul style={{ display: "flex", flexWrap: "wrap", gap: "12px", margin: "10px 0 0", padding: "0", listStyle: "none" }}>
-                {FOUNDER.links.map((link) => (
-                  <li key={link.label}>
-                    {link.href ? (
-                      <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined} style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 20px", border: "1.5px solid #003B82", borderRadius: "4px", fontWeight: "600", fontSize: "16px", color: "#003B82", textDecoration: "none" }}>{link.label}</a>
-                    ) : (
-                      <span style={{ display: "inline-flex", alignItems: "center", minHeight: "48px", padding: "0 20px", border: "1px dashed #7FA8E0", borderRadius: "4px", fontSize: "16px", color: "#3D5273" }}>{link.label}</span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <section id="founder" aria-labelledby="founder-h">
+          <FounderSection founder={FOUNDER} headingId="founder-h" />
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "0 clamp(20px, 4vw, 40px) 104px", display: "flex", flexDirection: "column", gap: "44px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "14px", paddingTop: "40px", borderTop: "1px solid #C9DBF3" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>My journey</p>
@@ -307,7 +245,7 @@ class AboutPage extends React.Component {
             <div className="rv" style={{ flex: "2 1 520px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "0 48px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
                 <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Say what is true</h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Honest scope, honest timelines and honest answers when something will not work.</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Honest scope, honest timelines, and an honest answer when something is not going to work.</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
                 <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Build for the person using it</h3>
@@ -319,7 +257,7 @@ class AboutPage extends React.Component {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
                 <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Keep learning</h3>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>New tools earn a place in our work only after we have tested them on our own products.</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>New tools earn a place in our work only after we have tried them on our own products first.</p>
               </div>
             </div>
           </div>
@@ -366,7 +304,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 56px" }}>
             <div style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Development process</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Five steps up. Each one shown to you.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Five steps, and you see every one of them.</h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 {(v.steps || []).map((t, $index) => (
                   <React.Fragment key={$index}>
@@ -419,7 +357,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Why choose IYANEXT</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get that a freelancer or a template cannot give.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get here that a freelancer or a template cannot give you.</h2>
             </div>
             <div className="rv" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "32px 56px" }}>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -428,7 +366,7 @@ class AboutPage extends React.Component {
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>One team, start to support</h3>
-                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Design, development, marketing and maintenance in one place, so nothing is lost in a handover.</p>
+                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Design, development, marketing and maintenance under one roof, so nothing gets lost in a handover.</p>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -437,7 +375,7 @@ class AboutPage extends React.Component {
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Products of our own</h3>
-                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We build and maintain our own software, so we know what a system needs after launch.</p>
+                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We build and run our own software, so we know first-hand what a system needs once it is live.</p>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -446,7 +384,7 @@ class AboutPage extends React.Component {
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI only where it saves time</h3>
-                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We add agents and automation where they take repeated work off your team.</p>
+                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We add agents and automation only where they take real, repeated work off your team.</p>
                 </div>
               </div>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -455,7 +393,7 @@ class AboutPage extends React.Component {
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                   <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>India-based, working worldwide</h3>
-                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Serving businesses across India and abroad.</p>
+                  <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Working with businesses across India and abroad.</p>
                 </div>
               </div>
             </div>

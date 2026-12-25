@@ -32,3 +32,6 @@ client/dist-ssr/
 
 # Restaurant film: rendered frames and test stills (restaurant-3d/film/shots.py makes them again)
 restaurant-3d/film/work/
+
+# Local Claude Code skills (not part of the site)
+.claude/

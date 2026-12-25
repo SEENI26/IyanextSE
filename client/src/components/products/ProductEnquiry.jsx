@@ -34,8 +34,12 @@ export default function ProductEnquiry({ product }) {
   const [sent, setSent] = useState(false);
   const id = (n) => `pe-${n}`;
 
+  const sending = useRef(false);
+
   const submit = (e) => {
     e.preventDefault();
+    // Ignore a second click or Enter press while the first enquiry is still being sent.
+    if (sending.current) return;
     const f = e.currentTarget.elements;
     const val = (n) => (f[n] && f[n].value ? String(f[n].value).trim() : '');
     const v = { name: val('name'), email: val('email'), phone: val('phone'), company: val('company'), country: val('country'), service: val('service'), desc: val('desc'), consent: !!(f.consent && f.consent.checked), website: val('website') };
@@ -49,15 +53,18 @@ export default function ProductEnquiry({ product }) {
     }
     setErr({});
     setFail('');
+    sending.current = true;
     setBusy(true);
     const service = v.service === OTHER ? 'A product demo' : v.service;
     sendEnquiry({ name: v.name, email: v.email, phone: v.phone, company: v.company, country: v.country, service, description: v.desc, consent: true, website: v.website, page: window.location.pathname })
       .then(() => {
+        sending.current = false;
         setBusy(false);
         setSent(true);
         requestAnimationFrame(() => done.current && done.current.focus());
       })
       .catch((error) => {
+        sending.current = false;
         setBusy(false);
         if (error.fields) setErr(error.fields);
         else setFail(error.message);
@@ -68,7 +75,7 @@ export default function ProductEnquiry({ product }) {
     return (
       <div className="pd-sent" role="status">
         <h3 ref={done} tabIndex={-1}>Thank you. Your enquiry is with us.</h3>
-        <p>We will read it and reply by email. If it is urgent, message us on WhatsApp.</p>
+        <p>We will read it properly and reply by email. If it is urgent, message us on WhatsApp.</p>
         <button type="button" className="pl-btn pl-btn-ghost" onClick={() => setSent(false)}>Send another enquiry</button>
       </div>
     );

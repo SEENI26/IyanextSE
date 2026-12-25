@@ -232,7 +232,7 @@ class ContactPage extends React.Component {
   const err = s.err || {};
   const sent = !!s.sent;
   const still = this.still();
-  const keys = ['name', 'email', 'country', 'service', 'desc', 'consent'];
+  const keys = ['name', 'email', 'phone', 'country', 'service', 'desc', 'consent'];
   const bd = {};
   const bad = {};
   const msg = {};
@@ -261,11 +261,15 @@ class ContactPage extends React.Component {
   netRest: () => { this.mx = null; },
   submit: (e) => {
   e.preventDefault();
+  // A second click or Enter press while the first is still sending must not send a second enquiry.
+  if (this._sending) return;
   const f = e.currentTarget.elements;
   const v = (n) => (f[n] && f[n].value ? String(f[n].value).trim() : '');
   const out = {};
   if (v('name').length < 2) out.name = 'Please enter your full name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) out.email = 'Please enter a valid email address.';
+  const phoneDigits = v('phone').replace(/\D/g, '');
+  if (v('phone') && (phoneDigits.length < 7 || phoneDigits.length > 15)) out.phone = 'Please check this phone number.';
   if (v('country').length < 2) out.country = 'Please enter your country.';
   if (!v('service')) out.service = 'Please choose a service.';
   if (v('desc').length < 10) out.desc = 'Please describe the project in a sentence or two.';
@@ -277,11 +281,12 @@ class ContactPage extends React.Component {
   if (target && target.focus) target.focus();
   return;
   }
-  const data = { name: v('name'), email: v('email'), company: v('company'), country: v('country'), service: v('service'), description: v('desc'), consent: true, website: v('website') };
+  const data = { name: v('name'), email: v('email'), phone: v('phone'), company: v('company'), country: v('country'), service: v('service'), description: v('desc'), consent: true, website: v('website'), page: window.location.pathname };
+  this._sending = true;
   this.setState({ err: {}, busy: true, fail: '' });
   sendEnquiry(data)
-    .then(() => this.setState({ busy: false, sent: true }))
-    .catch((error) => this.setState({ busy: false, err: error.fields || {}, fail: error.fields ? '' : error.message }));
+    .then(() => { this._sending = false; this.setState({ busy: false, sent: true }); })
+    .catch((error) => { this._sending = false; this.setState({ busy: false, err: error.fields || {}, fail: error.fields ? '' : error.message }); });
   },
   again: () => this.setState({ sent: false, err: {} }),
   mag: (e) => {
@@ -306,7 +311,7 @@ class ContactPage extends React.Component {
             <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Contact</p>
               <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(42px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Tell us what you want to build.</h1>
-              <p style={{ margin: "0", maxWidth: "480px", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>You do not need a finished brief. Tell us what you have in mind and we will help you shape it.</p>
+              <p style={{ margin: "0", maxWidth: "480px", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>You do not need a finished brief. Just tell us what you have in mind and we will help you shape it.</p>
               <Stage3D scene="contact" role="img" aria-label="A glowing core with email, chat, phone and web icons orbiting it on connecting lines" style={{ position: "relative", height: "360px", perspective: "1200px" }}
               >
                 <div style={{ position: "absolute", left: "50%", top: "50%", width: "0", height: "0", transformStyle: "preserve-3d", transform: "rotateX(-16deg)" }}>
@@ -395,21 +400,28 @@ class ContactPage extends React.Component {
                     </div>
                     <div className="ct-row">
                       <div className="ct-field">
+                        <label htmlFor="f-phone" className="ct-label">Phone or WhatsApp number <span className="ct-opt">(optional)</span></label>
+                        <input id="f-phone" name="phone" type="tel" autoComplete="tel" className="ct-input" aria-invalid={v.bad?.phone} aria-describedby="e-phone" />
+                        <span id="e-phone" role="alert" className="ct-err">{v.err?.phone}</span>
+                      </div>
+                      <div className="ct-field">
                         <label htmlFor="f-company" className="ct-label">Company name <span className="ct-opt">(optional)</span></label>
                         <input id="f-company" name="company" type="text" autoComplete="organization" className="ct-input" />
                         <span className="ct-err" />
                       </div>
+                    </div>
+                    <div className="ct-row">
                       <div className="ct-field">
                         <label htmlFor="f-country" className="ct-label">Country</label>
                         <input id="f-country" name="country" type="text" autoComplete="country-name" className="ct-input" aria-invalid={v.bad?.country} aria-describedby="e-country" />
                         <span id="e-country" role="alert" className="ct-err">{v.err?.country}</span>
                       </div>
-                    </div>
-                    <div className="ct-field">
+                      <div className="ct-field">
                         <span id="l-service" className="ct-label">Service required</span>
                         <ServiceSelect invalid={v.bad?.service} />
                         <span id="e-service" role="alert" className="ct-err">{v.err?.service}</span>
                       </div>
+                    </div>
                       <div className="ct-field">
                         <label htmlFor="f-desc" className="ct-label">Project description</label>
                         <textarea id="f-desc" name="desc" rows="5" className="ct-input ct-area" placeholder="What are you building, who is it for, and is there a deadline?" aria-invalid={v.bad?.desc} aria-describedby="e-desc" />
@@ -441,7 +453,7 @@ class ContactPage extends React.Component {
                       <path d="M14 25l7 7 13-15" />
                     </svg>
                     <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.15" }}>Thank you. Your enquiry is with us.</h3>
-                    <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>We will read it and reply by email. If it is urgent, message us on WhatsApp.</p>
+                    <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>We will read it properly and reply by email. If it is urgent, message us on WhatsApp.</p>
                     <button type="button" onClick={v.again} style={{ alignSelf: "flex-start", minHeight: "48px", padding: "0 22px", border: "1.5px solid #FFFFFF", borderRadius: "4px", background: "none", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>Send another enquiry</button>
                   </div>
                 </>
@@ -496,7 +508,7 @@ class ContactPage extends React.Component {
                   <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>Chat with us on WhatsApp</a>
                 </div>
               </div>
-              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We work with businesses in India and worldwide.</p>
+              <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We work with businesses in India and around the world.</p>
             </div>
           </div>
         </section>

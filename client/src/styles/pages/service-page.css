@@ -1,0 +1,31 @@
+.sv-who{margin:8px 0 0;font-size:20px;line-height:1.45;font-weight:600;color:#003B82}
+.sv-who-more{margin:14px 0 0;font-size:16px;line-height:1.6;color:#3D5273}
+.sv-inc{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sv-inc-item{display:flex;gap:16px;align-items:flex-start;padding:24px;box-sizing:border-box}
+.sv-tick{flex:none;width:32px;height:32px;border-radius:50%;background:#E3F1FF;color:#0F5FC2;display:inline-flex;align-items:center;justify-content:center}
+.sv-inc-item h3{margin:0 0 6px;font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.25;color:#003B82}
+.sv-inc-item p{margin:0;font-size:16px;line-height:1.6;color:#3D5273}
+.sv-note{margin:0 0 24px;font-size:16px;line-height:1.6;color:#3D5273;max-width:760px}
+.sv-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sv-steps{margin-top:28px}
+.sv-rel{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.sv-rel-item{padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.sv-rel-item img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border:1px solid #C9DBF3;border-radius:8px;background:#F4F8FF}
+.sv-rel-item h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.2;color:#003B82}
+.sv-rel-item p{margin:0;font-size:16px;line-height:1.6;color:#3D5273}
+.sv-rel-item a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.sv-also{margin:28px 0 0;font-size:17px;line-height:1.6;color:#22395C}
+.sv-oth{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px}
+.sv-oth a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* Buttons: products.css scopes these to .pg-products; service pages sit under the services slug, so they are repeated here under .sv */
+.sv .pl-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-height:52px;padding:0 22px;border:1.5px solid #003B82;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,color .25s}
+.sv .pl-btn svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sv .pl-btn:hover{transform:translateY(-2px)}
+.sv .pl-btn:hover svg{transform:translateX(3px)}
+.sv .pl-btn-primary{background:#003B82;color:#FFFFFF;box-shadow:0 14px 28px -14px rgba(0,59,130,.75)}
+.sv .pl-btn-primary:hover{background:#0F5FC2;border-color:#0F5FC2;color:#FFFFFF;box-shadow:0 18px 32px -14px rgba(15,95,194,.8)}
+.sv .pl-btn-ghost{background:rgba(255,255,255,.8);color:#003B82}
+.sv .pl-btn-ghost:hover{background:#003B82;color:#FFFFFF}
+.sv .pd-sent .pl-btn,.sv .pd-submit .pl-btn{cursor:pointer;font-family:inherit}
+.sv .pd-facts{align-self:start}
+@media (min-width:900px){.sv-ex{grid-template-columns:repeat(2,1fr)}}

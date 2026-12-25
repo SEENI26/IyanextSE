@@ -32,10 +32,10 @@ class Footer extends React.Component {
             <div style={{ flex: "2 1 290px", display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Services</span>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", columnGap: "24px" }}>
-                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Custom Software</Link>
-                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Websites</Link>
-                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Mobile Apps</Link>
-                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">AI Development</Link>
+                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/custom-software-development">Custom Software</Link>
+                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/website-development">Websites</Link>
+                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/mobile-app-development">Mobile Apps</Link>
+                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/ai-development">AI Development</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Automation</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Digital Marketing</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">UI/UX Design</Link>
