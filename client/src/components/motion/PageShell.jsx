@@ -1,16 +1,12 @@
-import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { applyHead } from '../../seo.js';
+import { animate, revealOnScroll, useBrowserLayoutEffect, useReducedMotion } from '../../lib/motion.js';
 
 // The page a visitor lands on is already on screen (prerendered), so it is not faded or slid in
 // again; pages reached by navigating animate as before.
 const landingPath = typeof window !== 'undefined' ? window.location.pathname : null;
 let navigated = false;
-import { motion, useReducedMotion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 // Runs after the page (and its lazy chunk) has mounted: every element marked
 // with the "rv" class rises into place the first time it scrolls into view.
@@ -18,24 +14,17 @@ function Reveal({ children, landing }) {
   const scope = useRef(null);
   const reduced = useReducedMotion();
 
-  useLayoutEffect(() => {
-    if (reduced) return undefined;
-    const ctx = gsap.context(() => {
-      gsap.utils.toArray('.rv').forEach((el) => {
-        // On the landing page, sections already in view stay put instead of fading in again.
-        if (landing && el.getBoundingClientRect().top < window.innerHeight) return;
-        gsap.from(el, {
-          opacity: 0,
-          y: 48,
-          filter: 'blur(8px)',
-          duration: 0.8,
-          ease: 'power3.out',
-          clearProps: 'opacity,transform,filter',
-          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-        });
-      });
-    }, scope);
-    return () => ctx.revert();
+  useBrowserLayoutEffect(() => {
+    if (reduced || !scope.current) return undefined;
+    // Measure everything first, then start: reading and writing in turn would lay the page out
+    // again for every section.
+    const below = [...scope.current.querySelectorAll('.rv')]
+      // On the landing page, sections already in view stay put instead of fading in again.
+      .filter((el) => !(landing && el.getBoundingClientRect().top < window.innerHeight));
+    const undo = below.map((el) => revealOnScroll(el, {
+      y: 48, blur: 8, duration: 800, easing: 'cubic-bezier(0.25, 1, 0.5, 1)', inset: 0.08,
+    }));
+    return () => undo.forEach((stop) => stop());
   }, [reduced]);
 
   return <div ref={scope}>{children}</div>;
@@ -54,14 +43,16 @@ export default function PageShell({ slug, title, children }) {
     applyHead(pathname.replace(/\/+$/, '') || '/');
   }, [pathname, title]);
 
+  // Pages reached by a link fade in; App.jsx fades the old one out first.
+  const main = useRef(null);
+  useBrowserLayoutEffect(() => {
+    if (reduced || landing) return undefined;
+    const anim = animate(main.current, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 320, fill: 'backwards' });
+    return () => { if (anim) anim.cancel(); };
+  }, []);
+
   return (
-    <motion.main
-      className={'pg-' + slug}
-      initial={reduced || landing ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12 }}
-      transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
-    >
+    <main ref={main} className={'pg-' + slug}>
       {/* At build time (prerendering) there is no boundary, so React waits for the whole page
           and writes it inline instead of as a deferred block that needs a script to reveal. */}
       {import.meta.env.SSR ? (
@@ -71,6 +62,6 @@ export default function PageShell({ slug, title, children }) {
           <Reveal landing={landing}>{children}</Reveal>
         </Suspense>
       )}
-    </motion.main>
+    </main>
   );
 }

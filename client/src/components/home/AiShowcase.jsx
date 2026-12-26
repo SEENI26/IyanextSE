@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import Rise from '../motion/Rise.jsx';
+import { useInView, useReducedMotion } from '../../lib/motion.js';
 import { Link } from 'react-router-dom';
 import AnprScene from './AnprScene.jsx';
 
@@ -234,33 +235,30 @@ export default function AiShowcase() {
   const seen = useInView(root, { margin: '-8% 0px' });
   const live = seen && !reduced;
   const still = !!reduced;
-  // Cells rise in one after another as the grid scrolls into view.
-  const rise = (delay) => (reduced
-    ? {}
-    : { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-10% 0px' }, transition: { duration: 0.65, delay, ease: [0.2, 0.8, 0.2, 1] } });
 
+  // The three cells rise in one after another as the grid scrolls into view.
   return (
     <div className="ai" ref={root}>
       <article className="ai-cell ai-cell-doc">
-        <motion.div className="ai-in" {...rise(0)}>
+        <Rise className="ai-in" still={still} y={24} duration={650} delay={0}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="doc" size={14} stroke={2.1} /></span>Documents</span>
           <h3 className="ai-title">Document Data Extraction</h3>
           <p className="ai-text">Upload a PDF floor plan or drawing, and the AI outlines every room, then hands back the areas, schedules and quantities, ready to export.</p>
           <DocDemo live={live} still={still} />
-        </motion.div>
+        </Rise>
       </article>
 
       <article className="ai-cell ai-cell-voice">
-        <motion.div className="ai-in" {...rise(0.08)}>
+        <Rise className="ai-in" still={still} y={24} duration={650} delay={80}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="phone" size={14} stroke={2.1} /></span>Phone calls</span>
           <h3 className="ai-title">Voice AI Assistants</h3>
           <p className="ai-text">AI agents that answer the phone, hold a natural conversation and see the job through, whether that is a booking, a support call or a follow-up, day or night.</p>
           <VoiceDemo live={live} still={still} />
-        </motion.div>
+        </Rise>
       </article>
 
       <article className="ai-cell ai-cell-chat">
-        <motion.div className="ai-in" {...rise(0.16)}>
+        <Rise className="ai-in" still={still} y={24} duration={650} delay={160}>
           <span className="ai-kick"><span className="ai-kick-ico"><Icon name="camera" size={14} stroke={2.1} /></span>Apartment security</span>
           <h3 className="ai-title">Vehicle Entry Management for Apartment Security</h3>
           <p className="ai-text">Replace the paper vehicle register at your apartment gate. Guards see who is entering, record every vehicle and find any past entry by its number.</p>
@@ -285,7 +283,7 @@ export default function AiShowcase() {
               <a href="/anpr-boom-barrier-system" className="ai-gate-link">See the ANPR boom barrier system <span aria-hidden="true">→</span></a>
             </div>
           </div>
-        </motion.div>
+        </Rise>
       </article>
     </div>
   );

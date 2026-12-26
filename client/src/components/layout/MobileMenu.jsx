@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import Logo from './Logo.jsx';
+import { animate, useBrowserLayoutEffect } from '../../lib/motion.js';
 
 const LINKS = [
   { slug: 'home', to: '/', label: 'Home' },
@@ -16,6 +16,26 @@ const LINKS = [
 // Full-screen menu for narrow screens. Below 1120px the navigation bar swaps its
 // links for a menu button (see global.css); that button opens this panel.
 export default function MobileMenu({ active, open, onClose }) {
+  const panel = useRef(null);
+  // Closing keeps the panel on the page until it has slid away.
+  const [wasOpen, setWasOpen] = useState(open);
+  const [closing, setClosing] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    setClosing(!open);
+  }
+  useBrowserLayoutEffect(() => {
+    if (!open) return undefined;
+    const anim = animate(panel.current, [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 250, fill: 'backwards' });
+    return () => { if (anim) anim.cancel(); };
+  }, [open]);
+  useBrowserLayoutEffect(() => {
+    if (!closing) return undefined;
+    const anim = animate(panel.current, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 250 });
+    const id = setTimeout(() => setClosing(false), 250);
+    return () => { clearTimeout(id); if (anim) anim.cancel(); };
+  }, [closing]);
+
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -31,9 +51,9 @@ export default function MobileMenu({ active, open, onClose }) {
   }, [open, onClose]);
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div className="menu-panel" role="dialog" aria-modal="true" aria-label="Menu" initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}>
+    <>
+      {open || closing ? (
+        <div ref={panel} className="menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="menu-head">
             <Link to="/" aria-label="IYANEXT home" onClick={onClose} style={{ display: "inline-flex", alignItems: "center", minHeight: "44px" }}>
               <Logo width={150} idPrefix="ml" wordmark="#FFFFFF" />
@@ -55,8 +75,8 @@ export default function MobileMenu({ active, open, onClose }) {
             <a href="mailto:hello@iyanext.com">hello@iyanext.com</a>
             <a href="tel:+917540055280">+91 75400 55280</a>
           </div>
-        </motion.div>
+        </div>
       ) : null}
-    </AnimatePresence>
+    </>
   );
 }

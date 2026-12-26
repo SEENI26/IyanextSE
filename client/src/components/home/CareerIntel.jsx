@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import Rise from '../motion/Rise.jsx';
 
 // AI career intelligence: copy on the left, an AI sphere on the right wired to
 // four floating capability cards. Hovering a capability (in the list or on the
@@ -118,9 +118,6 @@ export default function CareerIntel({ live, still }) {
 
   const active = hover || (still ? null : CAPS[auto].k);
   const bind = (k) => ({ onMouseEnter: () => setHover(k), onMouseLeave: () => setHover(null) });
-  const rise = (delay, y = 18) => (still
-    ? {}
-    : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-10% 0px' }, transition: { duration: 0.7, delay, ease: [0.2, 0.8, 0.2, 1] } });
 
   return (
     <div className={'ci' + (live ? ' is-live' : '')}>
@@ -130,11 +127,15 @@ export default function CareerIntel({ live, still }) {
         <p className="ci-text">Move beyond traditional resume screening. Our AI understands your professional background, identifies career opportunities, evaluates your capabilities, and helps you take the next step towards your dream job.</p>
       </div>
 
-      <motion.figure
+      <Rise
+        as="figure"
         className="ci-vis"
         role="img"
         aria-label="An AI sphere at the centre, connected by glowing lines to four floating panels: Career Intelligence, Job Matching, Skill Discovery and Growth Roadmap."
-        {...(still ? {} : { initial: { opacity: 0, scale: 0.96 }, whileInView: { opacity: 1, scale: 1 }, viewport: { once: true, margin: '-10% 0px' }, transition: { duration: 0.9, delay: 0.15, ease: [0.2, 0.8, 0.2, 1] } })}
+        still={still}
+        scale={0.96}
+        duration={900}
+        delay={150}
       >
         <svg className="ci-svg" viewBox="0 0 400 500" aria-hidden="true">
           <defs>
@@ -202,21 +203,21 @@ export default function CareerIntel({ live, still }) {
             <MiniVisual k={c.k} />
           </div>
         ))}
-      </motion.figure>
+      </Rise>
 
       <ul className="ci-caps">
         {CAPS.map((c, n) => (
-          <motion.li key={c.k} className={'ci-cap' + (active === c.k ? ' is-on' : '')} {...bind(c.k)} {...rise(0.1 + n * 0.08)}>
+          <Rise as="li" key={c.k} className={'ci-cap' + (active === c.k ? ' is-on' : '')} {...bind(c.k)} still={still} y={18} duration={700} delay={100 + n * 80}>
             <span className="ci-cap-ico"><Icon name={c.icon} size={18} /></span>
             <span className="ci-cap-body">
               <span className="ci-cap-title">{c.title}</span>
               <span className="ci-cap-text">{c.text}</span>
             </span>
-          </motion.li>
+          </Rise>
         ))}
       </ul>
 
-      <motion.p className="ci-tag" {...rise(0.45, 10)}>Understand Your Potential. Discover Your Path. Build Your Future.</motion.p>
+      <Rise as="p" className="ci-tag" still={still} y={10} duration={700} delay={450}>Understand Your Potential. Discover Your Path. Build Your Future.</Rise>
     </div>
   );
 }

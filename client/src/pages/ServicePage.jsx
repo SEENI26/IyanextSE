@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Icon } from '../components/products/ProductShowcase.jsx';
+import { Icon } from '../components/products/Icon.jsx';
 import FaqSection from '../components/seo/FaqSection.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { SERVICE_PAGES, SERVICE_BY_PATH, servicePath } from '../content/service-pages.js';

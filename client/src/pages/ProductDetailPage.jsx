@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Icon } from '../components/products/ProductShowcase.jsx';
+import { Icon } from '../components/products/Icon.jsx';
 import ProductEnquiry from '../components/products/ProductEnquiry.jsx';
 import ScreenCarousel from '../components/products/ScreenCarousel.jsx';
 import HotelShowcase from '../components/products/hotel/HotelShowcase.jsx';

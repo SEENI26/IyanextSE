@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Icon } from '../components/products/ProductShowcase.jsx';
+import { Icon } from '../components/products/Icon.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { CASE_STUDIES, CASE_BY_PATH, casePath } from '../content/case-studies.js';
 import { SITE, breadcrumbTrail } from '../seo.js';

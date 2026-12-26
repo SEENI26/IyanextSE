@@ -10,17 +10,20 @@ import UniverseScene from './scenes/UniverseScene.jsx';
 import StepsScene from './scenes/StepsScene.jsx';
 import PortalScene from './scenes/PortalScene.jsx';
 import ContactScene from './scenes/ContactScene.jsx';
-import ProductScene from './scenes/ProductScene.jsx';
-// The restaurant scene brings the model and Draco loaders with it, so it loads only when its tour
-// starts; every other 3D scene keeps the small shared chunk.
-const RestaurantSceneCode = lazy(() => import('./scenes/RestaurantScene.jsx'));
-function RestaurantScene(props) {
-  return (
-    <Suspense fallback={null}>
-      <RestaurantSceneCode {...props} />
-    </Suspense>
-  );
+// These two bring code no other scene needs (the model and Draco loaders, GSAP), so each loads only
+// on the page that shows it; every other 3D scene keeps the small shared chunk.
+function onDemand(load) {
+  const Scene = lazy(load);
+  return function OnDemandScene(props) {
+    return (
+      <Suspense fallback={null}>
+        <Scene {...props} />
+      </Suspense>
+    );
+  };
 }
+const RestaurantScene = onDemand(() => import('./scenes/RestaurantScene.jsx'));
+const ProductScene = onDemand(() => import('./scenes/ProductScene.jsx'));
 
 const SCENES = {
   hero: { Component: HeroScene, camera: { position: [0, 0, 8], fov: 36 } },

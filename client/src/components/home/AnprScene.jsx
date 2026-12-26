@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView } from '../../lib/motion.js';
 import { hasWebGL, wantsLightMode } from '../../lib/env.js';
 
 // The 3D gate scene for the plate-check card (the page is built from iyanext-anpr-project and lives in
