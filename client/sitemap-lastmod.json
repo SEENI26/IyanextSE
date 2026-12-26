@@ -1,11 +1,11 @@
 {
   "/": {
-    "hash": "9f533a007f574ba8",
+    "hash": "62e028d36102eee1",
     "lastmod": "2026-12-26"
   },
   "/services": {
-    "hash": "e928a52886ba05c2",
-    "lastmod": "2026-12-25"
+    "hash": "c936e363454ce628",
+    "lastmod": "2026-12-26"
   },
   "/solutions": {
     "hash": "d435218efd7fdfad",
@@ -76,8 +76,8 @@
     "lastmod": "2026-12-25"
   },
   "/services/ai-development": {
-    "hash": "916cf8f570dda679",
-    "lastmod": "2026-12-25"
+    "hash": "c6c9f0fee95d4a9e",
+    "lastmod": "2026-12-26"
   },
   "/services/mobile-app-development": {
     "hash": "1e1b742dfbd0d0d7",

@@ -128,7 +128,7 @@ const OBJECTS = [
     },
   },
   {
-    label: 'Number plates',
+    label: 'Vehicle entry',
     Model: ({ still }) => {
       const frame = useRef();
       useFrame((state) => {

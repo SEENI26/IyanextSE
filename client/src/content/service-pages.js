@@ -116,23 +116,23 @@ export const SERVICE_PAGES = [
       items: [
         { title: 'Voice AI Assistants', text: 'Agents that answer the phone, hold a natural conversation and see the job through, such as a booking, a support call or a follow-up. They take incoming and outgoing calls, in multiple languages, connect to your CRM and book into your calendar.' },
         { title: 'Document Data Extraction', text: 'Upload a PDF floor plan or drawing, and the AI outlines every room, then hands back the areas, schedules and quantities, ready to export to Excel, JSON or BIM.' },
-        { title: 'Number Plate Recognition & Fine Check', text: 'Reads a vehicle\u2019s number plate from a photo and checks whether any fines are pending.' },
+        { title: 'Vehicle Entry Management for Apartment Security', text: 'Replace the paper vehicle register at your apartment gate. Guards see who is entering, record every vehicle and find any past entry by its number.' },
         { title: 'Agentic AI Resume Analyser', text: 'Pick a role and share a resume. The agent scores the match the way an ATS would, spots the missing skills and plans the fixes.' },
       ],
     },
     steps: steps('the questions or jobs the AI will take on'),
     related: [
       { kind: 'In production', title: 'GleeDesks Parent App', text: 'Parents can ask an AI assistant that answers from their child\u2019s school records.', to: '/portfolio/gleedesks', img: { src: '/images/gleedesks/app-parent.jpg', width: 560, height: 1224, alt: 'The GleeDesks Parent App on a phone' } },
-      { kind: 'See it', title: 'The AI examples on our home page', text: 'Document extraction, a voice call and number plate recognition, running on sample data.', to: '/' },
+      { kind: 'See it', title: 'The AI examples on our home page', text: 'Document extraction, a voice call and vehicle entry at an apartment gate, running on sample data.', to: '/' },
     ],
     faqs: [
-      { q: 'Can IYANEXT add AI to my business?', a: 'Yes. Our AI work includes agents and assistants that draft replies and answer routine questions from your own documents, voice AI assistants that pick up the phone, data extraction from PDF floor plans and drawings, number plate recognition with a fine check, and an AI resume analyser.' },
+      { q: 'Can IYANEXT add AI to my business?', a: 'Yes. Our AI work includes agents and assistants that draft replies and answer routine questions from your own documents, voice AI assistants that pick up the phone, data extraction from PDF floor plans and drawings, vehicle entry management for apartment gates, and an AI resume analyser.' },
       { q: 'Where does the AI get its answers from?', a: 'Assistants are grounded in your own documents and data. That is how an assistant in the GleeDesks Parent App answers a parent from their child\u2019s school records.' },
       { q: 'Will the AI act on its own?', a: 'Only within limits we agree with you. We set clear limits on what the AI may do alone, and which jobs need a person.' },
       COST,
       OWN,
     ],
-    alsoSee: { text: 'Calls, documents, plates and resumes are four of the twelve services we offer.', to: '/services', label: 'See all services' },
+    alsoSee: { text: 'Calls, documents, vehicle entry and resumes are four of the twelve services we offer.', to: '/services', label: 'See all services' },
   },
   {
     slug: 'mobile-app-development',

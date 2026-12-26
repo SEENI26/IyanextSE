@@ -282,8 +282,8 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Number Plate Recognition</span>
-                      <span style={{ fontSize: "14px", color: "#3D5273" }}>Plates read and fines checked</span>
+                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Vehicle Entry Management</span>
+                      <span style={{ fontSize: "14px", color: "#3D5273" }}>Every vehicle recorded at the gate</span>
                     </span>
                   </Link>
                   <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/services">

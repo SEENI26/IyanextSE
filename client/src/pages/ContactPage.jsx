@@ -11,7 +11,7 @@ const SERVICES = [
   'AI Development',
   'Document Data Extraction',
   'Voice AI Assistants',
-  'Number Plate Recognition & Fine Check',
+  'Vehicle Entry Management for Apartment Security',
   'Agentic AI Resume Analyser',
   'Automation Solutions',
   'Digital Marketing',

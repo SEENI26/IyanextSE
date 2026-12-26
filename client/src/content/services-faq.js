@@ -6,7 +6,7 @@
 export const SERVICES_FAQ = [
   {
     q: 'What services does IYANEXT offer?',
-    a: 'We offer twelve services, all from one team: website development, custom software development, mobile app development, AI development, document data extraction, voice AI assistants, number plate recognition and fine check, an agentic AI resume analyser, automation solutions, digital marketing, UI/UX design, and maintenance and support.',
+    a: 'We offer twelve services, all from one team: website development, custom software development, mobile app development, AI development, document data extraction, voice AI assistants, vehicle entry management for apartment security, an agentic AI resume analyser, automation solutions, digital marketing, UI/UX design, and maintenance and support.',
   },
   {
     q: 'How much does a website or custom software project cost?',
@@ -33,7 +33,7 @@ export const SERVICES_FAQ = [
   },
   {
     q: 'Can IYANEXT add AI to my business?',
-    a: 'Yes. Our AI work includes agents and assistants that draft replies and answer routine questions from your own documents, voice AI assistants that pick up the phone, data extraction from PDF floor plans and drawings, number plate recognition with a fine check, and an AI resume analyser.',
+    a: 'Yes. Our AI work includes agents and assistants that draft replies and answer routine questions from your own documents, voice AI assistants that pick up the phone, data extraction from PDF floor plans and drawings, vehicle entry management for apartment gates, and an AI resume analyser.',
   },
   {
     q: 'Do you provide support after launch?',

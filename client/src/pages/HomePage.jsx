@@ -733,7 +733,7 @@ class HomePage extends React.Component {
                 <h2>What we build with AI.</h2>
               </div>
               <div className="ai-side">
-                <p>Reading drawings, answering calls and checking number plates. Here are three of the things we have built with AI.</p>
+                <p>Reading drawings, answering calls and recording every vehicle at the gate. Here are three of the things we have built with AI.</p>
                 <Link to="/services">All services →</Link>
               </div>
             </div>

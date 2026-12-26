@@ -56,7 +56,7 @@ D. Mobile app development
 Business apps, customer apps, e-commerce apps, service booking apps, and custom Android and iOS apps.
 
 E. Digital solutions
-Business process automation, AI-powered applications (for example document data extraction from PDF drawings, voice AI agents that answer calls, number plate recognition, and an AI resume analyser), API integrations (for example WhatsApp integration), database solutions and cloud-based applications.
+Business process automation, AI-powered applications (for example document data extraction from PDF drawings, voice AI agents that answer calls, vehicle entry management for apartment gates, and an AI resume analyser), API integrations (for example WhatsApp integration), database solutions and cloud-based applications.
 
 Also offered: UI/UX design, digital marketing, and maintenance and support after launch.
 
