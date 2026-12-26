@@ -143,9 +143,12 @@
 .ai-chat-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #E6EDF8}
 .ai-avatar{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#102A4C;color:#FFFFFF}
 .ai-chat-name{flex:1;min-width:0;font-size:14px;font-weight:700;color:#102A4C}
-.ai-shot{flex:none;display:block;width:100%;height:auto;aspect-ratio:200/124;border-radius:12px}
-.ai-found{opacity:0;transition:opacity .4s}
-.ai-found.is-on{opacity:1}
+.ai-shot{flex:none;display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px}
+.ai-scene{position:relative;overflow:hidden;background:#DFE8F2;isolation:isolate}
+.ai-scene-poster,.ai-scene-frame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.ai-scene-poster{object-fit:cover;object-position:60% 50%}
+.ai-scene-frame{opacity:0;transition:opacity .6s ease;pointer-events:none}
+.ai-scene-frame.is-on{opacity:1}
 .ai-steps{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
 .ai-steps li{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:#22395C}
 .ai-tick{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#1FAA5B;color:#FFFFFF}
@@ -158,17 +161,33 @@
 .ai-result dd{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:600;color:#102A4C}
 .ai-result dd.ai-ok{color:#147A44}
 .ai-plate{display:inline-block;padding:1px 7px;border:1.5px solid #102A4C;border-radius:5px;background:#FFFFFF;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.ai-gate-side{display:flex;flex-direction:column;gap:16px}
 .ai-note{margin:auto 0 0;font-size:11.5px;line-height:1.45;text-align:center;color:#55678a}
 /* The plate card sits alone on its row (three cards, not four), so on wide screens it lays out as picture left, steps and result right. */
 @media (min-width:1181px){
 .ai-cell-chat .ai-chat{margin-top:26px}
-.ai-cell-chat .ai-chat>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "shot steps" "shot result" "note note";gap:16px 32px;align-items:start}
+.ai-cell-chat .ai-chat>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head head" "shot side" "note note";gap:16px 32px;align-items:start}
 .ai-cell-chat .ai-chat-head{grid-area:head}
 .ai-cell-chat .ai-shot{grid-area:shot;max-height:none}
-.ai-cell-chat .ai-steps{grid-area:steps}
-.ai-cell-chat .ai-result{grid-area:result}
+.ai-cell-chat .ai-gate-side{grid-area:side}
 .ai-cell-chat .ai-note{grid-area:note}
 }
+
+/* Under the plate card: what the security team can do, and the two ways to ask for a demo. */
+.ai-gate-more{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;margin-top:30px;padding-top:28px;border-top:1px solid #DCE6F5}
+.ai-sub{margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.01em;color:#102A4C}
+.ai-gate-list{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.ai-gate-list li{display:flex;align-items:flex-start;gap:11px;font-size:15.5px;line-height:1.55;color:#3D5273}
+.ai-gate-list .ai-tick{margin-top:3px}
+.ai-gate-list strong{font-weight:600;color:#102A4C}
+.ai-gate-p{margin:0}
+.ai-gate-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ai-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1.5px solid #003B82;border-radius:12px;font:600 16px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:background-color .2s,color .2s}
+.ai-cell a.ai-btn-solid,.ai-cell a.ai-btn-solid:visited{background:#003B82;color:#FFFFFF}
+.ai-cell a.ai-btn-solid:hover{background:#012552;border-color:#012552;color:#FFFFFF}
+.ai-cell a.ai-btn-line,.ai-cell a.ai-btn-line:visited{background:#FFFFFF;color:#003B82}
+.ai-cell a.ai-btn-line:hover{background:#EAF2FF;color:#003B82}
+.ai-btn:focus-visible{outline:3px solid #1677E8;outline-offset:3px}
 
 /* Career intelligence: copy left, AI sphere with four capability cards right.
    Lays out by the cell's own width (container query), so it fits the 2:1 grid
@@ -267,12 +286,13 @@
 
 @media (max-width:1180px){
 .ai{grid-template-columns:minmax(0,1fr)}
+.ai-gate-more{grid-template-columns:minmax(0,1fr)}
 .ai-chat,.ai-call{align-self:center;width:100%;max-width:560px}
-.ai-shot{flex:none;max-height:260px}
 .ai-cell-voice .ai-chips{flex-direction:row;justify-content:center}
 }
 @media (max-width:680px){
 .ai{gap:12px}
+.ai-shot{aspect-ratio:4/3}
 .ai-cell{padding:24px 18px;border-radius:18px}
 .ai-doc{grid-template-columns:minmax(0,1fr)}
 .ai-cell-voice .ai-chips{flex-direction:column;justify-content:flex-start}
@@ -280,5 +300,5 @@
 @media (prefers-reduced-motion:reduce){
 .ai-room,.ai-pick,.ai-live-dot,.ai-wave span,.ai-mic-ring,.ai-dots i{animation:none}
 .ai-mic-ring{opacity:0}
-.ai-step,.ai-found,.ai-room,.ai-area,.ai-say-text,.ai-row{transition:none}
+.ai-step,.ai-scene-frame,.ai-room,.ai-area,.ai-say-text,.ai-row{transition:none}
 }

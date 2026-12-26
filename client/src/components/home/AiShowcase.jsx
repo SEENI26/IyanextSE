@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import AnprScene from './AnprScene.jsx';
 
 // Three AI builds in one bordered grid (narrow and wide cells alternate), each with a small working sample.
-// The floor plan, the call and the plate are illustrations, not client data.
+// The floor plan, the call and the gate entry are illustrations, not client data.
 // CareerIntel.jsx is no longer shown on the home page: it speaks to job seekers, and the buyers here are businesses.
 
 const I = {
@@ -65,7 +67,17 @@ const VOICE_TAGS = [
   ['Books into your calendar', 'calendar'],
 ];
 const BARS = [5, 9, 5, 5, 13, 5, 9, 5, 5, 9, 13, 9, 5, 9, 13, 13, 5, 9, 5, 13, 9, 5, 9, 13, 5, 9, 9, 5];
-const PLATE_STEPS = ['Detected the number plate', 'Read the text (OCR)', 'Checked the fines database'];
+const PLATE_STEPS = ['Number plate read at the gate', 'Resident list checked', 'Entry time saved'];
+const GATE_PLATE = 'TN 45 AB 1234'; // the plate on the car in the 3D scene
+const GATE_ROWS = [['Type', 'Resident'], ['Flat', 'B-204'], ['Entry', '10:42 AM']];
+const TEAM_CAN = [
+  ['Let residents in quickly.', 'Registered vehicles are recognised at the gate.'],
+  ['Record every visitor.', 'Save the vehicle number, the flat visited and the entry time.'],
+  ['See who is still inside.', 'Vehicles with no exit entry stay on the list.'],
+  ['Stop unknown vehicles.', 'The guard checks with the flat before opening the gate.'],
+  ['Find past entries.', 'Search by vehicle number or date.'],
+];
+const WA_GATE = 'https://wa.me/917540055280?text=' + encodeURIComponent("Hi IYANEXT, I'd like a demo of vehicle entry management for my apartment.").replace(/'/g, '%27');
 
 function Icon({ name, size = 18, stroke = 1.9 }) {
   return (
@@ -188,45 +200,29 @@ function VoiceDemo({ live, still }) {
 function PlateDemo({ live, still }) {
   const s = useLoop(10, 1150, live, still ? 9 : undefined);
   return (
-    <figure className="ai-card ai-chat" role="img" aria-label="Example: in a photo of a vehicle the plate is detected and read as TN 00 AB 1234, registered in Tamil Nadu. The fines database is checked and no pending fines are found. The plate and the record are samples.">
+    <figure className="ai-card ai-chat" role="img" aria-label="Example: at an apartment gate the number plate TN 45 AB 1234 is read and the resident list is checked. The entry is saved: a resident's vehicle for flat B-204 entered at 10:42 AM and was allowed. The vehicle, flat and times are samples.">
       <div aria-hidden="true">
         <div className="ai-chat-head">
           <span className="ai-avatar"><Icon name="scan" size={17} /></span>
-          <span className="ai-chat-name">Plate check</span>
+          <span className="ai-chat-name">Gate entry</span>
           <span className="ai-pill">Example</span>
         </div>
-        <svg className="ai-shot" viewBox="0 0 200 124" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <linearGradient id="ai-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0A1C36" /><stop offset="1" stopColor="#16386C" /></linearGradient>
-            </defs>
-            <rect width="200" height="124" fill="url(#ai-night)" />
-            <g fill="#35C6E8" opacity=".35"><circle cx="18" cy="20" r="5" /><circle cx="182" cy="30" r="7" /><circle cx="164" cy="12" r="3" /><circle cx="34" cy="38" r="3" /></g>
-            <rect y="108" width="200" height="16" fill="#071428" />
-            <rect x="38" y="100" width="24" height="16" rx="4" fill="#030A16" /><rect x="138" y="100" width="24" height="16" rx="4" fill="#030A16" />
-            <path d="M54 50 66 24h68l12 26z" fill="#122C54" />
-            <path d="M62 48 71 29h58l9 19z" fill="#2B5596" opacity=".75" />
-            <rect x="28" y="48" width="144" height="56" rx="13" fill="#1D4480" />
-            <rect x="24" y="90" width="152" height="15" rx="6" fill="#0E2345" />
-            <rect x="33" y="60" width="28" height="10" rx="4" fill="#FF5A5F" /><rect x="139" y="60" width="28" height="10" rx="4" fill="#FF5A5F" />
-            <rect x="70" y="71" width="60" height="16" rx="2" fill="#FFFFFF" stroke="#102A4C" />
-            <text x="100" y="82.4" textAnchor="middle" fontFamily="Inter, system-ui, sans-serif" fontSize="7.6" fontWeight="800" fill="#102A4C">TN 00 AB 1234</text>
-            <g className={on('ai-found', s >= 1)}>
-              <rect x="65" y="66" width="70" height="26" rx="2" fill="none" stroke="#3BE3A4" strokeWidth="1.8" />
-              <rect x="65" y="55" width="46" height="11" fill="#3BE3A4" />
-              <text x="68" y="63.2" fontFamily="ui-monospace, Menlo, monospace" fontSize="7" fontWeight="700" fill="#062A1C">plate 0.97</text>
-            </g>
-        </svg>
-        <ul className="ai-steps">
-          {PLATE_STEPS.map((label, n) => (
-            <li key={label} className={on('ai-step', s >= n + 1)}><span className="ai-tick"><Icon name="check" size={11} stroke={3.2} /></span>{label}</li>
-          ))}
-        </ul>
-        <dl className="ai-result">
-          <div><dt>Plate</dt><dd className={on('ai-step', s >= 4)}><span className="ai-plate">TN 00 AB 1234</span></dd></div>
-          <div><dt>State</dt><dd className={on('ai-step', s >= 4)}>Tamil Nadu</dd></div>
-          <div><dt>Pending fines</dt><dd className={on('ai-step ai-ok', s >= 5)}><Icon name="okcircle" size={15} stroke={2.2} />None</dd></div>
-        </dl>
-        <p className="ai-note">Example. The plate and the fines record are samples, not a government record.</p>
+        <AnprScene />
+        <div className="ai-gate-side">
+          <ul className="ai-steps">
+            {PLATE_STEPS.map((label, n) => (
+              <li key={label} className={on('ai-step', s >= n + 1)}><span className="ai-tick"><Icon name="check" size={11} stroke={3.2} /></span>{label}</li>
+            ))}
+          </ul>
+          <dl className="ai-result">
+            <div><dt>Vehicle number</dt><dd className={on('ai-step', s >= 4)}><span className="ai-plate">{GATE_PLATE}</span></dd></div>
+            {GATE_ROWS.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd className={on('ai-step', s >= 4)}>{v}</dd></div>
+            ))}
+            <div><dt>Status</dt><dd className={on('ai-step ai-ok', s >= 5)}><Icon name="okcircle" size={15} stroke={2.2} />Allowed</dd></div>
+          </dl>
+        </div>
+        <p className="ai-note">Example only. The vehicle, flat and times are samples.</p>
       </div>
     </figure>
   );
@@ -265,10 +261,28 @@ export default function AiShowcase() {
 
       <article className="ai-cell ai-cell-chat">
         <motion.div className="ai-in" {...rise(0.16)}>
-          <span className="ai-kick"><span className="ai-kick-ico"><Icon name="camera" size={14} stroke={2.1} /></span>Vehicles</span>
-          <h3 className="ai-title">Number Plate Recognition & Fine Check</h3>
-          <p className="ai-text">Reads a vehicle's number plate from a photo and checks whether any fines are pending.</p>
+          <span className="ai-kick"><span className="ai-kick-ico"><Icon name="camera" size={14} stroke={2.1} /></span>Apartment security</span>
+          <h3 className="ai-title">Vehicle Entry Management for Apartment Security</h3>
+          <p className="ai-text">Replace the paper vehicle register at your apartment gate. Guards see who is entering, record every vehicle and find any past entry by its number.</p>
           <PlateDemo live={live} still={still} />
+          <div className="ai-gate-more">
+            <div>
+              <h4 className="ai-sub">What your security team can do</h4>
+              <ul className="ai-gate-list">
+                {TEAM_CAN.map(([lead, rest]) => (
+                  <li key={lead}><span className="ai-tick"><Icon name="check" size={11} stroke={3.2} /></span><span><strong>{lead}</strong> {rest}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="ai-sub">For the apartment association</h4>
+              <p className="ai-text ai-gate-p">Every shift follows the same process, even when the guard changes. The committee can check entry records when there is a complaint, a parking dispute or a security concern.</p>
+              <div className="ai-gate-cta">
+                <Link to="/contact" className="ai-btn ai-btn-solid">Book a demo</Link>
+                <a href={WA_GATE} className="ai-btn ai-btn-line">Chat on WhatsApp</a>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </article>
     </div>

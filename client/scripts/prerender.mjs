@@ -101,6 +101,15 @@ for (const route of ROUTES) {
 const notFoundHtml = await render('/__not-found__');
 await fs.writeFile(path.join(dist, '404.html'), page(notFoundHtml, headTags('/__not-found__', { notFound: true }), '/__not-found__'), 'utf8');
 
+// Plain-HTML landing pages that live in public/ (not rendered by React) still belong in the sitemap.
+const STATIC_PAGES = [{ path: '/anpr-boom-barrier-system', file: 'anpr-boom-barrier-system.html' }];
+for (const sp of STATIC_PAGES) {
+  const src = await fs.readFile(path.resolve(here, '../public', sp.file), 'utf8');
+  const hash = createHash('sha256').update(src).digest('hex').slice(0, 16);
+  const prev = lastmods[sp.path];
+  nextLastmods[sp.path] = prev && prev.hash === hash ? prev : { hash, lastmod: today };
+}
+
 await fs.writeFile(lastmodFile, JSON.stringify(nextLastmods, null, 2) + '\n', 'utf8');
 
 // sitemap.xml: every indexable page, its last content change, and the images it shows.
@@ -112,7 +121,7 @@ const urlEntry = (p) => {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Every public page of ${SITE.url}. A Markdown map is at ${SITE.url}/sitemap.md and a plain-text summary for AI assistants at ${SITE.url}/llms.txt -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${Object.keys(LISTED).map(urlEntry).join('\n')}
+${[...Object.keys(LISTED), ...STATIC_PAGES.map((sp) => sp.path)].map(urlEntry).join('\n')}
 </urlset>
 `;
 await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');

@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "d2b05892ed4f2c0a",
-    "lastmod": "2026-12-25"
+    "hash": "6a180e187c858280",
+    "lastmod": "2026-12-26"
   },
   "/services": {
     "hash": "e928a52886ba05c2",
@@ -90,5 +90,9 @@
   "/portfolio/nsk-computer-zone": {
     "hash": "79e7c8b2d51a2acf",
     "lastmod": "2026-12-25"
+  },
+  "/anpr-boom-barrier-system": {
+    "hash": "56387bfdccf0210f",
+    "lastmod": "2026-12-26"
   }
 }

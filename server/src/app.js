@@ -30,7 +30,8 @@ export function createApp() {
           connectSrc: ["'self'", 'blob:', 'https://api.emailjs.com'],
           workerSrc: ["'self'", 'blob:'],
           objectSrc: ["'none'"],
-          frameAncestors: ["'none'"],
+          // The site frames its own 3D demo page (/anpr/scene.html); no other site may frame it.
+          frameAncestors: ["'self'"],
         },
       },
     })
@@ -65,6 +66,14 @@ export function createApp() {
     // Hashed build assets never change, so browsers may cache them for a year.
     app.use('/assets', express.static(path.join(config.clientDist, 'assets'), { immutable: true, maxAge: '1y', redirect: false }));
     app.use('/fonts', express.static(path.join(config.clientDist, 'fonts'), { immutable: true, maxAge: '1y', redirect: false }));
+    // The ANPR landing page is plain HTML, not part of the React app: one address, no .html copy.
+    const anprPage = path.join(config.clientDist, 'anpr-boom-barrier-system.html');
+    app.get('/anpr-boom-barrier-system.html', (req, res) => res.redirect(301, '/anpr-boom-barrier-system'));
+    app.get('/anpr-boom-barrier-system', (req, res, next) => {
+      if (!fs.existsSync(anprPage)) return next();
+      res.set('Cache-Control', 'no-cache');
+      return res.sendFile(anprPage);
+    });
     app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h' }));
     // Each page was prerendered to <path>/index.html at build time (client/scripts/prerender.mjs).
     // Anything else is a real 404, so stray URLs are not indexed as copies of the home page.
