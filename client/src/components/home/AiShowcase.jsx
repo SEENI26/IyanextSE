@@ -281,6 +281,8 @@ export default function AiShowcase() {
                 <Link to="/contact" className="ai-btn ai-btn-solid">Book a demo</Link>
                 <a href={WA_GATE} className="ai-btn ai-btn-line">Chat on WhatsApp</a>
               </div>
+              {/* A plain link, not a router Link: the landing page is its own HTML page, not a React route. */}
+              <a href="/anpr-boom-barrier-system" className="ai-gate-link">See the ANPR boom barrier system <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </motion.div>

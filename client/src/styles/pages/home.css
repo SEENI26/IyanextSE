@@ -188,6 +188,9 @@
 .ai-cell a.ai-btn-line,.ai-cell a.ai-btn-line:visited{background:#FFFFFF;color:#003B82}
 .ai-cell a.ai-btn-line:hover{background:#EAF2FF;color:#003B82}
 .ai-btn:focus-visible{outline:3px solid #1677E8;outline-offset:3px}
+.ai-cell a.ai-gate-link,.ai-cell a.ai-gate-link:visited{display:inline-block;margin-top:18px;font-size:16px;font-weight:600;color:#003B82;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.ai-cell a.ai-gate-link:hover{color:#1677E8}
+.ai-gate-link:focus-visible{outline:3px solid #1677E8;outline-offset:3px;border-radius:4px}
 
 /* Career intelligence: copy left, AI sphere with four capability cards right.
    Lays out by the cell's own width (container query), so it fits the 2:1 grid
