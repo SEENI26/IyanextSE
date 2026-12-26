@@ -294,7 +294,7 @@ class HomePage extends React.Component {
             <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>
               {"Build. Automate. Grow."}
             </p>
-            <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(38px, 5vw, 68px)", lineHeight: "1.02", letterSpacing: "-0.03em", color: "#003B82", animation: "home-rv 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both" }}>
+            <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(38px, 5vw, 68px)", lineHeight: "1.02", letterSpacing: "-0.03em", color: "#003B82", animation: "home-rv 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both" }}>
               Websites, custom software and AI agents for your business
             </h1>
             <p style={{ margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273", maxWidth: "520px", animation: "home-rv 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both" }}>We are IYANEXT. We design and build websites, custom software and AI agents for businesses in India and around the world.</p>
@@ -422,64 +422,64 @@ class HomePage extends React.Component {
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Services</p>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>One team, from the first design to the support that follows.</h2>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>One team, from the first design to the support that follows.</h2>
               </div>
               <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", fontSize: "16px" }} to="/services">All services →</Link>
             </div>
             <div className="rv" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", columnGap: "56px" }}>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services/custom-software-development">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>01</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>01</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Custom Software Development</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Custom Software Development</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Systems built around the way your business actually works, not the other way round.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services/website-development">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>02</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>02</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Website Development</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Website Development</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Fast, search-friendly websites that turn visitors into enquiries.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services/mobile-app-development">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>03</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>03</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Mobile App Development</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Mobile App Development</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Android and iOS apps your customers and staff will actually open every day.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services/ai-development">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>04</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>04</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI Development</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI Development</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Agents and assistants that draft replies, answer questions and sort work, all from your own data.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>05</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>05</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Automation Solutions</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Automation Solutions</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>The repetitive jobs handed over to workflows that run on their own.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>06</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>06</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Digital Marketing</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Digital Marketing</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Search, social and paid campaigns, judged by the leads they bring in.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>07</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>07</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>UI/UX Design</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>UI/UX Design</span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Screens people understand the first time they open them.</span>
                 </span>
               </Link>
               <Link style={{ display: "flex", gap: "20px", alignItems: "baseline", padding: "22px 0", borderTop: "1px solid #C9DBF3", textDecoration: "none" }} to="/services">
-                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>08</span>
+                <span style={{ flex: "none", width: "28px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "14px", fontWeight: "600", color: "#0F5FC2" }}>08</span>
                 <span style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>
                     {"Maintenance & Support"}
                   </span>
                   <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Updates, fixes and monitoring, long after launch day has passed.</span>
@@ -493,7 +493,7 @@ class HomePage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
             <div className="rv" style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industries we serve</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, and a product built for each one.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, and a product built for each one.</h2>
               <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Every building in this little city runs on an IYANEXT product. Tap or hover over one, or pick from the list below.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 <button type="button" onClick={v.c?.school?.on} aria-pressed={v.c?.school?.sel} style={{ minHeight: "44px", padding: "0 11px", borderRadius: "4px", border: `1.5px solid ${v.c?.school?.bd}`, background: v.c?.school?.bg, color: v.c?.school?.fg, fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>School</button>
@@ -506,7 +506,7 @@ class HomePage extends React.Component {
                 <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>
                   {v.cur?.kind}
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", lineHeight: "1.15" }}>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "28px", fontWeight: "600", lineHeight: "1.15" }}>
                   {v.cur?.name}
                 </h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>
@@ -647,7 +647,7 @@ class HomePage extends React.Component {
                     <span style={{ position: "absolute", left: "0", top: "0", width: "15em", height: "100%", transformOrigin: "left", transform: "rotateY(-90deg)", background: "repeating-linear-gradient(90deg, #072C66 0 1em, transparent 1em 2.4em), repeating-linear-gradient(0deg, #072C66 0 0.6em, #62D9F5 0.6em 1.7em), #072C66" }} />
                     {' '}
                     <span data-bb="15" style={{ position: "absolute", left: "50%", top: "50%", width: "18em", height: "7em", margin: "-7em 0 0 -9em", transformOrigin: "50% 100%", transform: "translateZ(15em) rotateZ(45deg) rotateX(-58deg)", transition: "transform 0.4s ease-out", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", pointerEvents: "none" }}>
-                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.hotel?.lb, color: v.c?.hotel?.lf, fontFamily: "'Space Grotesk', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>HOTEL</span>
+                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.hotel?.lb, color: v.c?.hotel?.lf, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>HOTEL</span>
                       <span style={{ flex: "none", width: "0.16em", height: "2.2em", background: "linear-gradient(#62D9F5, rgba(98,217,245,0.25))" }} />
                     </span>
                   </Link>
@@ -670,7 +670,7 @@ class HomePage extends React.Component {
                     </span>
                     {' '}
                     <span data-bb="7" style={{ position: "absolute", left: "30%", top: "66%", width: "18em", height: "7em", margin: "-7em 0 0 -9em", transformOrigin: "50% 100%", transform: "translateZ(7em) rotateZ(45deg) rotateX(-58deg)", transition: "transform 0.4s ease-out", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", pointerEvents: "none" }}>
-                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.school?.lb, color: v.c?.school?.lf, fontFamily: "'Space Grotesk', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>SCHOOL</span>
+                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.school?.lb, color: v.c?.school?.lf, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>SCHOOL</span>
                       <span style={{ flex: "none", width: "0.16em", height: "2.2em", background: "linear-gradient(#62D9F5, rgba(98,217,245,0.25))" }} />
                     </span>
                   </Link>
@@ -685,7 +685,7 @@ class HomePage extends React.Component {
                     <span style={{ position: "absolute", left: "0", top: "0", width: "7.5em", height: "100%", transformOrigin: "left", transform: "rotateY(-90deg)", background: "linear-gradient(#D8F6FF, #D8F6FF) 1.6em 2em / 2.8em 6em no-repeat, #0F5FC2" }} />
                     {' '}
                     <span data-bb="7.5" style={{ position: "absolute", left: "50%", top: "50%", width: "18em", height: "7em", margin: "-7em 0 0 -9em", transformOrigin: "50% 100%", transform: "translateZ(7.5em) rotateZ(45deg) rotateX(-58deg)", transition: "transform 0.4s ease-out", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", pointerEvents: "none" }}>
-                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.store?.lb, color: v.c?.store?.lf, fontFamily: "'Space Grotesk', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>STORE</span>
+                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.store?.lb, color: v.c?.store?.lf, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>STORE</span>
                       <span style={{ flex: "none", width: "0.16em", height: "2.2em", background: "linear-gradient(#62D9F5, rgba(98,217,245,0.25))" }} />
                     </span>
                   </Link>
@@ -700,7 +700,7 @@ class HomePage extends React.Component {
                     <span style={{ position: "absolute", left: "0", top: "0", width: "7em", height: "100%", transformOrigin: "left", transform: "rotateY(-90deg)", background: "linear-gradient(#62D9F5, #62D9F5) 1.6em 1.5em / 3.6em 6em no-repeat, #C9DBF3" }} />
                     {' '}
                     <span data-bb="7" style={{ position: "absolute", left: "50%", top: "50%", width: "18em", height: "7em", margin: "-7em 0 0 -9em", transformOrigin: "50% 100%", transform: "translateZ(7em) rotateZ(45deg) rotateX(-58deg)", transition: "transform 0.4s ease-out", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", pointerEvents: "none" }}>
-                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.boutique?.lb, color: v.c?.boutique?.lf, fontFamily: "'Space Grotesk', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>BOUTIQUE</span>
+                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.boutique?.lb, color: v.c?.boutique?.lf, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>BOUTIQUE</span>
                       <span style={{ flex: "none", width: "0.16em", height: "2.2em", background: "linear-gradient(#62D9F5, rgba(98,217,245,0.25))" }} />
                     </span>
                   </Link>
@@ -715,7 +715,7 @@ class HomePage extends React.Component {
                     <span style={{ position: "absolute", left: "0", top: "0", width: "5.5em", height: "100%", transformOrigin: "left", transform: "rotateY(-90deg)", background: "linear-gradient(#62D9F5, #62D9F5) 1.4em 1.2em / 2.7em 6.6em no-repeat, #011B3D" }} />
                     {' '}
                     <span data-bb="5.5" style={{ position: "absolute", left: "50%", top: "50%", width: "18em", height: "7em", margin: "-7em 0 0 -9em", transformOrigin: "50% 100%", transform: "translateZ(5.5em) rotateZ(45deg) rotateX(-58deg)", transition: "transform 0.4s ease-out", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", pointerEvents: "none" }}>
-                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.dine?.lb, color: v.c?.dine?.lf, fontFamily: "'Space Grotesk', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>RESTAURANT</span>
+                      <span style={{ flex: "none", pointerEvents: "auto", marginBottom: "0", padding: "0.4em 0.9em", borderRadius: "99em", border: "0.1em solid #62D9F5", background: v.c?.dine?.lb, color: v.c?.dine?.lf, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "max(1.35em, 11px)", lineHeight: "1.2", fontWeight: "700", letterSpacing: "0.12em", whiteSpace: "nowrap", boxShadow: "0 0.4em 1.2em rgba(1,27,61,0.55)", transition: "background 0.3s, color 0.3s" }}>RESTAURANT</span>
                       <span style={{ flex: "none", width: "0.16em", height: "1.2em", background: "linear-gradient(#62D9F5, rgba(98,217,245,0.25))" }} />
                     </span>
                   </Link>
@@ -746,26 +746,26 @@ class HomePage extends React.Component {
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Featured projects</p>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Recent work, and one concept.</h2>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Recent work, and one concept.</h2>
               </div>
               <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", fontSize: "16px" }} to="/portfolio">All projects →</Link>
             </div>
             <div className="rv hm-work">
               <div data-cursor-snap onMouseMove={v.tiltCard} onMouseLeave={v.untilt} className="hm-work-card" style={{ minWidth: "0", boxSizing: "border-box", padding: "16px", border: "1px solid #C9DBF3", borderRadius: "8px", backgroundColor: "#FFFFFF", display: "flex", flexDirection: "column", gap: "14px", transition: "transform 0.25s ease-out, box-shadow 0.25s ease-out" }}>
                 <div data-picture-slot="contain" className="hm-shot"><img src="/images/gleedesks/gleedesks-website.jpg" alt="The gleedesks.com home page: One platform to run your entire school, with a phone showing attendance, fees and live bus tracking" loading="lazy" decoding="async" /></div>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>GleeDesks AI</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>GleeDesks AI</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>The product website and digital marketing for a school management platform that private schools across Tamil Nadu use every day.</p>
                 <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", fontSize: "16px" }} to="/portfolio/gleedesks">Read the case study →</Link>
               </div>
               <div data-cursor-snap onMouseMove={v.tiltCard} onMouseLeave={v.untilt} className="hm-work-card" style={{ minWidth: "0", boxSizing: "border-box", padding: "16px", border: "1px solid #C9DBF3", borderRadius: "8px", backgroundColor: "#FFFFFF", display: "flex", flexDirection: "column", gap: "14px", transition: "transform 0.25s ease-out, box-shadow 0.25s ease-out" }}>
                 <div data-picture-slot="contain" className="hm-shot"><img src="/images/nsk/nsk-home.jpg" alt="The NSK Computer Zone home page: Power your next level, with a gaming PC and live system readings" loading="lazy" decoding="async" /></div>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>NSK Computer Zone</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>NSK Computer Zone</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>A website and social content for a computer shop and PC builder in Trichy.</p>
                 <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", fontSize: "16px" }} to="/portfolio/nsk-computer-zone">Read the case study →</Link>
               </div>
               <div data-cursor-snap onMouseMove={v.tiltCard} onMouseLeave={v.untilt} className="hm-work-card" style={{ minWidth: "0", boxSizing: "border-box", padding: "16px", border: "1px solid #C9DBF3", borderRadius: "8px", backgroundColor: "#FFFFFF", display: "flex", flexDirection: "column", gap: "14px", transition: "transform 0.25s ease-out, box-shadow 0.25s ease-out" }}>
                 <div data-picture-slot="contain" className="hm-shot"><img src="/images/al-mahdi/al-mahdi-home.jpg" alt="The Al Mahdi Packing Company home page: Automatic packing machines, made to order, with a packing machine beside bowls of nuts and spices" loading="lazy" decoding="async" /></div>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Al Mahdi Packing Company</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Al Mahdi Packing Company</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>A website concept for a Trichy company that builds packing machines to order.</p>
               </div>
             </div>
@@ -778,18 +778,18 @@ class HomePage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
             <div className="rv" style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>How we work</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Launch is not the finish line. We keep improving your software long after it.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Launch is not the finish line. We keep improving your software long after it.</h2>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <div style={{ display: "flex", gap: "16px", padding: "16px 0", borderTop: "1px solid rgba(98,217,245,0.45)" }}>
-                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Listen</strong>
+                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Listen</strong>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>Every build starts with a conversation about how your business really runs.</p>
                 </div>
                 <div style={{ display: "flex", gap: "16px", padding: "16px 0", borderTop: "1px solid rgba(98,217,245,0.45)" }}>
-                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Build</strong>
+                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Build</strong>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>Working software, delivered in stages you can see and try for yourself.</p>
                 </div>
                 <div style={{ display: "flex", gap: "16px", padding: "16px 0", borderTop: "1px solid rgba(98,217,245,0.45)" }}>
-                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Improve</strong>
+                  <strong style={{ flex: "none", width: "88px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "18px", color: "#62D9F5" }}>Improve</strong>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>Whatever we learn after launch goes into the next version. Then we listen again.</p>
                 </div>
               </div>
@@ -821,34 +821,34 @@ class HomePage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Why IYANEXT</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get when you work with us.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get when you work with us.</h2>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "40px 32px" }}>
               <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>01</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>One team, start to support</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>01</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>One team, start to support</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Design, development, marketing and maintenance under one roof, so nothing gets lost in a handover.</p>
               </div>
               <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>02</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Products of our own</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>02</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Products of our own</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We build and run our own software, so we know first-hand what a system needs once it is live.</p>
               </div>
               <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>03</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI only where it saves time</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>03</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI only where it saves time</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We add agents and automation only where they take real, repeated work off your team.</p>
               </div>
               <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "12px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>04</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>India-based, working worldwide</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "56px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>04</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>India-based, working worldwide</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>A remote team working with businesses across India and abroad.</p>
               </div>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", border: "1px solid #C9DBF3", borderRadius: "6px", background: "#FFFFFF" }}>
               <div style={{ flex: "1 1 320px", boxSizing: "border-box", padding: "32px", display: "flex", flexDirection: "column", gap: "16px", borderRight: "1px solid #C9DBF3" }}>
                 <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Working with</span>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.6", color: "#003B82" }}>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.6", color: "#003B82" }}>
                   GleeDesks AI
                   <br />
                   NSK Computer Zone
@@ -858,7 +858,7 @@ class HomePage extends React.Component {
               </div>
               <div style={{ flex: "2 1 420px", boxSizing: "border-box", padding: "32px", display: "flex", flexDirection: "column", justifyContent: "center", gap: "16px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our approach</span>
-                <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: "500", lineHeight: "1.35", color: "#003B82" }}>Every business has its own challenges. We take the time to understand what you need, work closely with you, and build digital solutions that make everyday work easier.</p>
+                <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "clamp(22px, 2.2vw, 28px)", fontWeight: "500", lineHeight: "1.35", color: "#003B82" }}>Every business has its own challenges. We take the time to understand what you need, work closely with you, and build digital solutions that make everyday work easier.</p>
                 <span style={{ display: "flex", alignItems: "center", gap: "12px", fontSize: "14px", fontWeight: "700", letterSpacing: "0.12em", textTransform: "uppercase", color: "#0B2545" }}><span aria-hidden="true" style={{ width: "28px", height: "2px", background: "#1677E8" }} />A good project starts with a good conversation.</span>
               </div>
             </div>

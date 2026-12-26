@@ -59,12 +59,35 @@ function glanceItems(html) {
   }).filter((it) => it.title);
 }
 
-function page(appHtml, head, pathname) {
+// Each page's code loads on demand, and so does its stylesheet. Without a <link> in the prerendered
+// HTML the page paints unstyled-by-page-CSS first and then jumps when the stylesheet arrives (layout
+// shift). The manifest lists the CSS of every page chunk, so link it in the head of that page.
+const manifest = JSON.parse(await fs.readFile(path.join(dist, '.vite/manifest.json'), 'utf8'));
+const entryCss = new Set(Object.values(manifest).find((m) => m.isEntry)?.css || []);
+function pageCss(route) {
+  const name = (String(route.load).match(/\/([A-Za-z]+Page)-[\w-]+\.js/) || [])[1];
+  const chunk = name && manifest[`src/pages/${name}.jsx`];
+  if (!chunk) return [];
+  const seen = new Set();
+  const css = [];
+  const walk = (c) => {
+    if (!c || seen.has(c)) return;
+    seen.add(c);
+    // Shared chunks first, then the page's own CSS: the order the browser runs the imports in.
+    for (const k of c.imports || []) walk(manifest[k]);
+    for (const f of c.css || []) if (!entryCss.has(f) && !css.includes(f)) css.push(f);
+  };
+  walk(chunk);
+  return css;
+}
+
+function page(appHtml, head, pathname, css = []) {
+  const links = css.map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`).join('\n    ');
   let out = template
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
     .replace('<html lang="en">', `<html lang="en" data-path="${pathname}">`)
-    .replace('</head>', `    ${head}\n  </head>`)
+    .replace('</head>', `    ${head}${links ? `\n    ${links}` : ''}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
   if (!out.includes(appHtml)) throw new Error(`prerender: could not place the HTML for ${pathname}`);
   return out;
@@ -90,7 +113,7 @@ for (const route of ROUTES) {
   const prev = lastmods[route.path];
   nextLastmods[route.path] = prev && prev.hash === hash ? prev : { hash, lastmod: today };
   images[route.path] = [...new Set([...main.matchAll(/<img[^>]+src="(\/images\/[^"]+)"/g)].map((m) => m[1]))];
-  const html = page(appHtml, headTags(route.path, { lists: { items } }), route.path);
+  const html = page(appHtml, headTags(route.path, { lists: { items } }), route.path, pageCss(route));
   const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, route.path.slice(1), 'index.html');
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html, 'utf8');

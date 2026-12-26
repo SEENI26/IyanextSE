@@ -27,7 +27,7 @@ export default function Cta() {
         <PixelTrail cell={8} decay={0.95} gap={1} showGrid ink="#FFFFFF" signal="#FF5A1F" style={{ zIndex: 1 }} />
         <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <p style={{ margin: 0, fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#62D9F5' }}>Work with us</p>
-          <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 'clamp(32px, 4.4vw, 60px)', lineHeight: 1.02, letterSpacing: '-0.02em' }}>Have something to build? Let's plan it together.</h2>
+          <h2 style={{ margin: 0, fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: 700, fontSize: 'clamp(32px, 4.4vw, 60px)', lineHeight: 1.02, letterSpacing: '-0.02em' }}>Have something to build? Let's plan it together.</h2>
           <p style={{ margin: 0, fontSize: '18px', lineHeight: 1.6, color: '#D6E6FB', maxWidth: '560px' }}>Tell us what you need, and we will come back with questions, a plan and a clear next step.</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>

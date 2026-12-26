@@ -72,7 +72,7 @@ class ServicesPage extends React.Component {
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Our services</p>
-                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>From first design to support after launch.</h1>
+                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>From first design to support after launch.</h1>
               </div>
               <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>Twelve services, one team. Pick any of them to see what's included and who it suits best.</p>
             </div>
@@ -344,7 +344,7 @@ class ServicesPage extends React.Component {
                     <path d={v.cur?.icon} />
                   </svg>
                 </div>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(28px, 3vw, 40px)", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(28px, 3vw, 40px)", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
                   {v.cur?.name}
                 </h2>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>
@@ -400,7 +400,7 @@ class ServicesPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>How the twelve connect</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>One team across the whole life of a product.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>One team across the whole life of a product.</h2>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "32px 0" }}>
               <div style={{ flex: "1 1 210px", display: "flex", flexDirection: "column", gap: "12px", paddingRight: "24px" }}>
@@ -408,7 +408,7 @@ class ServicesPage extends React.Component {
                   <span style={{ flex: "none", width: "18px", height: "18px", borderRadius: "50%", background: "#003B82" }} />
                   <span style={{ flex: "1", height: "2px", background: "#003B82" }} />
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Design</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Design</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>UI/UX Design</p>
               </div>
               <div style={{ flex: "1 1 210px", display: "flex", flexDirection: "column", gap: "12px", paddingRight: "24px" }}>
@@ -416,7 +416,7 @@ class ServicesPage extends React.Component {
                   <span style={{ flex: "none", width: "18px", height: "18px", borderRadius: "50%", background: "#003B82" }} />
                   <span style={{ flex: "1", height: "2px", background: "#003B82" }} />
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Build</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Build</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Websites, custom software, mobile apps, AI, document data extraction, voice AI assistants, vehicle entry management and resume analysis</p>
               </div>
               <div style={{ flex: "1 1 210px", display: "flex", flexDirection: "column", gap: "12px", paddingRight: "24px" }}>
@@ -424,7 +424,7 @@ class ServicesPage extends React.Component {
                   <span style={{ flex: "none", width: "18px", height: "18px", borderRadius: "50%", background: "#003B82" }} />
                   <span style={{ flex: "1", height: "2px", background: "#003B82" }} />
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Connect</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Connect</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Automation Solutions</p>
               </div>
               <div style={{ flex: "1 1 210px", display: "flex", flexDirection: "column", gap: "12px", paddingRight: "24px" }}>
@@ -432,14 +432,14 @@ class ServicesPage extends React.Component {
                   <span style={{ flex: "none", width: "18px", height: "18px", borderRadius: "50%", background: "#003B82" }} />
                   <span style={{ flex: "1", height: "2px", background: "#003B82" }} />
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Grow</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Grow</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Digital Marketing</p>
               </div>
               <div style={{ flex: "1 1 210px", display: "flex", flexDirection: "column", gap: "12px", paddingRight: "24px" }}>
                 <span style={{ display: "flex", alignItems: "center" }}>
                   <span style={{ flex: "none", width: "18px", height: "18px", borderRadius: "50%", background: "#62D9F5", outline: "2px solid #003B82" }} />
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Keep running</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Keep running</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>
                   {"Maintenance & Support"}
                 </p>

@@ -2,7 +2,7 @@
 .ht,.ht * { box-sizing:border-box }
 .ht header { max-width:800px }
 .ht header p:first-child { margin:0 0 16px; font:600 13px Inter,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:#0f5fc2 }
-.ht h2 { margin:0; font:700 clamp(32px,4vw,52px)/1.05 'Space Grotesk',sans-serif; letter-spacing:-.02em; color:#003b82 }
+.ht h2 { margin:0; font:700 clamp(32px,4vw,52px)/1.05 'Space Grotesk','Space Grotesk Fallback',sans-serif; letter-spacing:-.02em; color:#003b82 }
 .ht h2 span { display:inline-block }
 .ht-copy { margin:18px 0 0; font-size:clamp(15px,1.35vw,18px); line-height:1.55; color:#435c79 }
 .ht-stage { position:relative; isolation:isolate; margin-top:30px; height:clamp(560px,51vw,670px); background:radial-gradient(ellipse closest-side,#d6ebff 0%,#eaf4ff 60%,transparent 100%) }
@@ -13,10 +13,10 @@
 .ht-card:first-of-type { left:0; top:24% }
 .ht-card:nth-of-type(2) { right:0; top:4%; animation-delay:-3s }
 .ht-card:nth-of-type(3) { right:2%; bottom:5%; animation-delay:-1.6s }
-.ht-card h3 { display:flex; align-items:center; gap:9px; margin:0 0 15px; font:700 clamp(14px,1.23vw,17px) 'Space Grotesk',sans-serif; letter-spacing:-.025em; color:var(--navy) }
+.ht-card h3 { display:flex; align-items:center; gap:9px; margin:0 0 15px; font:700 clamp(14px,1.23vw,17px) 'Space Grotesk','Space Grotesk Fallback',sans-serif; letter-spacing:-.025em; color:var(--navy) }
 .ht-card h3 svg { width:29px; padding:5px; background:#eaf4ff; border-radius:8px; stroke:#086ccd; stroke-width:1.7; fill:none; stroke-linecap:round; stroke-linejoin:round }
 .ht-card small { font-size:inherit }
-.ht-card strong { display:block; font:700 clamp(25px,2.4vw,34px)/1.2 'Space Grotesk',sans-serif; letter-spacing:-.045em; color:var(--navy); margin:1px 0 10px }
+.ht-card strong { display:block; font:700 clamp(25px,2.4vw,34px)/1.2 'Space Grotesk','Space Grotesk Fallback',sans-serif; letter-spacing:-.045em; color:var(--navy); margin:1px 0 10px }
 .ht-card div,.ht-info span { display:flex; align-items:center; margin-top:6px }
 .ht b { color:var(--navy); font-weight:650; margin-left:auto }
 .ht i { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; animation:ht-pulse 2s ease-in-out infinite alternate paused }

@@ -310,7 +310,7 @@ class ContactPage extends React.Component {
           <div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "40px 64px" }}>
             <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Contact</p>
-              <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(42px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Tell us what you want to build.</h1>
+              <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(42px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Tell us what you want to build.</h1>
               <p style={{ margin: "0", maxWidth: "480px", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>You do not need a finished brief. Just tell us what you have in mind and we will help you shape it.</p>
               <Stage3D scene="contact" role="img" aria-label="A glowing core with email, chat, phone and web icons orbiting it on connecting lines" style={{ position: "relative", height: "360px", perspective: "1200px" }}
               >
@@ -382,7 +382,7 @@ class ContactPage extends React.Component {
               </div>
             </div>
             <div style={{ flex: "1 1 460px", minWidth: "0", boxSizing: "border-box", padding: "clamp(24px, 3vw, 40px)", border: "1px solid rgba(214,230,251,0.45)", borderRadius: "16px", background: "rgba(255,255,255,0.09)", WebkitBackdropFilter: "blur(20px)", backdropFilter: "blur(20px)", boxShadow: "0 40px 90px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", gap: "24px" }}>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(26px, 2.8vw, 36px)", lineHeight: "1.1", letterSpacing: "-0.02em" }}>Tell us about your project</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(26px, 2.8vw, 36px)", lineHeight: "1.1", letterSpacing: "-0.02em" }}>Tell us about your project</h2>
               {v.open ? (
                 <>
                   <form onSubmit={v.submit} noValidate={v.yes} className="ct-form">
@@ -452,7 +452,7 @@ class ContactPage extends React.Component {
                       <circle cx="24" cy="24" r="21" />
                       <path d="M14 25l7 7 13-15" />
                     </svg>
-                    <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.15" }}>Thank you. Your enquiry is with us.</h3>
+                    <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.15" }}>Thank you. Your enquiry is with us.</h3>
                     <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>We will read it properly and reply by email. If it is urgent, message us on WhatsApp.</p>
                     <button type="button" onClick={v.again} style={{ alignSelf: "flex-start", minHeight: "48px", padding: "0 22px", border: "1.5px solid #FFFFFF", borderRadius: "4px", background: "none", color: "#FFFFFF", fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>Send another enquiry</button>
                   </div>
@@ -466,9 +466,9 @@ class ContactPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "48px 72px" }}>
             <div className="rv" style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>What happens next</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(28px, 3.2vw, 44px)", lineHeight: "1.08", letterSpacing: "-0.02em", color: "#003B82" }}>Three steps from message to plan.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(28px, 3.2vw, 44px)", lineHeight: "1.08", letterSpacing: "-0.02em", color: "#003B82" }}>Three steps from message to plan.</h2>
               <div style={{ display: "flex", gap: "16px", padding: "20px 0", borderTop: "1px solid #C9DBF3" }}>
-                <span style={{ flex: "none", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>1</span>
+                <span style={{ flex: "none", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>1</span>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}>
                   <strong>We read it and reply by email</strong>
                   {' '}
@@ -476,7 +476,7 @@ class ContactPage extends React.Component {
                 </p>
               </div>
               <div style={{ display: "flex", gap: "16px", padding: "20px 0", borderTop: "1px solid #C9DBF3" }}>
-                <span style={{ flex: "none", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>2</span>
+                <span style={{ flex: "none", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>2</span>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}>
                   <strong>A short call</strong>
                   {' '}
@@ -484,7 +484,7 @@ class ContactPage extends React.Component {
                 </p>
               </div>
               <div style={{ display: "flex", gap: "16px", padding: "20px 0", borderTop: "1px solid #C9DBF3", borderBottom: "1px solid #C9DBF3" }}>
-                <span style={{ flex: "none", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>3</span>
+                <span style={{ flex: "none", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "28px", fontWeight: "700", lineHeight: "1", color: "#1677E8" }}>3</span>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6" }}>
                   <strong>A written scope, timeline and quote</strong>
                   {' '}
@@ -496,15 +496,15 @@ class ContactPage extends React.Component {
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Reach us directly</p>
               <div style={{ display: "flex", flexDirection: "column", padding: "8px 28px", background: "#EAF3FF", borderRadius: "10px" }}>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0", borderBottom: "1px solid #C9DBF3" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Email</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Email</span>
                   <a href="mailto:hello@iyanext.com" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>hello@iyanext.com</a>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0", borderBottom: "1px solid #C9DBF3" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Website</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Website</span>
                   <a href="https://iyanext.com/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>https://iyanext.com/</a>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>WhatsApp</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>WhatsApp</span>
                   <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>Chat with us on WhatsApp</a>
                 </div>
               </div>

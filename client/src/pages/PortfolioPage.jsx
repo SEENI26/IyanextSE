@@ -21,7 +21,7 @@ const cover = (p) => (
   <span style={{ width: "100%", height: "100%", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "center", gap: "12px", padding: "0 9%", textAlign: "left", background: "linear-gradient(135deg, #012552, #003B82)", backgroundImage: "linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(135deg, #012552, #003B82)", backgroundSize: "34px 34px, 34px 34px, auto" }}>
     <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>{p.kind}</span>
     <span style={{ width: "54px", height: "5px", background: "#62D9F5" }} />
-    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "38px", fontWeight: "700", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#FFFFFF" }}>{p.name}</span>
+    <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "38px", fontWeight: "700", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#FFFFFF" }}>{p.name}</span>
   </span>
 );
 
@@ -177,7 +177,7 @@ class PortfolioPage extends React.Component {
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Portfolio</p>
-                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>Our work.</h1>
+                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em" }}>Our work.</h1>
               </div>
               <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>Six projects we've designed, built or marketed. Click any one to bring it to the front, then scroll down for its case study.</p>
             </div>
@@ -214,7 +214,7 @@ class PortfolioPage extends React.Component {
                   {" · "}
                   {v.cur?.kind}
                 </span>
-                <strong style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", lineHeight: "1.15" }}>
+                <strong style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "32px", lineHeight: "1.15" }}>
                   {v.cur?.name}
                 </strong>
               </div>
@@ -230,7 +230,7 @@ class PortfolioPage extends React.Component {
                   {"Case study "}
                   {v.cur?.count}
                 </p>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 6vw, 88px)", lineHeight: "0.98", letterSpacing: "-0.03em", color: "#003B82" }}>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 6vw, 88px)", lineHeight: "0.98", letterSpacing: "-0.03em", color: "#003B82" }}>
                   {v.cur?.name}
                 </h2>
               </div>
@@ -246,7 +246,7 @@ class PortfolioPage extends React.Component {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: "0 56px" }}>
               {v.story.map(([label, text]) => (
                 <div key={label} style={{ display: "flex", flexDirection: "column", gap: "10px", padding: "28px 0", borderTop: "2px solid #003B82" }}>
-                  <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>{label}</span>
+                  <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>{label}</span>
                   <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>{text}</p>
                 </div>
               ))}

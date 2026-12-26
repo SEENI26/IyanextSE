@@ -11,6 +11,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    manifest: true, // scripts/prerender.mjs reads it to link each page's stylesheet in the prerendered HTML
     chunkSizeWarningLimit: 900,
   },
 });

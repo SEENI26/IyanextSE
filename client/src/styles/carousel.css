@@ -1,6 +1,6 @@
 /* Auto-rotating screenshot gallery (components/products/ScreenCarousel.jsx).
    Site colours and type; a light "app window" frame so screenshots read as real screens. */
-.sc{position:relative;width:100%;max-width:1180px;margin:8px auto 0;font-family:Inter,system-ui,sans-serif}
+.sc{position:relative;width:100%;max-width:1180px;margin:8px auto 0;font-family:Inter,'Inter Fallback',system-ui,sans-serif}
 .sc-frame{position:relative;border-radius:18px;padding:0 0 0;background:linear-gradient(160deg,#FFFFFF,#EEF4FF);border:1px solid #C9DBF3;box-shadow:0 2px 4px rgba(0,59,130,.06),0 40px 80px -36px rgba(0,59,130,.45);overflow:hidden}
 .sc-bar{display:flex;gap:8px;align-items:center;height:38px;padding:0 18px;border-bottom:1px solid #DCE8F8;background:#F7FAFF}
 .sc-bar span{width:11px;height:11px;border-radius:50%;background:#C9DBF3}
@@ -19,7 +19,7 @@
 @keyframes sc-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sc-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:16px 4px 0}
 .sc-caption{margin:0;font-size:17px;line-height:1.55;color:#22395C;min-height:3.1em}
-.sc-count{display:inline-block;margin-right:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#0F5FC2}
+.sc-count{display:inline-block;margin-right:12px;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#0F5FC2}
 .sc-play{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #B9D0EE;border-radius:4px;background:#FFFFFF;color:#003B82;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .sc-play:hover{border-color:#003B82}
 .sc-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:10px;margin-top:14px}

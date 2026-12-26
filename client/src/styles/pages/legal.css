@@ -4,7 +4,7 @@
 .lg-head{background-color:#EAF3FF;background-image:linear-gradient(rgba(0,59,130,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,59,130,.07) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid #C9DBF3}
 .lg-head .lg-wrap{padding-top:80px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px}
 .lg-eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0F5FC2}
-.lg-head h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6vw,80px);line-height:.98;letter-spacing:-.03em;color:#003B82;text-wrap:balance}
+.lg-head h1{margin:0;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:clamp(40px,6vw,80px);line-height:.98;letter-spacing:-.03em;color:#003B82;text-wrap:balance}
 .lg-updated{margin:0;font-size:16px;font-weight:600;color:#3D5273}
 
 .lg-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:64px;padding-top:56px;padding-bottom:96px;align-items:start}
@@ -13,14 +13,14 @@
 .lg-toc ol{margin:0;padding:0;list-style:none;counter-reset:toc;border-left:2px solid #D5E3F7}
 .lg-toc li{counter-increment:toc}
 .site .lg-toc a{display:flex;gap:10px;padding:7px 0 7px 16px;margin-left:-2px;border-left:2px solid transparent;font-size:15px;line-height:1.4;color:#3D5273;text-decoration:none;transition:color .2s,border-color .2s}
-.site .lg-toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#9DB6DA;padding-top:1px}
+.site .lg-toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:13px;font-weight:600;color:#9DB6DA;padding-top:1px}
 .site .lg-toc a:hover{color:#003B82;border-left-color:#1677E8}
 
 .lg-body{max-width:760px;font-size:18px;line-height:1.7;color:#3D5273}
 .lg-body p{margin:0 0 16px;text-wrap:pretty}
 .lg-intro p:first-child{font-size:20px;color:#0B2545}
 .lg-section{padding-top:40px;margin-top:40px;border-top:1px solid #D5E3F7;scroll-margin-top:96px}
-.lg-section h2{margin:0 0 16px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;color:#003B82}
+.lg-section h2{margin:0 0 16px;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,30px);line-height:1.2;letter-spacing:-.01em;color:#003B82}
 .lg-body ul{margin:0 0 18px;padding:0;list-style:none}
 .lg-body li{position:relative;padding-left:26px;margin:0 0 8px}
 .lg-body li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:2px;background:#1677E8}

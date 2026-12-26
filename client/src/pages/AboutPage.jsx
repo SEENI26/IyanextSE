@@ -75,7 +75,7 @@ class AboutPage extends React.Component {
         <section style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
           <div style={{ flex: "1.5 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "26px" }}>
             <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Who we are</p>
-            <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 6.6vw, 96px)", lineHeight: "0.98", letterSpacing: "-0.035em", color: "#003B82" }}>
+            <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 6.6vw, 96px)", lineHeight: "0.98", letterSpacing: "-0.035em", color: "#003B82" }}>
               <span style={{ display: "inline-block", animation: "about-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both" }}>We</span>
               {' '}
               <span style={{ display: "inline-block", animation: "about-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both" }}>build</span>
@@ -92,7 +92,7 @@ class AboutPage extends React.Component {
               {' '}
               <span style={{ display: "inline-block", color: "#1677E8", animation: "about-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s both" }}>on.</span>
             </h1>
-            <p style={{ margin: "0", maxWidth: "620px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "500", lineHeight: "1.4", color: "#003B82" }}>IYANEXT is a software development and technology solutions company. We build websites, custom software and AI agents for businesses in India and around the world.</p>
+            <p style={{ margin: "0", maxWidth: "620px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "500", lineHeight: "1.4", color: "#003B82" }}>IYANEXT is a software development and technology solutions company. We build websites, custom software and AI agents for businesses in India and around the world.</p>
           </div>
           <div role="img" aria-label="The IYANEXT bird symbol, wings moving slowly inside a turning ring" style={{ position: "relative", flex: "1 1 360px", minWidth: "0", height: "420px" }}>
             <div style={{ position: "absolute", left: "50%", top: "50%", width: "400px", height: "400px", margin: "-200px 0 0 -200px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(98,217,245,0.42), rgba(98,217,245,0))" }} />
@@ -199,7 +199,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "0 clamp(20px, 4vw, 40px) 104px", display: "flex", flexDirection: "column", gap: "44px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "14px", paddingTop: "40px", borderTop: "1px solid #C9DBF3" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>My journey</p>
-              <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>A journey of <span style={{ color: "#1677E8" }}>growth.</span></h3>
+              <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>A journey of <span style={{ color: "#1677E8" }}>growth.</span></h3>
             </div>
             <ol className="ab-journey">
               {FOUNDER.journey.map((step) => (
@@ -220,11 +220,11 @@ class AboutPage extends React.Component {
           <div className="rv" style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "56px 72px" }}>
             <div style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Mission</span>
-              <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.12", letterSpacing: "-0.015em" }}>To give growing businesses software that works the way they do.</p>
+              <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.12", letterSpacing: "-0.015em" }}>To give growing businesses software that works the way they do.</p>
             </div>
             <div style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Vision</span>
-              <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.12", letterSpacing: "-0.015em" }}>A business of any size, running on tools as good as the largest companies have.</p>
+              <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.12", letterSpacing: "-0.015em" }}>A business of any size, running on tools as good as the largest companies have.</p>
             </div>
           </div>
         </section>
@@ -233,7 +233,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
             <div className="rv" style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our approach</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The rules we work by.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The rules we work by.</h2>
               <svg viewBox="0 0 260 150" aria-hidden="true" fill="none" stroke="#1677E8" strokeWidth="2" strokeLinecap="round" style={{ width: "260px", maxWidth: "100%", height: "auto", marginTop: "12px" }}>
                 <path d="M30 110L100 40l70 60 60-70M100 40l70 60" strokeDasharray="5 7" />
                 <circle cx="30" cy="110" r="10" fill="#003B82" stroke="none" />
@@ -244,19 +244,19 @@ class AboutPage extends React.Component {
             </div>
             <div className="rv" style={{ flex: "2 1 520px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "0 48px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Say what is true</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Say what is true</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Honest scope, honest timelines, and an honest answer when something is not going to work.</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Build for the person using it</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Build for the person using it</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>The cashier, the teacher and the front desk judge our work every day. We design for them first.</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Finish the job</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Finish the job</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Launch is the middle of a project. We stay for the training, the fixes and the next version.</p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "24px 0", borderTop: "1px solid #C9DBF3" }}>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Keep learning</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Keep learning</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>New tools earn a place in our work only after we have tried them on our own products first.</p>
               </div>
             </div>
@@ -267,31 +267,31 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
             <div className="rv" style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Technology expertise</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The tools we ship with.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The tools we ship with.</h2>
             </div>
             <div className="rv" style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", padding: "20px 0", borderTop: "1px solid #B9D0EE" }}>
-                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Web</span>
+                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Web</span>
                 <span style={{ flex: "1 1 280px", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>React.js, JavaScript, Node.js, Python, FastAPI, HTML5, CSS3, Tailwind CSS</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", padding: "20px 0", borderTop: "1px solid #B9D0EE" }}>
-                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Mobile</span>
+                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Mobile</span>
                 <span style={{ flex: "1 1 280px", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>React Native, Android, Cross-Platform App Development</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", padding: "20px 0", borderTop: "1px solid #B9D0EE" }}>
-                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
+                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
                   {"AI & automation"}
                 </span>
                 <span style={{ flex: "1 1 280px", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>OpenAI, Claude, Ollama, LangChain, n8n, MCP, AI Agents, Workflow Automation</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", padding: "20px 0", borderTop: "1px solid #B9D0EE" }}>
-                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
+                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
                   {"Data & cloud"}
                 </span>
                 <span style={{ flex: "1 1 280px", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>MySQL, REST APIs, Hostinger, Cloudflare, GitHub, CI/CD</span>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 24px", padding: "20px 0", borderTop: "1px solid #B9D0EE", borderBottom: "1px solid #B9D0EE" }}>
-                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
+                <span style={{ flex: "0 0 200px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>
                   {"Design & marketing"}
                 </span>
                 <span style={{ flex: "1 1 280px", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>Figma, Canva, Adobe Express, Google Ads, Meta Ads, SEO, Google Business Profile</span>
@@ -304,7 +304,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 56px" }}>
             <div style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Development process</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Five steps, and you see every one of them.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Five steps, and you see every one of them.</h2>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 {(v.steps || []).map((t, $index) => (
                   <React.Fragment key={$index}>
@@ -320,7 +320,7 @@ class AboutPage extends React.Component {
                   {v.st?.n}
                   {" of 05"}
                 </span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", color: "#003B82" }}>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "28px", fontWeight: "600", color: "#003B82" }}>
                   {v.st?.name}
                 </h3>
                 <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#3D5273" }}>
@@ -337,7 +337,7 @@ class AboutPage extends React.Component {
                   <React.Fragment key={$index}>
                     <span style={{ position: "absolute", left: b?.x, top: "2em", width: "9em", height: "10em", transformStyle: "preserve-3d", transition: "transform 0.35s ease", transform: `translateZ(${b?.lift})` }}>
                       <span style={{ position: "absolute", inset: "0", transform: `translateZ(${b?.h})`, background: b?.roof, display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.3s" }}>
-                        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "2.6em", fontWeight: "700", color: b?.ink }}>
+                        <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "2.6em", fontWeight: "700", color: b?.ink }}>
                           {b?.n}
                         </span>
                       </span>
@@ -357,7 +357,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Why choose IYANEXT</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get here that a freelancer or a template cannot give you.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get here that a freelancer or a template cannot give you.</h2>
             </div>
             <div className="rv" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "32px 56px" }}>
               <div style={{ display: "flex", gap: "16px" }}>
@@ -365,7 +365,7 @@ class AboutPage extends React.Component {
                   <path d="M4 12.5l5 5L20 6.5" />
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>One team, start to support</h3>
+                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>One team, start to support</h3>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Design, development, marketing and maintenance under one roof, so nothing gets lost in a handover.</p>
                 </div>
               </div>
@@ -374,7 +374,7 @@ class AboutPage extends React.Component {
                   <path d="M4 12.5l5 5L20 6.5" />
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Products of our own</h3>
+                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Products of our own</h3>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We build and run our own software, so we know first-hand what a system needs once it is live.</p>
                 </div>
               </div>
@@ -383,7 +383,7 @@ class AboutPage extends React.Component {
                   <path d="M4 12.5l5 5L20 6.5" />
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI only where it saves time</h3>
+                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>AI only where it saves time</h3>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We add agents and automation only where they take real, repeated work off your team.</p>
                 </div>
               </div>
@@ -392,7 +392,7 @@ class AboutPage extends React.Component {
                   <path d="M4 12.5l5 5L20 6.5" />
                 </svg>
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>India-based, working worldwide</h3>
+                  <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>India-based, working worldwide</h3>
                   <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Working with businesses across India and abroad.</p>
                 </div>
               </div>
@@ -404,7 +404,7 @@ class AboutPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "104px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
             <div className="rv" style={{ flex: "1.2 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Our future vision</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(34px, 4.6vw, 64px)", lineHeight: "1.02", letterSpacing: "-0.025em" }}>Building what’s next, together.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(34px, 4.6vw, 64px)", lineHeight: "1.02", letterSpacing: "-0.025em" }}>Building what’s next, together.</h2>
               <p style={{ margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#D6E6FB" }}>At IYANEXT, we want to make technology more useful and accessible for businesses of every size. Over the coming years, our focus is to build smarter software, meaningful AI solutions and digital products that solve real business challenges. We hope to grow alongside our clients, build lasting partnerships and become a technology company people trust to turn their ideas into reality.</p>
             </div>
             <Stage3D scene="portal" aria-hidden="true" style={{ position: "relative", flex: "1 1 400px", minWidth: "0", height: "440px", perspective: "1100px" }}

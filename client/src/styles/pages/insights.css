@@ -1,17 +1,17 @@
 /* Insights articles (/insights/<slug>). Reading width, plain article typography in the site's
    type and colours. Section helpers (.pd-in, .pd-crumbs, .pd-panel) come from product-detail.css. */
-.ar{font-family:Inter,system-ui,sans-serif;color:#0B2545;background:#FFFFFF}
+.ar{font-family:Inter,'Inter Fallback',system-ui,sans-serif;color:#0B2545;background:#FFFFFF}
 .ar-narrow{max-width:820px}
 .ar-draft{background:#FFF6DB;border-bottom:1px solid #F0D98A;padding:16px 0;font-size:15px;line-height:1.5;color:#5C4A00}
 .ar-draft ul{margin:8px 0 0;padding-left:20px}
 .ar-head{background:#EAF3FF;padding:48px 0 56px}
 .ar-head .pd-in{display:flex;flex-direction:column;gap:16px}
-.ar-h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.025em;color:#003B82;text-wrap:balance}
+.ar-h1{margin:0;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.025em;color:#003B82;text-wrap:balance}
 .ar-meta{margin:0;font-size:15px;color:#3D5273}
 .ar-body{padding-top:48px;padding-bottom:88px;font-size:18px;line-height:1.75;color:#22395C}
 .ar-body>p{margin:0 0 20px}
-.ar-body h2{margin:44px 0 14px;font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:#003B82}
-.ar-body h3{margin:28px 0 10px;font-family:'Space Grotesk',sans-serif;font-size:21px;color:#003B82}
+.ar-body h2{margin:44px 0 14px;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.15;color:#003B82}
+.ar-body h3{margin:28px 0 10px;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:21px;color:#003B82}
 .ar-body ul,.ar-body ol{margin:0 0 22px;padding-left:24px}
 .ar-body li{margin:0 0 8px}
 .ar-body a{color:#0F5FC2;font-weight:600}

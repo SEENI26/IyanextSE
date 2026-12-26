@@ -81,7 +81,7 @@ class ProductsPage extends React.Component {
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our products</p>
-                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em", color: "#003B82" }}>Software we build and run ourselves.</h1>
+                <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em", color: "#003B82" }}>Software we build and run ourselves.</h1>
               </div>
               <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>Six products, built for schools, shops, boutiques, restaurants and hotels. Pick one to see what it does and who it's for.</p>
             </div>
@@ -184,7 +184,7 @@ class ProductsPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "40px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>On the screen</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>
                 {v.cur?.name}
                 , as it really looks.
               </h2>
@@ -241,12 +241,12 @@ class ProductsPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Billing, two ways</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Two separate products: one lives on your desktop, the other in the cloud.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Two separate products: one lives on your desktop, the other in the cloud.</h2>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
               <div style={{ flex: "1 1 380px", minWidth: "0", boxSizing: "border-box", padding: "32px", border: "1px solid rgba(98,217,245,0.5)", borderTop: "6px solid #D8F6FF", borderRadius: "10px", background: "rgba(1,27,61,0.7)", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Windows desktop</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.1" }}>Offline Billing Software</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.1" }}>Offline Billing Software</h3>
                 <ul style={{ margin: "0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>
                   <li>Installed on a Windows desktop</li>
                   <li>Works without an internet connection</li>
@@ -255,7 +255,7 @@ class ProductsPage extends React.Component {
               </div>
               <div style={{ flex: "1 1 380px", minWidth: "0", boxSizing: "border-box", padding: "32px", border: "1px solid rgba(98,217,245,0.5)", borderTop: "6px solid #1677E8", borderRadius: "10px", background: "rgba(1,27,61,0.7)", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Cloud</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.1" }}>Online Billing Software</h3>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.1" }}>Online Billing Software</h3>
                 <ul style={{ margin: "0", paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "8px", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>
                   <li>Runs in the cloud</li>
                   <li>Reached online</li>

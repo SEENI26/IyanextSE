@@ -37,7 +37,7 @@
 
 .pl-info{display:flex;flex-direction:column;gap:12px;padding:30px 28px 28px;overflow:hidden}
 .pl-info::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#1677E8)}
-.pl-name{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,2.5vw,38px);line-height:1.08;letter-spacing:-.015em;color:#003B82}
+.pl-name{margin:0;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:clamp(28px,2.5vw,38px);line-height:1.08;letter-spacing:-.015em;color:#003B82}
 .pl-sum{margin:0;font-size:16.5px;line-height:1.6;color:#3D5273}
 
 .pl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
@@ -62,7 +62,7 @@
 .pl-feat-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:linear-gradient(140deg,#003B82,#1677E8);color:#FFFFFF;box-shadow:0 10px 18px -10px rgba(0,59,130,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .pl-feat:hover .pl-feat-ico{transform:scale(1.08) rotate(-4deg)}
 .pl-feat-text{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.35;color:#0B2545}
-.pl-feat-num{flex:0 0 auto;align-self:flex-start;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:#9DB6DA}
+.pl-feat-num{flex:0 0 auto;align-self:flex-start;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:13px;font-weight:600;color:#9DB6DA}
 
 @media (max-width:1100px){
 .pl-show{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stage stage" "info facts" "feat feat";align-items:start}

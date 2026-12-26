@@ -27,7 +27,7 @@ class Footer extends React.Component {
                 <Logo width={176} idPrefix="fl" wordmark="#FFFFFF" />
               </Link>
               <p style={{ margin: "0", lineHeight: "1.6", maxWidth: "300px" }}>Websites, custom software and AI agents for businesses in India and worldwide.</p>
-              <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", color: "#62D9F5" }}>Build. Automate. Grow.</p>
+              <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "600", color: "#62D9F5" }}>Build. Automate. Grow.</p>
             </div>
             <div style={{ flex: "2 1 290px", display: "flex", flexDirection: "column", gap: "6px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Services</span>

@@ -76,10 +76,10 @@ class SolutionsPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 72px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 48px" }}>
             <div style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industry solutions</p>
-              <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Software for the way your industry works.</h1>
+              <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Software for the way your industry works.</h1>
               <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Six kinds of business, each with software built around its working day. Tap or hover over a building to see the problem we solve there, or select one for the full picture.</p>
               <div aria-live="polite" style={{ display: "flex", flexDirection: "column", gap: "6px", minHeight: "84px", padding: "18px 20px", border: "1px solid rgba(98,217,245,0.55)", borderRadius: "8px", background: "rgba(1,27,61,0.7)" }}>
-                <strong style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px" }}>
+                <strong style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px" }}>
                   {v.tip?.name}
                 </strong>
                 <span style={{ fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>
@@ -208,7 +208,7 @@ class SolutionsPage extends React.Component {
                   {v.cur?.name}
                 </span>
               </div>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>
                 {v.cur?.h}
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingTop: "16px", borderTop: "1px solid #B9D0EE" }}>
@@ -428,22 +428,22 @@ class SolutionsPage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>How a solution takes shape</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>We start with how your business runs day to day.</h2>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>We start with how your business runs day to day.</h2>
             </div>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", gap: "32px" }}>
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 1</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Map the work</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 1</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Map the work</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We watch how orders, fees or bookings move through your business today, and notice where they get stuck.</p>
               </div>
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 2</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Start from a proven core</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 2</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Start from a proven core</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Where one of our products already fits, we begin there rather than rebuilding what works.</p>
               </div>
               <div style={{ flex: "1 1 280px", display: "flex", flexDirection: "column", gap: "12px", padding: "28px", background: "#EAF3FF", borderRadius: "6px" }}>
-                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 3</span>
-                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Fit the edges</h3>
+                <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }}>Step 3</span>
+                <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", color: "#003B82" }}>Fit the edges</h3>
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>Custom screens, reports and automation make the system match your business, not the other way round.</p>
               </div>
             </div>

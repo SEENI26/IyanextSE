@@ -14,7 +14,7 @@
 }
 
 /* ---------- "All six projects at a glance" bento (components/ProjectsSection.jsx) ---------- */
-.pj { background: var(--page-tint); font-family: Inter, system-ui, sans-serif; scroll-margin-top: 88px; }
+.pj { background: var(--page-tint); font-family: Inter, 'Inter Fallback', system-ui, sans-serif; scroll-margin-top: 88px; }
 .pj-in { max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 7vw, 96px) clamp(20px, 5.5vw, 80px); display: flex; flex-direction: column; gap: clamp(32px, 4vw, 48px); }
 .pj-head { display: flex; flex-direction: column; gap: 16px; }
 .pj-eyebrow { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--blue-600); }

@@ -1,7 +1,7 @@
 /* Restaurant walk-through: the stage and the controls drawn over the 3D canvas. */
 .rt-stage { position: relative; height: clamp(500px, 58vw, 740px); margin-top: 28px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #eef3f9 0%, #dbe6f2 100%); isolation: isolate; }
 .rt-fallback { margin: 0; padding: 40px 24px; color: #47607f; }
-.rt-ui { position: absolute; inset: 0; pointer-events: none; font-family: Inter, system-ui, sans-serif; color: #0b2545; }
+.rt-ui { position: absolute; inset: 0; pointer-events: none; font-family: Inter, 'Inter Fallback', system-ui, sans-serif; color: #0b2545; }
 .rt-ui button { font: inherit; cursor: pointer; pointer-events: auto; }
 .rt-ui button:focus-visible { outline: 2px solid #1677e8; outline-offset: 2px; }
 
@@ -14,7 +14,7 @@
 
 .rt-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .rt-loc { display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border-radius: 16px; }
-.rt-loc strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #003b82; }
+.rt-loc strong { display: block; font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #003b82; }
 .rt-loc small { display: block; font-size: 12.5px; color: #47607f; }
 .rt-pulse { width: 10px; height: 10px; border-radius: 50%; background: #1677e8; box-shadow: 0 0 0 0 rgba(22, 119, 232, 0.5); animation: rt-pulse 2s infinite; flex: none; }
 @keyframes rt-pulse { 70% { box-shadow: 0 0 0 9px rgba(22, 119, 232, 0); } 100% { box-shadow: 0 0 0 0 rgba(22, 119, 232, 0); } }
@@ -32,7 +32,7 @@
 .rt-panel { position: absolute; right: 14px; top: 76px; width: min(300px, calc(100% - 28px)); padding: 16px 18px 12px; border-radius: 18px; pointer-events: auto; animation: rt-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes rt-in { from { opacity: 0; transform: translateY(10px); } }
 .rt-panel header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.rt-panel h3 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 16px; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: #003b82; }
+.rt-panel h3 { margin: 0; font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif; font-size: 16px; line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: #003b82; }
 .rt-x { border: 0; background: none; font-size: 22px; line-height: 1; color: #47607f; padding: 0 2px; }
 .rt-kind { margin: 4px 0 0; font-size: 13px; color: #47607f; }
 .rt-rows { margin: 10px 0 0; }

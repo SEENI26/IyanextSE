@@ -162,7 +162,7 @@ class Nav extends React.Component {
       <>
       <header onMouseLeave={v.closeAll} style={{ position: "sticky", top: "0", zIndex: "20", fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", width: "100%", boxSizing: "border-box", padding: `${v.bar?.pad} clamp(12px, 3vw, 32px)`, transition: "padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)" }}>
         <nav aria-label="Main" className={v.bar?.cls}>
-          <Link aria-label="IYANEXT home" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "44px", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "700", fontSize: "24px", letterSpacing: "0.08em", color: "#003B82", textDecoration: "none" }} to="/">
+          <Link aria-label="IYANEXT home" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "44px", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "24px", letterSpacing: "0.08em", color: "#003B82", textDecoration: "none" }} to="/">
             <Logo wingRef={v.setWingL} />
           </Link>
           <div className="nv-links">
@@ -205,7 +205,7 @@ class Nav extends React.Component {
               <div style={{ maxWidth: "1216px", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
                 <div style={{ flex: "1 1 200px", maxWidth: "240px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px", padding: "4px 8px" }}>
                   <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Services</span>
-                  <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Twelve services, one team from first design to support.</p>
+                  <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Twelve services, one team from first design to support.</p>
                   <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }} to="/services">All services →</Link>
                 </div>
                 <div style={{ flex: "4 1 560px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 270px), 1fr))", gap: "4px 8px" }}>
@@ -216,7 +216,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Custom Software</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Custom Software</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Systems shaped around how you work</span>
                     </span>
                   </Link>
@@ -227,7 +227,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Website Development</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Website Development</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Fast, search-ready sites</span>
                     </span>
                   </Link>
@@ -238,7 +238,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Mobile Apps</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Mobile Apps</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Android and iOS</span>
                     </span>
                   </Link>
@@ -249,7 +249,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>AI Development</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>AI Development</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Agents and assistants on your data</span>
                     </span>
                   </Link>
@@ -260,7 +260,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Document Data Extraction</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Document Data Extraction</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Rooms and areas from PDF plans</span>
                     </span>
                   </Link>
@@ -271,7 +271,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Voice AI Assistants</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Voice AI Assistants</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>AI agents that pick up the phone</span>
                     </span>
                   </Link>
@@ -282,7 +282,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Vehicle Entry Management</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Vehicle Entry Management</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Every vehicle recorded at the gate</span>
                     </span>
                   </Link>
@@ -293,7 +293,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>AI Resume Analyser</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>AI Resume Analyser</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Resumes scored against a role</span>
                     </span>
                   </Link>
@@ -304,7 +304,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Automation</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Automation</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Workflows that run on their own</span>
                     </span>
                   </Link>
@@ -315,7 +315,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Digital Marketing</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Digital Marketing</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Search, social and paid campaigns</span>
                     </span>
                   </Link>
@@ -326,7 +326,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>UI/UX Design</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>UI/UX Design</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Interfaces understood first time</span>
                     </span>
                   </Link>
@@ -337,7 +337,7 @@ class Nav extends React.Component {
                       </svg>
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>
                         {"Maintenance & Support"}
                       </span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Updates, fixes and monitoring</span>
@@ -355,7 +355,7 @@ class Nav extends React.Component {
               <div style={{ maxWidth: "1216px", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
                 <div style={{ flex: "1 1 200px", maxWidth: "240px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px", padding: "4px 8px" }}>
                   <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Products</span>
-                  <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Software we build, run and keep improving.</p>
+                  <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Software we build, run and keep improving.</p>
                   <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "16px", fontWeight: "600", color: "#0F5FC2" }} to="/products">All products →</Link>
                 </div>
                 <div style={{ flex: "4 1 560px", minWidth: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 270px), 1fr))", gap: "4px 8px" }}>
@@ -364,7 +364,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#62D9F5" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>GleeDesks</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>GleeDesks</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>School ERP</span>
                     </span>
                   </Link>
@@ -373,7 +373,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#003B82" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Offline Billing Software</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Offline Billing Software</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Windows desktop</span>
                     </span>
                   </Link>
@@ -382,7 +382,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#1677E8" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Online Billing Software</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Online Billing Software</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Cloud</span>
                     </span>
                   </Link>
@@ -391,7 +391,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#4B5FD9" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Boutique Management Software</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Boutique Management Software</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>For boutiques</span>
                     </span>
                   </Link>
@@ -400,7 +400,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#0E8FA8" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Restaurant Ordering System</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Restaurant Ordering System</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>For restaurants</span>
                     </span>
                   </Link>
@@ -409,7 +409,7 @@ class Nav extends React.Component {
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#2F6FD0" }} />
                     </span>
                     <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Hotel Management System</span>
+                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Hotel Management System</span>
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>For hotels</span>
                     </span>
                   </Link>
