@@ -501,7 +501,7 @@ class ContactPage extends React.Component {
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0", borderBottom: "1px solid #C9DBF3" }}>
                   <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>Website</span>
-                  <a href="https://iyanext.com/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>https://iyanext.com/</a>
+                  <a href="https://iyanext.com/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>IYANEXT home page</a>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0" }}>
                   <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>WhatsApp</span>
