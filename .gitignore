@@ -35,3 +35,6 @@ restaurant-3d/film/work/
 
 # Local Claude Code skills (not part of the site)
 .claude/
+
+# Source files for the 3D ANPR scene (large; built output lives in client/public/anpr)
+iyanext-anpr-project/
