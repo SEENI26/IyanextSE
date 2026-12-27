@@ -20,3 +20,5 @@
 .cs .pl-btn-primary:hover{background:#0F5FC2;border-color:#0F5FC2;color:#FFFFFF;box-shadow:0 18px 32px -14px rgba(15,95,194,.8)}
 .cs .pl-btn-ghost{background:rgba(255,255,255,.8);color:#003B82}
 .cs .pl-btn-ghost:hover{background:#003B82;color:#FFFFFF}
+.cs .pd-site .pl-actions{flex-direction:row}
+@media (max-width:720px){.cs .pd-site .pl-actions{width:100%}.cs .pd-site .pl-btn:not(.pl-call,.pl-btn-primary){flex:1 1 100%}}

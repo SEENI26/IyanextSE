@@ -6,6 +6,7 @@ import Testimonials from '../components/Testimonials.jsx';
 import { SERVICE_PAGES, SERVICE_BY_PATH, servicePath } from '../content/service-pages.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
 import BrandIcon from '../components/BrandIcon.jsx';
+import CallButton from '../components/CallButton.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 import '../styles/pages/case-study.css';
@@ -13,7 +14,6 @@ import '../styles/pages/service-page.css';
 
 // One page per service (/services/<slug>), drawn from content/service-pages.js.
 const PHONE = SITE.phones[0];
-const tel = 'tel:' + PHONE.replace(/[^\d+]/g, '');
 
 export default function ServicePage() {
   const { pathname } = useLocation();
@@ -42,7 +42,7 @@ export default function ServicePage() {
             <div className="pl-actions pd-actions">
               <Link className="pl-btn pl-btn-primary" to="/contact">Send an enquiry<Icon name="arrowRight" size={18} /></Link>
               <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" />WhatsApp {PHONE}</a>
-              <a className="pl-link" href={tel}>Call {PHONE}</a>
+              <CallButton />
             </div>
           </div>
           <aside className="pl-card pl-facts pd-facts" aria-label={`${s.name}: who it is for`}>

@@ -5,6 +5,7 @@ import Testimonials from '../components/Testimonials.jsx';
 import { CASE_STUDIES, CASE_BY_PATH, casePath } from '../content/case-studies.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
 import BrandIcon from '../components/BrandIcon.jsx';
+import CallButton from '../components/CallButton.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 import '../styles/pages/case-study.css';
@@ -13,7 +14,6 @@ import '../styles/pages/case-study.css';
 // A section appears only when its facts exist.
 
 const PHONE = SITE.phones[0];
-const tel = 'tel:' + PHONE.replace(/[^\d+]/g, '');
 
 export default function CaseStudyPage() {
   const { pathname } = useLocation();
@@ -116,7 +116,7 @@ export default function CaseStudyPage() {
           <div className="pl-actions">
             <Link className="pl-btn pl-btn-primary" to="/contact">Send an enquiry<Icon name="arrowRight" size={18} /></Link>
             <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" />WhatsApp {PHONE}</a>
-            <a className="pl-link" href={tel}>Call {PHONE}</a>
+            <CallButton />
           </div>
         </div>
       </section>

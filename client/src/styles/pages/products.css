@@ -77,3 +77,10 @@
 .pl-facts{padding:22px 22px 8px}
 .pl-actions .pl-btn{flex:1 1 100%}
 }
+/* Call button: a square phone icon. On phones it sits beside the first button, and WhatsApp gets its own row */
+.pl-actions .pl-btn.pl-call{flex:0 0 52px;width:52px;padding:0}
+.pl-actions .pl-btn.pl-call:hover svg{transform:none}
+@media (max-width:720px){
+.pl-actions:has(.pl-call) .pl-btn-primary{flex:1 1 0;order:-2}
+.pl-actions .pl-btn.pl-call{order:-1}
+}

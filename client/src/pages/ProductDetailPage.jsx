@@ -9,6 +9,7 @@ import FaqSection from '../components/seo/FaqSection.jsx';
 import { PRODUCTS, PRODUCT_BY_PATH, productPath } from '../content/products.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
 import BrandIcon from '../components/BrandIcon.jsx';
+import CallButton from '../components/CallButton.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 
@@ -58,7 +59,7 @@ export default function ProductDetailPage() {
                 <BrandIcon name="whatsapp" />
                 WhatsApp {PHONE}
               </a>
-              <a className="pl-link" href={tel}>Call {PHONE}</a>
+              <CallButton />
             </div>
           </div>
           <aside className="pl-card pl-facts pd-facts" aria-label={`${p.name} at a glance`}>
@@ -236,7 +237,7 @@ export default function ProductDetailPage() {
             <p>Tell us a little about your {p.slug === 'school-erp' ? 'school' : 'business'} and what you need. We will read it and reply by email.</p>
             <ul className="pd-contact">
               <li><span className="pd-kind pd-kind-brand"><BrandIcon name="whatsapp" size={16} />WhatsApp</span><a href={whatsapp(p)} target="_blank" rel="noopener noreferrer">{PHONE}</a></li>
-              <li><span className="pd-kind">Phone</span><a href={tel}>{PHONE}</a></li>
+              <li><span className="pd-kind pd-kind-brand"><Icon name="phone" size={16} />Phone</span><a href={tel}>{PHONE}</a></li>
               <li><span className="pd-kind">Email</span><a href={'mailto:' + SITE.email}>{SITE.email}</a></li>
             </ul>
           </div>
