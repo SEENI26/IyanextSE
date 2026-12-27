@@ -18,6 +18,8 @@ export const SITE = {
   email: 'hello@iyanext.com',
   phones: ['+91 75400 55280', '+91 97903 80280'],
   whatsapp: 'https://wa.me/917540055280',
+  // Where the company is based (city level; no street address is published).
+  address: { locality: 'Tiruchirappalli', region: 'Tamil Nadu', country: 'IN', countryName: 'India' },
   logo: { url: '/logo.png', width: 640, height: 226 },
   image: { url: '/og-image.png', width: 1200, height: 630, alt: 'IYANEXT: Build. Automate. Grow. Websites, custom software and AI agents' },
   founder: {
@@ -148,6 +150,9 @@ const robotsFor = (page) => (page && !page.unlisted ? 'index, follow, max-image-
 
 export const abs = (p) => (p.startsWith('http') ? p : SITE.url + (p === '/' ? '/' : p));
 
+// Every page is also published as Markdown, next to its HTML: /index.md, /services/index.md.
+export const markdownPath = (p) => (p === '/' ? '/index.md' : `${p}/index.md`);
+
 // ---------- browser: keep the head in step on client-side navigation ----------
 function setMeta(attr, key, value) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -179,6 +184,10 @@ export function applyHead(pathname) {
       document.head.appendChild(link);
     }
     link.setAttribute('href', abs(pathname));
+    // The Markdown copy belongs to the page it was built for; pages kept out of search have none.
+    const md = document.head.querySelector('link[rel="alternate"][type="text/markdown"]');
+    if (md && page.unlisted) md.remove();
+    else if (md) md.setAttribute('href', abs(markdownPath(pathname)));
   }
   // Structured data describes the URL it was built for; drop it when the visitor moves on.
   if (document.documentElement.dataset.path !== pathname) {
@@ -198,6 +207,8 @@ export function headTags(pathname, { lists = {}, notFound = false } = {}) {
     `<meta name="robots" content="${robotsFor(page)}" />`,
   ];
   if (page) tags.push(`<link rel="canonical" href="${abs(pathname)}" />`);
+  // The same page as Markdown (scripts/prerender.mjs writes it), for AI assistants and other agents.
+  if (page && !page.unlisted) tags.push(`<link rel="alternate" type="text/markdown" href="${abs(markdownPath(pathname))}" />`);
   const img = (page && page.image) || SITE.image;
   tags.push(
     `<meta property="og:type" content="website" />`,
@@ -283,6 +294,8 @@ export function structuredData(pathname, lists = {}) {
     slogan: SITE.slogan,
     email: SITE.email,
     telephone: SITE.phones[0],
+    address: { '@type': 'PostalAddress', addressLocality: SITE.address.locality, addressRegion: SITE.address.region, addressCountry: SITE.address.country },
+    sameAs: [SITE.whatsapp],
     contactPoint: SITE.phones.map((telephone) => ({ '@type': 'ContactPoint', contactType: 'customer service', telephone, email: SITE.email })),
     founder: { '@id': FOUNDER_ID },
     knowsAbout: ['Website development', 'Custom software development', 'Mobile app development', 'AI development', 'Business automation', 'Billing software', 'School ERP', 'Digital marketing', 'UI/UX design'],

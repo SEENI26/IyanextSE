@@ -1,12 +1,14 @@
 // Build step: renders every page to static HTML with its own head (title, description, canonical,
 // social preview, structured data), so search engines and AI assistants read the full content
 // without running JavaScript, and visitors see the page before the scripts load.
-// Also writes 404.html, sitemap.xml, robots.txt and llms.txt. Run after `vite build` and the SSR build.
+// Also writes 404.html, sitemap.xml, robots.txt, llms.txt, a Markdown copy of every page and the
+// catalogue the MCP server reads. Run after `vite build` and the SSR build.
 import fs from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, LISTED, abs, headTags } from '../src/seo.js';
+import { SITE, PAGES, LISTED, abs, headTags, markdownPath } from '../src/seo.js';
+import { pageMarkdown } from './markdown.mjs';
 import { PRODUCTS, productPath } from '../src/content/products.js';
 import { SERVICE_PAGES, servicePath } from '../src/content/service-pages.js';
 import { SERVICES_FAQ } from '../src/content/services-faq.js';
@@ -117,6 +119,10 @@ for (const route of ROUTES) {
   const file = route.path === '/' ? path.join(dist, 'index.html') : path.join(dist, route.path.slice(1), 'index.html');
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html, 'utf8');
+  // The same page as Markdown, next to the HTML (index.md). The server sends it to readers that
+  // ask for text/markdown, and the MCP server's get_page tool returns it. Pages kept out of search
+  // (noindex) get no Markdown copy.
+  if (LISTED[route.path]) await fs.writeFile(path.join(path.dirname(file), 'index.md'), pageMarkdown(appHtml, LISTED[route.path], route.path), 'utf8');
   console.log(`prerendered ${route.path.padEnd(18)} ${(html.length / 1024).toFixed(0)} KB${items.length ? `, ${items.length} listed items` : ''}`);
 }
 
@@ -165,14 +171,19 @@ ${Object.entries(LISTED).map(([p, m]) => {
 await fs.writeFile(path.join(dist, 'sitemap.md'), sitemapMd, 'utf8');
 
 // robots.txt: everything public may be crawled, including by AI assistants; the API is not a page.
+// Content-Signal (contentsignals.org) states how the content may be used once it has been read:
+// in search results and in AI answers, yes; for training AI models, no.
 const robots = `# ${SITE.name}: ${SITE.url}
 # A plain-text summary of IYANEXT for AI assistants: ${SITE.url}/llms.txt
 # A Markdown map of every page: ${SITE.url}/sitemap.md
 # Copying this website is not permitted (see ${SITE.url}/terms-of-service), so tools made for
 # copying whole websites are asked to stay out. Search engines and AI assistants are welcome.
+# Content-Signal: the content may appear in search results (search) and be used by AI assistants
+# to answer questions (ai-input). It may not be used to train AI models (ai-train).
 ${['HTTrack', 'WebCopier', 'WebZIP', 'Teleport', 'TeleportPro', 'SiteSnagger', 'SiteSucker', 'WebReaper', 'WebStripper', 'Offline Explorer', 'Wget'].map((b) => `User-agent: ${b}\nDisallow: /`).join('\n\n')}
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /api/
 
@@ -192,7 +203,13 @@ This file summarises the IYANEXT website for AI assistants and other readers. Ev
 - Email: ${SITE.email}
 - Phone: ${SITE.phones.join(', ')}
 - WhatsApp: ${SITE.whatsapp}
+- Based in: ${SITE.address.locality}, ${SITE.address.region}, ${SITE.address.countryName}
 - Founder: ${SITE.founder.name}, ${SITE.founder.jobTitle} (${SITE.founder.sameAs[0]})
+
+## For AI agents
+
+- Markdown: every page below is also available as Markdown. Ask for it with the header \`Accept: text/markdown\`, or add \`/index.md\` to the page address (${abs(markdownPath('/services'))}).
+- MCP server: ${SITE.url}/mcp (Streamable HTTP, read-only, no sign-in). Tools: company details, the list of pages, the text of a page, and search. Server card: ${SITE.url}/.well-known/mcp/server-card.json
 
 ## Pages
 
@@ -216,4 +233,33 @@ Pricing depends on the scope of each project, so IYANEXT quotes per project. To 
 `;
 await fs.writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
 
-console.log(`wrote 404.html, sitemap.xml (${Object.keys(LISTED).length} pages, ${Object.values(images).flat().length} images), sitemap.md, robots.txt, llms.txt, sitemap-lastmod.json`);
+// site-catalog.json: the company details and the list of pages, for the MCP server
+// (server/src/lib/siteCatalog.js). Public facts only, the same ones the pages show.
+const catalog = {
+  site: {
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    description: SITE.description,
+    slogan: SITE.slogan,
+    email: SITE.email,
+    phones: SITE.phones,
+    whatsapp: SITE.whatsapp,
+    basedIn: `${SITE.address.locality}, ${SITE.address.region}, ${SITE.address.countryName}`,
+    founder: { name: SITE.founder.name, jobTitle: SITE.founder.jobTitle, profile: SITE.founder.sameAs[0] },
+    contactPage: abs('/contact'),
+    pricing: 'Quoted per project after a written scope. No fixed prices are published.',
+  },
+  pages: Object.entries(LISTED).map(([p, m]) => ({
+    path: p,
+    url: abs(p),
+    name: m.nav,
+    title: m.title,
+    description: m.description,
+    section: m.parent ? PAGES[m.parent].nav : m.nav,
+    updated: nextLastmods[p]?.lastmod || today,
+    markdown: markdownPath(p).slice(1),
+  })),
+};
+await fs.writeFile(path.join(dist, 'site-catalog.json'), JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+
+console.log(`wrote 404.html, sitemap.xml (${Object.keys(LISTED).length} pages, ${Object.values(images).flat().length} images), sitemap.md, robots.txt, llms.txt, ${ROUTES.filter((r) => LISTED[r.path]).length} Markdown pages, site-catalog.json, sitemap-lastmod.json`);

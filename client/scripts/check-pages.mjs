@@ -1,6 +1,7 @@
 // Checks the built site (run after `npm run build`): for every page, the raw HTML (no JavaScript)
 // has its own title, description, canonical, robots, social tags, exactly one H1, its main text,
-// valid JSON-LD, and alt text on every image. Also checks sitemap.xml, robots.txt and llms.txt,
+// valid JSON-LD, a Markdown copy, and alt text on every image. Also checks sitemap.xml, robots.txt
+// (with its Content-Signal line), llms.txt and the MCP server's catalogue,
 // that product schema has no prices, ratings or reviews, and that draft articles were not built.
 // Exit code 1 on any failure.
 import fs from 'node:fs';
@@ -60,6 +61,21 @@ for (const [p, page] of Object.entries(PAGES)) {
   try { graph = JSON.parse(ld[0][1])['@graph']; } catch (err) { ok(false, `${p}: JSON-LD does not parse: ${err.message}`); }
   const types = graph.map((g) => g['@type']);
   ok(types.includes('Organization'), `${p}: no Organization in JSON-LD`);
+  const org = graph.find((g) => g['@type'] === 'Organization') || {};
+  ok(org.telephone && org.address?.addressLocality && org.address?.addressCountry && org.sameAs?.length, `${p}: Organization lacks telephone, address or sameAs`);
+
+  // Markdown copy for agents: listed pages have one, with the page's H1 and a link back to it.
+  const mdFile = f.replace(/index\.html$/, 'index.md');
+  if (page.unlisted) ok(!fs.existsSync(mdFile), `${p}: a page kept out of search has a Markdown copy`);
+  else {
+    ok(fs.existsSync(mdFile), `${p}: Markdown copy was not built`);
+    const md = fs.existsSync(mdFile) ? fs.readFileSync(mdFile, 'utf8') : '';
+    ok(md.startsWith('---\ntitle: ') && md.includes(`\nurl: ${abs(p)}\n`), `${p}: Markdown copy has no title or url`);
+    ok((md.match(/^# /gm) || []).length === 1, `${p}: Markdown copy should have exactly one "# " heading`);
+    ok(md.length > 600 && md.length < html.length / 3, `${p}: Markdown copy is ${md.length} characters (HTML ${html.length})`);
+    ok(!/<(div|span|svg|script)\b/.test(md), `${p}: Markdown copy still has HTML in it`);
+    ok(head.includes(`<link rel="alternate" type="text/markdown" href="${abs(p === '/' ? '/index.md' : p + '/index.md')}" />`), `${p}: no link to the Markdown copy in the head`);
+  }
   walk(graph, (n) => ['offers', 'aggregateRating', 'review', 'price'].forEach((k) => ok(!(k in n), `${p}: JSON-LD has "${k}"`)));
   if (p !== '/') {
     const crumbs = graph.find((g) => g['@type'] === 'BreadcrumbList');
@@ -90,8 +106,12 @@ for (const p of Object.keys(LISTED)) ok(sitemap.includes(`<loc>${abs(p)}</loc>`)
 for (const [p, page] of Object.entries(PAGES)) if (page.unlisted) ok(!sitemap.includes(`<loc>${abs(p)}</loc>`), `sitemap.xml: unlisted ${p} is listed`);
 ok(sitemap.includes('/images/gleedesks/gleedesks-dashboard.jpg'), 'sitemap.xml: GleeDesks screenshots not listed as images');
 const robotsTxt = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
-ok(/User-agent: \*\nAllow: \/\n/.test(robotsTxt) && robotsTxt.includes('Sitemap: https://iyanext.com/sitemap.xml'), 'robots.txt does not allow crawling');
+ok(/User-agent: \*\nContent-Signal: [^\n]+\nAllow: \/\n/.test(robotsTxt) && robotsTxt.includes('Sitemap: https://iyanext.com/sitemap.xml'), 'robots.txt does not allow crawling');
+ok(/^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m.test(robotsTxt), 'robots.txt: Content-Signal line missing or changed');
 const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+ok(llms.includes('https://iyanext.com/mcp') && llms.includes('Accept: text/markdown'), 'llms.txt: the notes for AI agents are missing');
+const catalog = JSON.parse(fs.readFileSync(path.join(dist, 'site-catalog.json'), 'utf8'));
+ok(catalog.pages.length === Object.keys(LISTED).length && catalog.pages.every((pg) => fs.existsSync(path.join(dist, pg.markdown))), 'site-catalog.json: pages do not match the listed pages');
 for (const pr of PRODUCTS) ok(llms.includes(abs(productPath(pr))), `llms.txt: ${pr.slug} missing`);
 const sitemapPage = fs.readFileSync(fileFor('/sitemap'), 'utf8');
 for (const pr of PRODUCTS) ok(sitemapPage.includes(`href="${productPath(pr)}"`), `/sitemap page: ${pr.slug} missing`);

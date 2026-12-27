@@ -174,6 +174,31 @@ and silently drops submissions that fill the hidden `website` field. Enquiries
 are appended to `server/data/enquiries.jsonl`; when `SMTP_*`, `MAIL_FROM` and
 `MAIL_TO` are set, each one is also emailed with the sender as reply-to.
 
+## For AI agents
+
+The site tells AI assistants and other agents what it is and lets them read it cheaply.
+Everything below is built from the same content as the pages, so it cannot drift from them.
+
+| What | Where | Made by |
+|---|---|---|
+| Use of content (`Content-Signal: search=yes, ai-input=yes, ai-train=no`) | `/robots.txt` | `client/scripts/prerender.mjs` |
+| Plain-text summary of the site | `/llms.txt` | `client/scripts/prerender.mjs` |
+| Markdown copy of every listed page | `<page>/index.md`, or the page itself with `Accept: text/markdown` | `client/scripts/markdown.mjs`, served by `server/src/app.js` |
+| `Link` header to the Markdown copy and `llms.txt` | every page | `server/src/app.js` |
+| Organization address and `sameAs` in the structured data | every page | `client/src/seo.js` (`SITE`) |
+| WebMCP tools for agents in the visitor's browser | registered on page load | `client/src/lib/webmcp.js` |
+| MCP server (read-only, no sign-in) | `POST /mcp` | `server/src/routes/mcp.js` |
+| MCP Server Card | `/.well-known/mcp/server-card.json`, `/mcp/server-card`, `/.well-known/ai-catalog.json` | `server/src/routes/mcp.js` |
+
+The MCP server and the WebMCP tools answer questions about the company, list the pages, return a
+page as Markdown and (MCP server only) search the site. They read `site-catalog.json` and the
+Markdown copies that the client build writes into `client/dist`. The one tool that changes
+anything is the in-browser `send_enquiry`: it posts to `/api/contact` like the contact form, and
+only when the agent passes `consent: true`. `/mcp` is limited to 120 requests a minute per IP.
+
+`npm run check --prefix client` (after a build) also checks the Markdown copies, the
+`Content-Signal` line and the catalogue.
+
 ## Deploying
 
 Any host that runs Node works (a VPS, or a managed Node.js app). Run

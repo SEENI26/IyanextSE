@@ -7,6 +7,7 @@ import { config } from './config.js';
 import contactRouter from './routes/contact.js';
 import chatRouter from './routes/chat.js';
 import eventsRouter from './routes/events.js';
+import mcpRouter from './routes/mcp.js';
 import { trafficGuard } from './lib/traffic.js';
 
 export function createApp() {
@@ -60,6 +61,9 @@ export function createApp() {
   app.use('/api/events', eventsRouter);
   app.use('/api', (req, res) => res.status(404).json({ ok: false, message: 'Not found.' }));
 
+  // ----- MCP server for AI agents (read-only) and its server card -----
+  app.use(mcpRouter);
+
   // ----- built client -----
   const indexHtml = path.join(config.clientDist, 'index.html');
   if (fs.existsSync(indexHtml)) {
@@ -76,17 +80,38 @@ export function createApp() {
     });
     // Pages that have moved for good.
     app.get('/products/boutique-management-software', (req, res) => res.redirect(301, '/services/boutique-website-design'));
-    app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h' }));
+    // A page's Markdown copy (<path>/index.md) names the page itself as the canonical address, so
+    // search engines do not list the copy as a second page.
+    const canonicalOfMarkdown = (res, file) => {
+      if (!file.endsWith(`${path.sep}index.md`)) return;
+      const page = path.relative(config.clientDist, path.dirname(file)).split(path.sep).join('/');
+      res.set('Link', `<https://iyanext.com/${page}>; rel="canonical"`);
+    };
+    app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h', setHeaders: canonicalOfMarkdown }));
     // Each page was prerendered to <path>/index.html at build time (client/scripts/prerender.mjs).
     // Anything else is a real 404, so stray URLs are not indexed as copies of the home page.
+    // Each page was also written as Markdown (<path>/index.md). A reader that asks for it with
+    // `Accept: text/markdown` (AI assistants and other agents) gets that copy; browsers get HTML.
     const notFound = path.join(config.clientDist, '404.html');
     app.use((req, res, next) => {
       if (req.method !== 'GET' && req.method !== 'HEAD') return next();
       res.set('Cache-Control', 'no-cache');
-      const rel = req.path === '/' ? 'index.html' : path.join(req.path.slice(1), 'index.html');
-      const file = path.join(config.clientDist, rel);
-      if (!rel.includes('..') && file.startsWith(config.clientDist) && fs.existsSync(file)) return res.sendFile(file);
-      return res.status(404).sendFile(fs.existsSync(notFound) ? notFound : indexHtml);
+      res.vary('Accept');
+      const dir = req.path === '/' ? '' : req.path.slice(1);
+      const file = path.join(config.clientDist, dir, 'index.html');
+      if (dir.includes('..') || !file.startsWith(config.clientDist) || !fs.existsSync(file)) {
+        return res.status(404).sendFile(fs.existsSync(notFound) ? notFound : indexHtml);
+      }
+      const markdown = path.join(config.clientDist, dir, 'index.md');
+      if (!fs.existsSync(markdown)) return res.sendFile(file);
+      const markdownUrl = `${req.path === '/' ? '' : req.path}/index.md`;
+      if (req.accepts(['text/html', 'text/markdown']) === 'text/markdown') {
+        res.set('Link', `<https://iyanext.com${req.path}>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"`);
+        return res.type('text/markdown').sendFile(markdown);
+      }
+      // Tells agents where the Markdown copy and the plain-text summary of the site are.
+      res.set('Link', `<${markdownUrl}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"`);
+      return res.sendFile(file);
     });
   } else {
     app.get('/', (req, res) => res.type('text').send('API is running. Build the client (npm run build) to serve the site from here.'));
