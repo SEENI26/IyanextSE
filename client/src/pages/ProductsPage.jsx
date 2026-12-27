@@ -3,7 +3,6 @@ import React from 'react';
 import ProductShowcase from '../components/products/ProductShowcase.jsx';
 import AtAGlance from '../components/seo/AtAGlance.jsx';
 import { PRODUCT_BY_KEY, productPath } from '../content/products.js';
-import ScreenCarousel from '../components/products/ScreenCarousel.jsx';
 import '../styles/pages/products.css';
 
 // What the showcase adds to each product: category, industry, an icon per feature,
@@ -21,10 +20,6 @@ const SHOW = {
     shot: { src: '/images/billing/billing-screen.jpg', aspect: 1600 / 914, bg: '#F0F0F0' },
   },
   on: { cat: 'Billing software', industry: 'Retail', icons: ['cloud'], caseKey: 'bill' },
-  bout: {
-    cat: 'Management software', industry: 'Fashion boutiques', icons: ['receipt', 'bag', 'globe', 'undo'],
-    shot: { src: '/images/boutique/boutique-pos.jpg', aspect: 1600 / 1000, bg: '#F6F4F3' },
-  },
   rest: { cat: 'Ordering system', industry: 'Restaurants', icons: ['utensils', 'globe', 'bell'] },
   hotel: {
     cat: 'Hotel Management Software', industry: 'Hospitality', deploy: 'Online', who: null,
@@ -47,9 +42,8 @@ class ProductsPage extends React.Component {
   glee: { name: 'GleeDesks', tag: '01 · School ERP', acc: '#62D9F5', glow: 'rgba(98,217,245,0.55)', w: '470px', sum: 'A school ERP that keeps admissions, fees, attendance and parent updates together in one system.', f: ['Admissions and student records', 'Fee collection', 'Daily attendance', 'Report cards and parent updates'], platform: 'Apps for administrators, teachers, parents and drivers', who: 'Private schools', works: '[ONLINE / OFFLINE]' },
   off: { name: 'Offline Billing Software', tag: '02 · Windows desktop', acc: '#003B82', glow: 'rgba(0,59,130,0.35)', w: '470px', sum: 'Billing software installed on a Windows desktop, so it keeps working even when the internet does not.', f: ['GST-ready invoices', 'Barcode scanning at the counter', 'Stock tracking', 'Works without an internet connection'], platform: 'Windows desktop', who: 'Shops that bill at the counter', works: 'Offline' },
   on: { name: 'Online Billing Software', tag: '03 · Cloud', acc: '#1677E8', glow: 'rgba(22,119,232,0.42)', w: '470px', sum: 'Billing software that runs in the cloud. You simply open it online.', f: ['Runs in the cloud and opens online'], platform: 'Cloud', who: 'Shops that bill at the counter', works: 'Online' },
-  bout: { name: 'Boutique Management Software', tag: '04 · Boutiques', acc: '#4B5FD9', glow: 'rgba(75,95,217,0.4)', w: '430px', sum: 'GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges.', f: ['Point of sale with GST invoices', 'Products with photos, price and stock', 'Public catalogue with WhatsApp enquiries', 'Returns and exchanges'], platform: '[PLATFORM]', who: 'Boutiques', works: '[ONLINE / OFFLINE]' },
-  rest: { name: 'Restaurant Ordering System', tag: '05 · Restaurants', acc: '#0E8FA8', glow: 'rgba(14,143,168,0.4)', w: '200px', sum: 'Takes table and online orders on one screen and sends each one straight to the kitchen.', f: ['Table orders', 'Online orders on the same screen', 'Orders sent straight to the kitchen board'], platform: '[PLATFORM]', who: 'Restaurants', works: '[ONLINE / OFFLINE]' },
-  hotel: { name: 'Hotel Management System', tag: '06 · Hotels', acc: '#2F6FD0', glow: 'rgba(47,111,208,0.4)', w: '470px', sum: 'Run the hotel from one platform, from room reservations and guest check-ins to billing, housekeeping and the day-to-day of the business.', f: ['Room reservations', 'Guest check-ins', 'Billing', 'Housekeeping'], platform: 'Web Application', who: 'Hotels', works: '[ONLINE / OFFLINE]' }
+  rest: { name: 'Restaurant Ordering System', tag: '04 · Restaurants', acc: '#0E8FA8', glow: 'rgba(14,143,168,0.4)', w: '200px', sum: 'Takes table and online orders on one screen and sends each one straight to the kitchen.', f: ['Table orders', 'Online orders on the same screen', 'Orders sent straight to the kitchen board'], platform: '[PLATFORM]', who: 'Restaurants', works: '[ONLINE / OFFLINE]' },
+  hotel: { name: 'Hotel Management System', tag: '05 · Hotels', acc: '#2F6FD0', glow: 'rgba(47,111,208,0.4)', w: '470px', sum: 'Run the hotel from one platform, from room reservations and guest check-ins to billing, housekeeping and the day-to-day of the business.', f: ['Room reservations', 'Guest check-ins', 'Billing', 'Housekeeping'], platform: 'Web Application', who: 'Hotels', works: '[ONLINE / OFFLINE]' }
   };
   const keys = Object.keys(P);
   const pick = (k) => () => {
@@ -83,7 +77,7 @@ class ProductsPage extends React.Component {
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our products</p>
                 <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 7vw, 104px)", lineHeight: "0.94", letterSpacing: "-0.03em", color: "#003B82" }}>Software we build and run ourselves.</h1>
               </div>
-              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>Six products, built for schools, shops, boutiques, restaurants and hotels. Pick one to see what it does and who it's for.</p>
+              <p style={{ flex: "1 1 320px", margin: "0", fontSize: "20px", lineHeight: "1.6", color: "#3D5273" }}>Five products, built for schools, shops, restaurants and hotels. Pick one to see what it does and who it's for.</p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
               {(v.tags || []).map((t, $index) => (
@@ -132,14 +126,6 @@ class ProductsPage extends React.Component {
                           </div>
                           {' '}
                           <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "16 / 10", background: "#F4F8FF", display: "flex", alignItems: "center", justifyContent: "center", color: "#3D5273", fontSize: "15px" }}>Online Billing screenshot</div>
-                        </div>
-                      </>
-                    ) : null}
-                    {' '}
-                    {v.is?.bout ? (
-                      <>
-                        <div style={{ boxSizing: "border-box", border: "16px solid #0B2545", borderRadius: "30px", background: "#FFFFFF", boxShadow: "0 40px 80px rgba(0,59,130,0.25)" }}>
-                          <div data-picture-slot="contain" style={{ width: "100%", aspectRatio: "4 / 3", background: "#F6F4F3", overflow: "hidden" }}><img src="/images/boutique/boutique-pos.jpg" alt="The Boutique Management Software point of sale, with product photos and a bill showing GST" width="1600" height="1000" loading="lazy" style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} /></div>
                         </div>
                       </>
                     ) : null}
@@ -216,11 +202,6 @@ class ProductsPage extends React.Component {
                 </div>
               </>
             ) : null}
-            {v.is?.bout ? (
-              <>
-                <ScreenCarousel shots={PRODUCT_BY_KEY.bout.shots} label="Boutique Management Software screens" />
-              </>
-            ) : null}
             {v.is?.rest ? (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "24px" }}>
@@ -235,7 +216,7 @@ class ProductsPage extends React.Component {
         </section>
         )}
         {' '}
-        <AtAGlance id="all-products" eyebrow="Products" title="All six products at a glance." items={v.glance} />
+        <AtAGlance id="all-products" eyebrow="Products" title="All five products at a glance." items={v.glance} />
         {' '}
         <section style={{ background: "#012552", color: "#FFFFFF" }}>
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>

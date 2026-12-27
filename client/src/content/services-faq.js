@@ -28,7 +28,7 @@ export const SERVICES_FAQ = [
   },
   {
     q: 'Can you build software for my type of business?',
-    a: 'Very likely, yes. We build software around how each business actually works. We already have products for schools, shops, boutiques, restaurants and hotels, and for other kinds of business we build custom software with the requirements mapped to your real workflow.',
+    a: 'Very likely, yes. We build software around how each business actually works. We already have products for schools, shops, restaurants and hotels, and for other kinds of business we build custom software with the requirements mapped to your real workflow.',
     link: { to: '/solutions#all-industries', label: 'See the industries we work with' },
   },
   {

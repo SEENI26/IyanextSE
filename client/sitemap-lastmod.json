@@ -1,19 +1,19 @@
 {
   "/": {
-    "hash": "5f68fd5b8cef232f",
-    "lastmod": "2026-12-26"
+    "hash": "370943aecd0cfff4",
+    "lastmod": "2026-12-27"
   },
   "/services": {
-    "hash": "da963405b6093f96",
-    "lastmod": "2026-12-26"
+    "hash": "5b8ccf781a471cc0",
+    "lastmod": "2026-12-27"
   },
   "/solutions": {
-    "hash": "fd9ab2e8ccc11ce1",
-    "lastmod": "2026-12-26"
+    "hash": "4f167390dcf7fe33",
+    "lastmod": "2026-12-27"
   },
   "/products": {
-    "hash": "48651bed28c0cf8f",
-    "lastmod": "2026-12-26"
+    "hash": "ea4f112affb447ac",
+    "lastmod": "2026-12-27"
   },
   "/portfolio": {
     "hash": "9f974b1cf57aae17",
@@ -36,52 +36,52 @@
     "lastmod": "2026-12-23"
   },
   "/sitemap": {
-    "hash": "267bd2edbbae6d37",
-    "lastmod": "2026-12-25"
+    "hash": "b13b852651296483",
+    "lastmod": "2026-12-27"
   },
   "/insights": {
     "hash": "e43c7252b28478ed",
     "lastmod": "2026-12-23"
   },
   "/products/school-erp": {
-    "hash": "dfbc51a69f920013",
-    "lastmod": "2026-12-25"
+    "hash": "423c5dfece4fd2ac",
+    "lastmod": "2026-12-27"
   },
   "/products/offline-billing-software": {
-    "hash": "f14945eb754d78fe",
-    "lastmod": "2026-12-25"
+    "hash": "e8b280e6151ddb7d",
+    "lastmod": "2026-12-27"
   },
   "/products/online-billing-software": {
-    "hash": "c2fd0599cc69f6f3",
-    "lastmod": "2026-12-25"
-  },
-  "/products/boutique-management-software": {
-    "hash": "8b18935873556fbf",
-    "lastmod": "2026-12-25"
+    "hash": "5ccdaadd0cedaa50",
+    "lastmod": "2026-12-27"
   },
   "/products/restaurant-ordering-system": {
-    "hash": "24c96d1c98a2bb3a",
-    "lastmod": "2026-12-25"
+    "hash": "b01f503c2879f125",
+    "lastmod": "2026-12-27"
   },
   "/products/hotel-management-system": {
-    "hash": "84b96680e0cc79ff",
-    "lastmod": "2026-12-25"
+    "hash": "35cc32848349e248",
+    "lastmod": "2026-12-27"
   },
   "/services/website-development": {
-    "hash": "38f7241b18375f49",
-    "lastmod": "2026-12-25"
+    "hash": "39062301edf67a3f",
+    "lastmod": "2026-12-27"
   },
   "/services/custom-software-development": {
-    "hash": "6a447c857203f2a2",
-    "lastmod": "2026-12-25"
+    "hash": "72bcbedaa5378881",
+    "lastmod": "2026-12-27"
   },
   "/services/ai-development": {
-    "hash": "ffc2c327cd17f1df",
-    "lastmod": "2026-12-26"
+    "hash": "bc93a66b2d6ccf06",
+    "lastmod": "2026-12-27"
   },
   "/services/mobile-app-development": {
-    "hash": "0ce74c3e33564964",
-    "lastmod": "2026-12-25"
+    "hash": "d13d82d654b7dba9",
+    "lastmod": "2026-12-27"
+  },
+  "/services/boutique-website-design": {
+    "hash": "e49f20fef7bdc0cf",
+    "lastmod": "2026-12-27"
   },
   "/portfolio/gleedesks": {
     "hash": "03e9cc6200d937be",

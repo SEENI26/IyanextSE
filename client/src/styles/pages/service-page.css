@@ -29,3 +29,15 @@
 .sv .pd-sent .pl-btn,.sv .pd-submit .pl-btn{cursor:pointer;font-family:inherit}
 .sv .pd-facts{align-self:start}
 @media (min-width:900px){.sv-ex{grid-template-columns:repeat(2,1fr)}}
+/* One finished site: text beside two desktop screenshots, with the phone version over the corner */
+.sv .pd-in.sv-show{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.sv-show-text{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.sv-show-text>p{margin:0;font-size:17px;line-height:1.65;color:#3D5273}
+.sv-show-text>.pd-eyebrow{font-size:13px;color:#0F5FC2}
+.sv-show-points{margin:0 0 6px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.sv-show-points li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.55;color:#22395C}
+.sv-show-points svg{flex:none;margin-top:3px;color:#0F5FC2}
+.sv-show-shots{position:relative;display:flex;flex-direction:column;gap:20px;padding-bottom:36px}
+.sv-show-shots img{display:block;width:100%;height:auto;box-sizing:border-box;border:1px solid #C9DBF3;border-radius:10px;box-shadow:0 24px 48px -28px rgba(1,37,82,.5)}
+.sv-show-shots .sv-show-phone{position:absolute;right:-12px;bottom:0;width:24%;border:4px solid #FFFFFF;border-radius:18px;box-shadow:0 24px 48px -16px rgba(1,37,82,.6)}
+@media (max-width:899px){.sv .pd-in.sv-show{grid-template-columns:minmax(0,1fr)}.sv-show-shots .sv-show-phone{right:8px;width:28%}}

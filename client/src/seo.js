@@ -49,7 +49,7 @@ export const PAGES = {
   },
   '/products': {
     title: 'School ERP, Billing & Hotel Software | IYANEXT',
-    description: 'Six products we build and run ourselves: GleeDesks School ERP, offline and online billing software, boutique management, restaurant ordering and hotel management.',
+    description: 'Five products we build and run ourselves: GleeDesks School ERP, offline and online billing software, restaurant ordering and hotel management.',
     type: 'WebPage',
     nav: 'Products',
   },
@@ -87,6 +87,7 @@ export const PAGES = {
     nav: sv.name,
     parent: '/services',
     service: sv.slug,
+    image: sv.showcase ? { url: sv.showcase.shots[0].src, width: sv.showcase.shots[0].width, height: sv.showcase.shots[0].height, alt: sv.showcase.shots[0].alt } : null,
   }])),
   // Case studies. One that still lacks a problem or a result (see content/case-studies.js) stays
   // noindex and out of the sitemap until the owner supplies those facts.

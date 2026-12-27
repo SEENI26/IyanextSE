@@ -13,13 +13,12 @@ const file = path.join(config.dataDir, 'events.jsonl');
 // Product slugs, as in client/src/content/products.js, and the names the forms send.
 export const PRODUCT_SLUGS = [
   'school-erp', 'offline-billing-software', 'online-billing-software',
-  'boutique-management-software', 'restaurant-ordering-system', 'hotel-management-system',
+  'restaurant-ordering-system', 'hotel-management-system',
 ];
 const PRODUCT_BY_SERVICE = {
   'GleeDesks School ERP': 'school-erp',
   'Offline Billing Software': 'offline-billing-software',
   'Online Billing Software': 'online-billing-software',
-  'Boutique Management Software': 'boutique-management-software',
   'Restaurant Ordering System': 'restaurant-ordering-system',
   'Hotel Management System': 'hotel-management-system',
 };

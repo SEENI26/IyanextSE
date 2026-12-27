@@ -386,15 +386,6 @@ class Nav extends React.Component {
                       <span style={{ fontSize: "14px", color: "#3D5273" }}>Cloud</span>
                     </span>
                   </Link>
-                  <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/boutique-management-software">
-                    <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
-                      <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#4B5FD9" }} />
-                    </span>
-                    <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "16px", fontWeight: "600", color: "#003B82" }}>Boutique Management Software</span>
-                      <span style={{ fontSize: "14px", color: "#3D5273" }}>For boutiques</span>
-                    </span>
-                  </Link>
                   <Link onMouseEnter={v.rowIn} onMouseLeave={v.rowOut} style={{ display: "flex", alignItems: "center", gap: "12px", minHeight: "64px", padding: "8px 10px", borderRadius: "12px", textDecoration: "none", transition: "background 0.2s" }} to="/products/restaurant-ordering-system">
                     <span aria-hidden="true" style={{ flex: "none", display: "inline-flex", alignItems: "center", justifyContent: "center", width: "44px", height: "44px", borderRadius: "10px", background: "#EAF3FF" }}>
                       <span style={{ width: "6px", height: "22px", borderRadius: "3px", background: "#0E8FA8" }} />

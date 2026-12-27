@@ -6,6 +6,7 @@ import '../styles/pages/contact.css';
 
 const SERVICES = [
   'Website Development',
+  'Boutique Website Design',
   'Custom Software Development',
   'Mobile App Development',
   'AI Development',
@@ -20,7 +21,6 @@ const SERVICES = [
   'GleeDesks School ERP',
   'Offline Billing Software',
   'Online Billing Software',
-  'Boutique Management Software',
   'Restaurant Ordering System',
   'Hotel Management System',
   'A product demo',

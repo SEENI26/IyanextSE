@@ -24,7 +24,7 @@ class SolutionsPage extends React.Component {
   const D = {
   edu: { name: 'Education', acc: '#62D9F5', h: 'One system from admission to report card.', start: 'Fees in one register, attendance in another, and parents asking for updates on WhatsApp.', place: 'One school system for admissions, fees, attendance and report cards, with parent updates built in.', prod: 'GleeDesks School ERP', href: '/products/school-erp' },
   retail: { name: 'Retail', acc: '#1677E8', h: 'Every sale and stock count in view.', start: 'Bills written by hand and stock counted from memory.', place: 'Billing at the counter on a Windows desktop that works offline, or cloud billing you simply open online.', prod: 'Offline Billing · Online Billing', href: '/products/offline-billing-software' },
-  fashion: { name: 'Fashion boutiques', acc: '#7FA8E0', h: 'Every piece, bill and return on record.', start: 'Bills, stock, customer details and returns kept in separate books.', place: 'GST billing at the counter, stock for every piece, a public catalogue with WhatsApp enquiries, and returns and exchanges on record.', prod: 'Boutique Management Software', href: '/products/boutique-management-software' },
+  fashion: { name: 'Fashion boutiques', acc: '#7FA8E0', h: 'A website made for your collection.', start: 'New pieces go up on Instagram, and customers message one by one to ask the price and size.', place: 'A custom boutique website with a page for every category, filters for size and fabric, and WhatsApp enquiries or online orders. We also build the software, apps and marketing around it.', prod: 'Boutique Websites · Custom Software', href: '/services/boutique-website-design', link: 'See boutique website design' },
   food: { name: 'Restaurants', acc: '#0F5FC2', h: 'Orders that reach the kitchen in one tap.', start: 'Orders called across the floor, and online orders arriving on a separate tablet.', place: 'Table and online ordering on one screen, with each order sent straight to the kitchen board.', prod: 'Restaurant Ordering System', href: '/products/restaurant-ordering-system' },
   stay: { name: 'Hotels', acc: '#003B82', h: 'Reservations, check-ins and billing in one place.', start: 'Bookings, guest check-ins, bills and housekeeping each tracked in a different place.', place: 'One online platform for room reservations, guest check-ins, billing and housekeeping, covering the daily running of the hotel.', prod: 'Hotel Management System', href: '/products/hotel-management-system' },
   corp: { name: 'Growing enterprises', acc: '#012552', h: 'Software that grows with the business.', start: 'Teams held together by spreadsheets, email and tools that do not talk to each other, and a lot of patience.', place: 'Custom software built around your workflow, with automation and AI added where they save real hours.', prod: 'Custom Software · Automation · AI', href: '/services' }
@@ -44,7 +44,7 @@ class SolutionsPage extends React.Component {
   });
   const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   return {
-  glance: Object.values(D).map((c) => ({ title: c.name, tagline: c.h, starts: c.start, place: c.place, builtOn: c.prod.split(' · ') })),
+  glance: Object.values(D).map((c) => ({ title: c.name, tagline: c.h, starts: c.start, place: c.place, builtOn: c.prod.split(' · '), href: c.link ? c.href : '', link: c.link })),
   c: c,
   is: is,
   cur: D[ind],

@@ -212,7 +212,7 @@ export default function ProductDetailPage() {
             ) : null}
             <li className="pd-panel">
               <span className="pd-kind">All products</span>
-              <Link to="/products#all-products">Compare all six products →</Link>
+              <Link to="/products#all-products">Compare all five products →</Link>
             </li>
           </ul>
           <nav className="pd-others" aria-label="Other products">

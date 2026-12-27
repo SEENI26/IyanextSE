@@ -1,6 +1,7 @@
 // One entry per service page (/services/<slug>). Facts only: every sentence restates something the
 // Services page, its FAQ, the Terms of Service, the Portfolio or the Products pages already say.
 // No prices, no timelines, no client results, no ratings. Anything not confirmed stays out.
+// `showcase` (optional) shows one finished site with screenshots and a link to it.
 // `example: true` marks work that is an illustration, not a client project.
 
 const COST = {
@@ -72,7 +73,7 @@ export const SERVICE_PAGES = [
     intro: 'We build systems around the way your business actually works, not the other way round. We map the requirements to your real workflow, then build a web-based system with role-based access and reports your managers can read at a glance.',
     serviceType: 'Custom software development',
     who: 'Businesses that have outgrown spreadsheets and off-the-shelf tools.',
-    whoMore: 'If you run a school, shop, boutique, restaurant or hotel, we already have a ready-made product for you. Look at the products first, and talk to us about custom software when your business works differently.',
+    whoMore: 'If you run a school, shop, restaurant or hotel, we already have a ready-made product for you. Look at the products first, and talk to us about custom software when your business works differently.',
     included: [
       { title: 'Requirements mapped to your real workflow', text: 'We start from how your people work today, and the system follows that.' },
       { title: 'Web-based systems with role-based access', text: 'Each person sees and does what their role needs.' },
@@ -82,10 +83,10 @@ export const SERVICE_PAGES = [
     related: [
       { kind: 'Case study', title: 'GleeDesks School ERP', text: 'A school system we build and run ourselves, with its own app for administrators, teachers, parents and drivers.', to: '/portfolio/gleedesks', img: { src: '/images/gleedesks/gleedesks-dashboard.jpg', width: 1200, height: 750, alt: 'The GleeDesks admin dashboard, with totals for students, teachers, vehicles, attendance and fee arrears' } },
       { kind: 'Product', title: 'Offline Billing Software', text: 'GST-ready invoices, barcode scanning and stock tracking at the counter, installed on a Windows desktop.', to: '/products/offline-billing-software' },
-      { kind: 'Products', title: 'All six ready-made products', text: 'For schools, shops, boutiques, restaurants and hotels.', to: '/products' },
+      { kind: 'Products', title: 'All five ready-made products', text: 'For schools, shops, restaurants and hotels.', to: '/products' },
     ],
     faqs: [
-      { q: 'Can you build software for my type of business?', a: 'Very likely, yes. We build software around how each business actually works. We already have products for schools, shops, boutiques, restaurants and hotels, and for other kinds of business we build custom software with the requirements mapped to your real workflow.', link: { to: '/solutions#all-industries', label: 'See the industries we work with' } },
+      { q: 'Can you build software for my type of business?', a: 'Very likely, yes. We build software around how each business actually works. We already have products for schools, shops, restaurants and hotels, and for other kinds of business we build custom software with the requirements mapped to your real workflow.', link: { to: '/solutions#all-industries', label: 'See the industries we work with' } },
       { q: 'Do you build billing software that works without internet?', a: 'Yes. Our Offline Billing Software is installed on a Windows desktop and keeps working even when the internet drops, with GST-ready invoices, barcode scanning at the counter and stock tracking. If you would rather open your billing online, our Online Billing Software runs in the cloud.', link: { to: '/products#all-products', label: 'See the billing products' } },
       COST,
       OWN,
@@ -163,6 +164,73 @@ export const SERVICE_PAGES = [
       OWN,
     ],
     alsoSee: { text: 'An app usually sits on a system behind it, such as the records and reports your team works from.', to: '/services/custom-software-development', label: 'Custom Software Development' },
+  },
+  {
+    // For boutiques. Nool is described only by what nool.iyanext.com shows and does today.
+    slug: 'boutique-website-design',
+    key: 'boutique',
+    name: 'Boutique Website Design',
+    menu: 'Boutique Websites',
+    title: 'Boutique Website Design & Online Stores | IYANEXT',
+    description: 'Custom boutique website design: a page for every category, filters for size and fabric, and WhatsApp enquiries or online orders. See Nool, our example.',
+    h1: 'Boutique website design, made around your collection',
+    intro: 'We design and build custom websites for boutiques. Your sarees, kurtas and dresses get pages of their own, and shoppers can narrow them down by size, fabric or price. When they like something, they can message you on WhatsApp or order it online. If your shop needs more than a website, we build that too.',
+    serviceType: 'Boutique website design and development',
+    who: 'Boutiques that want a website made for their own clothes, and one team to build whatever else the shop needs.',
+    whoMore: 'You might sell sarees from one shop, take orders through Instagram, or be opening your first online boutique. Tell us how you sell today and we plan the website from there.',
+    included: [
+      { title: 'A design that is yours', text: 'We start with your clothes, your logo and the people who buy from you, and draw the pages around them.' },
+      { title: 'A page for every category', text: 'Sarees, kurtas, dresses, bags: each one gets its own page, with photos and prices, that customers can find and share.' },
+      { title: 'Filters that suit clothes', text: 'Someone looking for a wedding saree can filter by fabric and occasion. For a dress, they can pick the length and size.' },
+      { title: 'WhatsApp enquiries or an online store', text: 'Customers can ask about a piece on WhatsApp, or order it through an e-commerce website. We help you choose what fits the way you sell.' },
+      { title: 'Designed for the phone first', text: 'We design the phone screens before the desktop ones, and build the pages to load fast.' },
+      { title: 'Ready for Google', text: 'Page titles, headings and links are set up so search engines can tell what your boutique sells.' },
+    ],
+    showcase: {
+      eyebrow: 'Example',
+      heading: 'Nool Fashion Hub, a boutique website by IYANEXT',
+      text: 'Nool is the Tamil word for thread, so we ran one through the whole design. A gold thread leaves the headline on the home page, and there is a needle at the end of it. The rest of the site is about finding something to wear.',
+      points: [
+        'Separate pages for sarees, kurtas, dresses, workwear, bags and footwear',
+        'Sarees filter by fabric and occasion, dresses by length and size',
+        'The price sits next to the name, so nobody has to ask',
+        'The phone version has a layout of its own',
+      ],
+      link: { href: 'https://nool.iyanext.com/', label: 'Visit the Nool website' },
+      shots: [
+        { src: '/images/nool/nool-home.jpg', width: 1600, height: 1000, alt: 'The Nool Fashion Hub home page: the headline Every outfit begins with a thread, beside a woman in a black and pink saree' },
+        { src: '/images/nool/nool-dresses.jpg', width: 1600, height: 1000, alt: 'The Nool dresses page, with length, size, colour and price filters above four dresses and their prices' },
+      ],
+      phone: { src: '/images/nool/nool-phone.jpg', width: 585, height: 1266, alt: 'The Nool Fashion Hub home page on a phone' },
+    },
+    examples: {
+      heading: 'What else we can build for your boutique',
+      note: 'Many boutiques start with the website. These can come with it or later, and you deal with the same team.',
+      items: [
+        { title: 'Software for the shop', text: 'Stock, orders, customer details and returns in one web-based system. We build it around how your boutique works, and each person sees only what their role needs.' },
+        { title: 'A mobile app', text: 'An Android and iOS app for your customers or your staff. We handle the app store submission.' },
+        { title: 'Instagram and online ads', text: 'Social content, Meta ad campaigns and search work, with a monthly report on the enquiries they bring in.' },
+        { title: 'Automation', text: 'Workflows that link your stock and your messages, with an alert when something needs a person.' },
+        { title: 'An AI assistant', text: 'It answers the questions you get every day, using your own information. You decide what it may do alone.' },
+        { title: 'Care after launch', text: 'Updates, backups and monitoring, with a named person to call when you want something changed.' },
+      ],
+    },
+    steps: steps('how your boutique sells today'),
+    related: [
+      { kind: 'Project', title: 'NSK Computer Zone', text: 'Another shop website we built. Each product has photos, key specs and buttons to enquire or message the shop on WhatsApp.', to: '/portfolio/nsk-computer-zone', img: { src: '/images/nsk/nsk-home.jpg', width: 1600, height: 887, alt: 'The NSK Computer Zone home page: Power your next level, with a gaming PC and live system readings' } },
+      { kind: 'Service', title: 'Website Development', text: 'How we build websites for every other kind of business.', to: '/services/website-development' },
+      { kind: 'Service', title: 'Custom Software Development', text: 'For the work behind the counter that a website cannot do.', to: '/services/custom-software-development' },
+    ],
+    faqs: [
+      { q: 'How do I get a website made for my boutique?', a: 'Send us a message about what you sell and how customers buy from you now. We reply with our questions, set up a short call, then send a written scope, timeline and quote. Once you agree to it, we start on the design. If you have a logo and photos of your collection, keep them ready.' },
+      { q: 'Can customers buy from the website, or only enquire?', a: 'Either one. An e-commerce website lets customers browse the collection and order online. If you prefer to talk to each customer first, we put a WhatsApp enquiry on the site instead.' },
+      { q: 'How much does a boutique website cost?', a: COST.a },
+      { q: 'Will my boutique show up on Google?', a: 'We give each category its own page, structure the pages for search and build them to load fast. That helps Google understand what you sell, but nobody can promise you a position. If you want regular search work after launch, our Digital Marketing service covers it.' },
+      { q: 'Can you build more than the website?', a: 'Yes. We also build custom software and mobile apps, run social media and ad campaigns, and look after everything once it is live. You can start with the website and add the rest when you need it.' },
+      OWN,
+      CARE,
+    ],
+    alsoSee: { text: 'Curious what we build for shops, schools, restaurants and hotels?', to: '/solutions#all-industries', label: 'See all industries' },
   },
 ];
 

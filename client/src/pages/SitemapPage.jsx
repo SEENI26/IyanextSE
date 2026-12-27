@@ -6,7 +6,7 @@ import { LISTED } from '../seo.js';
 const SECTIONS = {
   '/services': { to: '/services#all-services', label: 'All twelve services at a glance' },
   '/solutions': { to: '/solutions#all-industries', label: 'All six industries at a glance' },
-  '/products': { to: '/products#all-products', label: 'All six products at a glance' },
+  '/products': { to: '/products#all-products', label: 'All five products at a glance' },
   '/portfolio': { to: '/portfolio#all-projects', label: 'All six projects at a glance' },
 };
 

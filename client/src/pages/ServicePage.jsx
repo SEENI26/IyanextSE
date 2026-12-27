@@ -19,6 +19,8 @@ export default function ServicePage() {
   const s = SERVICE_BY_PATH[pathname.replace(/\/+$/, '')] || SERVICE_PAGES[0];
   const trail = breadcrumbTrail(servicePath(s));
   const wa = `${SITE.whatsapp}?text=${encodeURIComponent(`Hello IYANEXT, I would like to talk about ${s.name}.`)}`;
+  // Section backgrounds alternate, so what follows depends on how many optional sections show.
+  const tintRelated = Boolean(s.examples) !== Boolean(s.showcase);
   const others = SERVICE_PAGES.filter((x) => x.slug !== s.slug);
 
   return (
@@ -64,8 +66,28 @@ export default function ServicePage() {
         </div>
       </section>
 
+      {s.showcase ? (
+        <section className="pd-sec pd-sec-tint" aria-labelledby="sv-show-h">
+          <div className="pd-in sv-show">
+            <div className="sv-show-text">
+              <p className="pd-eyebrow">{s.showcase.eyebrow}</p>
+              <h2 id="sv-show-h" className="pd-h2">{s.showcase.heading}</h2>
+              <p>{s.showcase.text}</p>
+              <ul className="sv-show-points">
+                {s.showcase.points.map((x) => <li key={x}><Icon name="check" size={18} /><span>{x}</span></li>)}
+              </ul>
+              <a className="pl-btn pl-btn-primary" href={s.showcase.link.href} target="_blank" rel="noopener noreferrer">{s.showcase.link.label}<Icon name="arrowUpRight" size={18} /></a>
+            </div>
+            <div className="sv-show-shots rv">
+              {s.showcase.shots.map((x) => <img key={x.src} src={x.src} alt={x.alt} width={x.width} height={x.height} loading="lazy" decoding="async" />)}
+              <img className="sv-show-phone" src={s.showcase.phone.src} alt={s.showcase.phone.alt} width={s.showcase.phone.width} height={s.showcase.phone.height} loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {s.examples ? (
-        <section className="pd-sec pd-sec-tint" aria-labelledby="sv-ex-h">
+        <section className={'pd-sec' + (s.showcase ? '' : ' pd-sec-tint')} aria-labelledby="sv-ex-h">
           <div className="pd-in">
             <h2 id="sv-ex-h" className="pd-h2">{s.examples.heading}</h2>
             <p className="sv-note">{s.examples.note}</p>
@@ -78,7 +100,7 @@ export default function ServicePage() {
         </section>
       ) : null}
 
-      <section className={'pd-sec' + (s.examples ? '' : ' pd-sec-tint')} aria-labelledby="sv-how-h">
+      <section className={'pd-sec' + (tintRelated ? '' : ' pd-sec-tint')} aria-labelledby="sv-how-h">
         <div className="pd-in">
           <h2 id="sv-how-h" className="pd-h2">How a project starts</h2>
           <ol className="pd-steps sv-steps">
@@ -93,7 +115,7 @@ export default function ServicePage() {
         </div>
       </section>
 
-      <section className={'pd-sec' + (s.examples ? ' pd-sec-tint' : '')} aria-labelledby="sv-rel-h">
+      <section className={'pd-sec' + (tintRelated ? ' pd-sec-tint' : '')} aria-labelledby="sv-rel-h">
         <div className="pd-in">
           <h2 id="sv-rel-h" className="pd-h2">Related work</h2>
           <ul className="sv-rel">

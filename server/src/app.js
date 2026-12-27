@@ -74,6 +74,8 @@ export function createApp() {
       res.set('Cache-Control', 'no-cache');
       return res.sendFile(anprPage);
     });
+    // Pages that have moved for good.
+    app.get('/products/boutique-management-software', (req, res) => res.redirect(301, '/services/boutique-website-design'));
     app.use(express.static(config.clientDist, { index: false, redirect: false, maxAge: '1h' }));
     // Each page was prerendered to <path>/index.html at build time (client/scripts/prerender.mjs).
     // Anything else is a real 404, so stray URLs are not indexed as copies of the home page.

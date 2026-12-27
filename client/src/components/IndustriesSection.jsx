@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 // "Industries we serve" on the Solutions page: six equal-height cards, one per industry, each
 // ending in the products it is built on. Always visible, so visitors, search engines and AI
@@ -14,6 +15,8 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
       tagline: clean(it.tagline),
       starts: clean(it.starts),
       place: clean(it.place),
+      href: it.href,
+      link: clean(it.link),
       builtOn: (it.builtOn || []).map(clean).filter(Boolean),
     }))
     .filter((it) => it.title);
@@ -52,6 +55,7 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
                   </ul>
                 </div>
               ) : null}
+              {it.href && it.link ? <Link className="ind-link" to={it.href}>{it.link} <span aria-hidden="true">→</span></Link> : null}
             </article>
           ))}
         </div>

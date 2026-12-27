@@ -171,14 +171,12 @@ class HomePage extends React.Component {
   renderVals() {
   const s = this.state || {};
   const city = s.city || 'school';
-  const turn = s.turn || 0;
-  const sel = ((turn % 5) + 5) % 5;
   const lp = this.loop();
   
   const cityInfo = {
   school: { kind: 'School', name: 'GleeDesks School ERP', desc: 'Admissions, fees, attendance and parent updates, all in one system.', to: '/products/school-erp' },
   store: { kind: 'Retail store', name: 'Billing Software', desc: 'GST-ready invoices, barcode scanning and stock tracking, right at the counter.', to: '/products/offline-billing-software' },
-  boutique: { kind: 'Boutique', name: 'Boutique Management Software', desc: 'GST billing, stock for every piece, and a public catalogue customers can enquire from on WhatsApp.', to: '/products/boutique-management-software' },
+  boutique: { kind: 'Boutique', name: 'Boutique Website Design', desc: 'A custom website for your collection, with a page for every category, and WhatsApp enquiries or online orders.', to: '/services/boutique-website-design', link: 'See boutique websites' },
   dine: { kind: 'Restaurant', name: 'Restaurant Ordering', desc: 'Table and online orders, sent straight through to the kitchen.', to: '/products/restaurant-ordering-system' },
   hotel: { kind: 'Hotel', name: 'Hotel Management', desc: 'Reservations, check-ins, billing and housekeeping, together in one system.', to: '/products/hotel-management-system' }
   };
@@ -198,26 +196,6 @@ class HomePage extends React.Component {
   };
   });
   
-  const prods = [
-  { key: 'erp', kind: 'Schools · laptop dashboard', name: 'GleeDesks School ERP', desc: 'Admissions, fees, attendance and parent updates in one place.' },
-  { key: 'bill', kind: 'Counter sales · desktop software', name: 'Billing Software', desc: 'GST-ready invoices, barcode scanning and stock tracking.' },
-  { key: 'bout', kind: 'Boutiques · tablet', name: 'Boutique Management Software', desc: 'GST billing, stock and an online catalogue for boutique shops.' },
-  { key: 'rest', kind: 'Restaurants · phone app', name: 'Restaurant Ordering', desc: 'Table and online orders, sent straight through to the kitchen.' },
-  { key: 'hotel', kind: 'Hotels · booking panel', name: 'Hotel Management', desc: 'Reservations, check-ins, billing and housekeeping, together in one system.' }
-  ];
-  const u = {};
-  prods.forEach((p, i) => {
-  let d = (((i - sel) % 5) + 5) % 5;
-  if (d > 2) d -= 5;
-  const dist = Math.abs(d);
-  u[p.key] = {
-  on: i === sel,
-  face: 'rotateY(' + (turn * 72 - i * 72) + 'deg)',
-  op: dist === 0 ? 1 : (dist === 1 ? 0.85 : 0.5),
-  pick: () => this.setState({ turn: turn + d })
-  };
-  });
-  
   const still = this.still();
   return {
   segs: lp.segs,
@@ -227,11 +205,6 @@ class HomePage extends React.Component {
   setCity: this.setCity,
   c: c,
   cur: cityInfo[city],
-  u: u,
-  pick: prods[sel],
-  uniStage: 'translateZ(-400px) rotateY(' + (-turn * 72) + 'deg)',
-  uniPrev: () => this.setState({ turn: turn - 1 }),
-  uniNext: () => this.setState({ turn: turn + 1 }),
   heroMove: (e) => {
   if (still) return;
   const r = e.currentTarget.getBoundingClientRect();
@@ -493,8 +466,8 @@ class HomePage extends React.Component {
           <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
             <div className="rv" style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industries we serve</p>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, and a product built for each one.</h2>
-              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Every building in this little city runs on an IYANEXT product. Tap or hover over one, or pick from the list below.</p>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, and something built for each one.</h2>
+              <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#D6E6FB" }}>Every building in this little city runs on something we build. Tap or hover over one, or pick from the list below.</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 <button type="button" onClick={v.c?.school?.on} aria-pressed={v.c?.school?.sel} style={{ minHeight: "44px", padding: "0 11px", borderRadius: "4px", border: `1.5px solid ${v.c?.school?.bd}`, background: v.c?.school?.bg, color: v.c?.school?.fg, fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>School</button>
                 <button type="button" onClick={v.c?.store?.on} aria-pressed={v.c?.store?.sel} style={{ minHeight: "44px", padding: "0 11px", borderRadius: "4px", border: `1.5px solid ${v.c?.store?.bd}`, background: v.c?.store?.bg, color: v.c?.store?.fg, fontFamily: "inherit", fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>Store</button>
@@ -512,7 +485,7 @@ class HomePage extends React.Component {
                 <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#D6E6FB" }}>
                   {v.cur?.desc}
                 </p>
-                <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", color: "#FFFFFF" }} to={v.cur?.to || "/products"}>See the product →</Link>
+                <Link style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontWeight: "600", color: "#FFFFFF" }} to={v.cur?.to || "/products"}>{v.cur?.link || 'See the product'} →</Link>
               </div>
             </div>
             <Stage3D scene="city" sceneProps={{ variant: "home", selected: (this.state && this.state.city) || 'school', onHover: (k) => { if (k) this.setState({ city: k }); }, onSelect: (k) => this.setState({ city: k }), }} onMouseMove={v.cityMove} onMouseLeave={v.cityRest} style={{ position: "relative", flex: "1.5 1 520px", minWidth: "0", height: "58em", fontSize: "min(10px, 1.7vw)", perspective: "200em" }}
@@ -690,7 +663,7 @@ class HomePage extends React.Component {
                     </span>
                   </Link>
                   {' '}
-                  <Link aria-label="Boutique — Boutique Management Software" onMouseEnter={v.c?.boutique?.on} onFocus={v.c?.boutique?.on} style={{ position: "absolute", left: "4.5em", top: "12.3em", width: "9em", height: "9em", display: "block", transformStyle: "preserve-3d", transition: "transform 0.35s ease", transform: `translateZ(${v.c?.boutique?.z})` }} to="/products/boutique-management-software">
+                  <Link aria-label="Boutique — Boutique Website Design" onMouseEnter={v.c?.boutique?.on} onFocus={v.c?.boutique?.on} style={{ position: "absolute", left: "4.5em", top: "12.3em", width: "9em", height: "9em", display: "block", transformStyle: "preserve-3d", transition: "transform 0.35s ease", transform: `translateZ(${v.c?.boutique?.z})` }} to="/services/boutique-website-design">
                     <span style={{ position: "absolute", inset: "-1.2em", border: "0.25em solid #62D9F5", borderRadius: "0.8em", transform: "translateZ(0.2em)", transition: "opacity 0.3s", opacity: v.c?.boutique?.o }} />
                     {' '}
                     <span style={{ position: "absolute", inset: "0", transform: "translateZ(7em)", background: "#1677E8", boxShadow: "inset 0 0 0 0.3em rgba(255,255,255,0.18)" }} />

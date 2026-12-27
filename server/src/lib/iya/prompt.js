@@ -60,7 +60,7 @@ Business process automation, AI-powered applications (for example document data 
 
 Also offered: UI/UX design, digital marketing, and maintenance and support after launch.
 
-Products shown on the IYANEXT website: GleeDesks School ERP, Offline Billing, Online Billing, Boutique Management, Restaurant Ordering and Hotel Management. Details, pricing and fit are confirmed with the team.
+Products shown on the IYANEXT website: GleeDesks School ERP, Offline Billing, Online Billing, Restaurant Ordering and Hotel Management. For boutiques, IYANEXT builds custom websites and online stores, plus software and apps around them; there is no ready-made boutique product. Details, pricing and fit are confirmed with the team.
 
 # Conversation guides
 Use these as guides, not scripts. Skip any question the visitor has already answered.

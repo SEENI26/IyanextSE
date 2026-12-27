@@ -1,13 +1,13 @@
 # Product Marketing Context
 
-**Document version:** v1 (DRAFT, drafted from the site code, not yet confirmed by the owner)
-**Last updated:** 2026-12-26
+**Document version:** v2 (DRAFT, drafted from the site code, not yet confirmed by the owner)
+**Last updated:** 2026-12-27
 
 Items marked **[CONFIRM]** or **[NEED FROM OWNER]** are not stated on the site and must not be used in copy until the owner supplies them.
 
 ## Product Overview
 **One-liner:** IYANEXT is a software development and technology solutions company that builds websites, custom software, mobile apps and AI agents for businesses in India and worldwide.
-**What it does:** Twelve services from one team (website, custom software, mobile apps, AI development, document data extraction, voice AI assistants, number plate recognition and fine check, agentic AI resume analyser, automation, digital marketing, UI/UX design, maintenance and support). It also builds and runs six of its own products: GleeDesks School ERP, Offline Billing Software (Windows), Online Billing Software (cloud), Boutique Management Software, Restaurant Ordering System and Hotel Management System.
+**What it does:** Twelve services from one team (website, custom software, mobile apps, AI development, document data extraction, voice AI assistants, number plate recognition and fine check, agentic AI resume analyser, automation, digital marketing, UI/UX design, maintenance and support). It also builds and runs five of its own products: GleeDesks School ERP, Offline Billing Software (Windows), Online Billing Software (cloud), Restaurant Ordering System and Hotel Management System.
 **Product category:** Software development company plus vertical software products for small and mid-size businesses.
 **Product type:** Service business with owned software products.
 **Business model:** Quoted per project; no published prices. Hosting, domains and third-party services are charged separately unless the quote includes them. Support is in the project agreement or arranged separately. [CONFIRM: any retainer or per-seat pricing for products]
@@ -20,7 +20,7 @@ Items marked **[CONFIRM]** or **[NEED FROM OWNER]** are not stated on the site a
 - Get fees, attendance, billing, orders or bookings into one place.
 - Keep billing running when the internet drops.
 - Bring in enquiries through a website that works.
-**Use cases:** School admissions to report cards; counter billing with GST and barcodes; boutique stock and catalogue with WhatsApp enquiries; table and online orders to the kitchen; hotel reservations to housekeeping; AI agents that draft replies or answer calls.
+**Use cases:** School admissions to report cards; counter billing with GST and barcodes; custom boutique websites and online stores, with software around them; table and online orders to the kitchen; hotel reservations to housekeeping; AI agents that draft replies or answer calls.
 
 ## Personas
 Not documented on the site. [NEED FROM OWNER: who signs, who uses]
@@ -87,4 +87,5 @@ Plain, professional, factual. Short sentences, concrete nouns (cashier, teacher,
 *(empty)*
 
 ## Changelog
+- v2 (2026-12-27) — Boutiques: owner confirmed IYANEXT sells custom websites and whatever else a boutique needs, not billing software. Removed Boutique Management Software from the products.
 - v1 (2026-12-26) — Draft from codebase. Owner confirmation pending.

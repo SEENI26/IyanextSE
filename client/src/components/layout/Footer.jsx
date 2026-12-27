@@ -34,6 +34,7 @@ class Footer extends React.Component {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", columnGap: "24px" }}>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/custom-software-development">Custom Software</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/website-development">Websites</Link>
+                <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/boutique-website-design">Boutique Websites</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/mobile-app-development">Mobile Apps</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services/ai-development">AI Development</Link>
                 <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/services">Automation</Link>
@@ -47,7 +48,6 @@ class Footer extends React.Component {
               <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/school-erp">GleeDesks School ERP</Link>
               <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/offline-billing-software">Offline Billing</Link>
               <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/online-billing-software">Online Billing</Link>
-              <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/boutique-management-software">Boutique Management</Link>
               <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/restaurant-ordering-system">Restaurant Ordering</Link>
               <Link style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF", textDecoration: "none" }} to="/products/hotel-management-system">Hotel Management</Link>
             </div>
