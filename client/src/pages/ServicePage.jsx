@@ -76,7 +76,9 @@ export default function ServicePage() {
               <ul className="sv-show-points">
                 {s.showcase.points.map((x) => <li key={x}><Icon name="check" size={18} /><span>{x}</span></li>)}
               </ul>
-              <a className="pl-btn pl-btn-primary" href={s.showcase.link.href} target="_blank" rel="noopener noreferrer">{s.showcase.link.label}<Icon name="arrowUpRight" size={18} /></a>
+              {s.showcase.link ? (
+                <a className="pl-btn pl-btn-primary" href={s.showcase.link.href} target="_blank" rel="noopener noreferrer">{s.showcase.link.label}<Icon name="arrowUpRight" size={18} /></a>
+              ) : null}
             </div>
             <div className="sv-show-shots rv">
               {s.showcase.shots.map((x) => <img key={x.src} src={x.src} alt={x.alt} width={x.width} height={x.height} loading="lazy" decoding="async" />)}

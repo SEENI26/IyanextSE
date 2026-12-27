@@ -1,7 +1,7 @@
 // One entry per service page (/services/<slug>). Facts only: every sentence restates something the
 // Services page, its FAQ, the Terms of Service, the Portfolio or the Products pages already say.
 // No prices, no timelines, no client results, no ratings. Anything not confirmed stays out.
-// `showcase` (optional) shows one finished site with screenshots and a link to it.
+// `showcase` (optional) shows one site with screenshots, and a link to it if `link` is set.
 // `example: true` marks work that is an illustration, not a client project.
 
 const COST = {
@@ -196,7 +196,8 @@ export const SERVICE_PAGES = [
         'The price sits next to the name, so nobody has to ask',
         'The phone version has a layout of its own',
       ],
-      link: { href: 'https://nool.iyanext.com/', label: 'Visit the Nool website' },
+      // No link yet: nool.iyanext.com still shows unfilled details. When they are filled in, add
+      // link: { href: 'https://nool.iyanext.com/', label: 'Visit the Nool website' },
       shots: [
         { src: '/images/nool/nool-home.jpg', width: 1600, height: 1000, alt: 'The Nool Fashion Hub home page: the headline Every outfit begins with a thread, beside a woman in a black and pink saree' },
         { src: '/images/nool/nool-dresses.jpg', width: 1600, height: 1000, alt: 'The Nool dresses page, with length, size, colour and price filters above four dresses and their prices' },
