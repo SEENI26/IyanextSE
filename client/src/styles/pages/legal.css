@@ -1,6 +1,6 @@
 /* Privacy Policy and Terms of Service. Scoped by .lg, used on both pages. */
 .lg{color:#0B2545}
-.lg-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,4vw,40px)}
+.lg-wrap{max-width:var(--page);margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,4vw,40px)}
 .lg-head{background-color:#EAF3FF;background-image:linear-gradient(rgba(0,59,130,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,59,130,.07) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid #C9DBF3}
 .lg-head .lg-wrap{padding-top:80px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px}
 .lg-eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0F5FC2}

@@ -1,6 +1,8 @@
 .sv-who{margin:8px 0 0;font-size:20px;line-height:1.45;font-weight:600;color:#003B82}
 .sv-who-more{margin:14px 0 0;font-size:16px;line-height:1.6;color:#3D5273}
 .sv-inc{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+/* Three across at most, so six cards make two full rows. */
+@media (min-width:1280px){.sv-inc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sv-inc-item{display:flex;gap:16px;align-items:flex-start;padding:24px;box-sizing:border-box}
 .sv-tick{flex:none;width:32px;height:32px;border-radius:50%;background:#E3F1FF;color:#0F5FC2;display:inline-flex;align-items:center;justify-content:center}
 .sv-inc-item h3{margin:0 0 6px;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-size:20px;line-height:1.25;color:#003B82}

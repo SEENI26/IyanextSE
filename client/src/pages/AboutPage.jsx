@@ -72,7 +72,7 @@ class AboutPage extends React.Component {
       <>
       <div style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", background: "#FFFFFF", overflowX: "clip" }}>
         {' '}
-        <section style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
+        <section style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
           <div style={{ flex: "1.5 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "26px" }}>
             <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Who we are</p>
             <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(44px, 6.6vw, 96px)", lineHeight: "0.98", letterSpacing: "-0.035em", color: "#003B82" }}>
@@ -181,7 +181,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section id="name" style={{ borderTop: "1px solid #C9DBF3" }}>
-          <div className="rv" style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "28px" }}>
+          <div className="rv" style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "28px" }}>
             <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>What the name means</p>
             <h2 className="ab-name">
               <span className="ab-cap">I</span>nnovating <span className="ab-cap">Y</span>our <span className="ab-cap">A</span>mbitions, <span className="ab-next">NEX</span>t.
@@ -196,7 +196,7 @@ class AboutPage extends React.Component {
         {' '}
         <section id="founder" aria-labelledby="founder-h">
           <FounderSection founder={FOUNDER} headingId="founder-h" />
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "0 clamp(20px, 4vw, 40px) 104px", display: "flex", flexDirection: "column", gap: "44px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "0 clamp(20px, 4vw, 40px) 104px", display: "flex", flexDirection: "column", gap: "44px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "14px", paddingTop: "40px", borderTop: "1px solid #C9DBF3" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>My journey</p>
               <h3 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>A journey of <span style={{ color: "#1677E8" }}>growth.</span></h3>
@@ -217,7 +217,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section style={{ backgroundColor: "#003B82", backgroundImage: "linear-gradient(rgba(98,217,245,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(98,217,245,0.12) 1px, transparent 1px)", backgroundSize: "48px 48px", color: "#FFFFFF" }}>
-          <div className="rv" style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "56px 72px" }}>
+          <div className="rv" style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "56px 72px" }}>
             <div style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Mission</span>
               <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "clamp(28px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.12", letterSpacing: "-0.015em" }}>To give growing businesses software that works the way they do.</p>
@@ -230,7 +230,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
             <div className="rv" style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our approach</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The rules we work by.</h2>
@@ -264,7 +264,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section style={{ background: "#EAF3FF" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "40px 72px" }}>
             <div className="rv" style={{ flex: "1 1 300px", minWidth: "0", display: "flex", flexDirection: "column", gap: "16px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Technology expertise</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>The tools we ship with.</h2>
@@ -301,7 +301,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section style={{ overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 56px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 56px" }}>
             <div style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Development process</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>Five steps, and you see every one of them.</h2>
@@ -354,7 +354,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section style={{ borderTop: "1px solid #C9DBF3" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Why choose IYANEXT</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get here that a freelancer or a template cannot give you.</h2>
@@ -401,7 +401,7 @@ class AboutPage extends React.Component {
         </section>
         {' '}
         <section style={{ background: "#011B3D", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "104px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "104px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
             <div className="rv" style={{ flex: "1.2 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Our future vision</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(34px, 4.6vw, 64px)", lineHeight: "1.02", letterSpacing: "-0.025em" }}>Building what’s next, together.</h2>

@@ -262,7 +262,7 @@ class HomePage extends React.Component {
         <div aria-hidden="true" className="lm" style={{ position: "fixed", zIndex: "-1", left: "-120px", top: "60px", width: "760px", height: "760px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(98,217,245,0.22), rgba(98,217,245,0))", pointerEvents: "none" }} />
         {' '}
         {' '}
-        <section style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "72px clamp(20px, 4vw, 40px) 104px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "48px" }}>
+        <section style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "72px clamp(20px, 4vw, 40px) 104px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "48px" }}>
           <div style={{ flex: "1 1 440px", minWidth: "0", display: "flex", flexDirection: "column", gap: "28px" }}>
             <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>
               {"Build. Automate. Grow."}
@@ -391,7 +391,7 @@ class HomePage extends React.Component {
         </section>
         {' '}
         <section style={{ borderTop: "1px solid #C9DBF3" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Services</p>
@@ -463,7 +463,7 @@ class HomePage extends React.Component {
         </section>
         {' '}
         <section style={{ backgroundColor: "#012552", backgroundImage: "linear-gradient(rgba(98,217,245,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(98,217,245,0.08) 1px, transparent 1px)", backgroundSize: "48px 48px", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 56px" }}>
             <div className="rv" style={{ flex: "1 1 360px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industries we serve</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Five kinds of business, and something built for each one.</h2>
@@ -699,7 +699,7 @@ class HomePage extends React.Component {
         </section>
         {' '}
         <section style={{ background: "#F0F6FF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "32px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "32px" }}>
             <div className="ai-top rv">
               <div className="ai-head">
                 <span className="ai-eyebrow">AI solutions</span>
@@ -715,7 +715,7 @@ class HomePage extends React.Component {
         </section>
         {' '}
         <DotRingCursor as="section" measure={false}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "24px" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Featured projects</p>
@@ -748,7 +748,7 @@ class HomePage extends React.Component {
         <Testimonials />
         {' '}
         <section style={{ background: "#012552", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "40px 64px" }}>
             <div className="rv" style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>How we work</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Launch is not the finish line. We keep improving your software long after it.</h2>
@@ -791,7 +791,7 @@ class HomePage extends React.Component {
         </section>
         {' '}
         <section>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "88px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Why IYANEXT</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>What you get when you work with us.</h2>

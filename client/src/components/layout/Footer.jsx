@@ -20,7 +20,7 @@ class Footer extends React.Component {
         {/* Sits behind the footer content so the links stay readable. */}
         <TextHeat cell={12} reach={110} life={1.4} intensity={1} characters="code" from="#FFFFFF" to="#737373" angle={90} signal="#FF5A1F" />
         {' '}
-        <div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "64px clamp(20px, 4vw, 40px) 28px", display: "flex", flexDirection: "column", gap: "44px" }}>
+        <div style={{ position: "relative", maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "64px clamp(20px, 4vw, 40px) 28px", display: "flex", flexDirection: "column", gap: "44px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "40px 40px" }}>
             <div style={{ flex: "2 1 220px", display: "flex", flexDirection: "column", gap: "14px" }}>
               <Link to="/" aria-label="IYANEXT home" style={{ display: "inline-flex", alignSelf: "flex-start", minHeight: "44px", alignItems: "center" }}>

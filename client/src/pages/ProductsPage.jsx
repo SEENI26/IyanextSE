@@ -71,7 +71,7 @@ class ProductsPage extends React.Component {
       <div style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", background: "#FFFFFF", overflowX: "clip" }}>
         {' '}
         <section id="lab" style={{ backgroundColor: "#EAF3FF", backgroundImage: "linear-gradient(rgba(0,59,130,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,59,130,0.07) 1px, transparent 1px)", backgroundSize: "32px 32px", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 88px", display: "flex", flexDirection: "column", gap: "36px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 88px", display: "flex", flexDirection: "column", gap: "36px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Our products</p>
@@ -167,7 +167,7 @@ class ProductsPage extends React.Component {
         {' '}
         {v.is.hotel ? <HotelShowcase /> : (
         <section id="screens" style={{ scrollMarginTop: "80px" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "40px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "40px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>On the screen</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>
@@ -219,7 +219,7 @@ class ProductsPage extends React.Component {
         <AtAGlance id="all-products" eyebrow="Products" title="All five products at a glance." items={v.glance} />
         {' '}
         <section style={{ background: "#012552", color: "#FFFFFF" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Billing, two ways</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em" }}>Two separate products: one lives on your desktop, the other in the cloud.</h2>

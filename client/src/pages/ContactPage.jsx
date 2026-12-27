@@ -307,7 +307,7 @@ class ContactPage extends React.Component {
         <section onMouseMove={v.netMove} onMouseLeave={v.netRest} style={{ position: "relative", backgroundColor: "#011B3D", backgroundImage: "radial-gradient(ellipse at 24% 46%, rgba(22,119,232,0.55), rgba(1,27,61,0) 52%), radial-gradient(ellipse at 82% 20%, rgba(98,217,245,0.22), rgba(1,27,61,0) 46%)", color: "#FFFFFF", overflow: "hidden" }}>
           <canvas ref={v.setNet} aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%" }} />
           {' '}
-          <div style={{ position: "relative", maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "40px 64px" }}>
+          <div style={{ position: "relative", maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 96px", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "40px 64px" }}>
             <div style={{ flex: "1 1 420px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Contact</p>
               <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(42px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Tell us what you want to build.</h1>
@@ -463,7 +463,7 @@ class ContactPage extends React.Component {
         </section>
         {' '}
         <section>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "48px 72px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", gap: "48px 72px" }}>
             <div className="rv" style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>What happens next</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(28px, 3.2vw, 44px)", lineHeight: "1.08", letterSpacing: "-0.02em", color: "#003B82" }}>Three steps from message to plan.</h2>

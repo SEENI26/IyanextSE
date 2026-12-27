@@ -202,7 +202,7 @@ class Nav extends React.Component {
         {v.svcOpen ? (
           <>
             <div ref={v.setPanel} style={{ position: "absolute", left: "clamp(12px, 3vw, 32px)", right: "clamp(12px, 3vw, 32px)", top: "calc(100% - 4px)" }}>
-              <div style={{ maxWidth: "1216px", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
+              <div style={{ maxWidth: "var(--bar)", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
                 <div style={{ flex: "1 1 200px", maxWidth: "240px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px", padding: "4px 8px" }}>
                   <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Services</span>
                   <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Twelve services, one team from first design to support.</p>
@@ -352,7 +352,7 @@ class Nav extends React.Component {
         {v.prodOpen ? (
           <>
             <div ref={v.setPanel} style={{ position: "absolute", left: "clamp(12px, 3vw, 32px)", right: "clamp(12px, 3vw, 32px)", top: "calc(100% - 4px)" }}>
-              <div style={{ maxWidth: "1216px", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
+              <div style={{ maxWidth: "var(--bar)", margin: "0 auto", boxSizing: "border-box", padding: "28px", display: "flex", flexWrap: "wrap", gap: "24px 32px", border: "1px solid rgba(0,59,130,0.14)", borderRadius: "16px", background: "rgba(255,255,255,0.97)", WebkitBackdropFilter: "blur(18px)", backdropFilter: "blur(18px)", boxShadow: "0 24px 60px rgba(1,37,82,0.18)" }}>
                 <div style={{ flex: "1 1 200px", maxWidth: "240px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px", padding: "4px 8px" }}>
                   <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>Products</span>
                   <p style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "24px", fontWeight: "600", lineHeight: "1.15", color: "#003B82" }}>Software we build, run and keep improving.</p>

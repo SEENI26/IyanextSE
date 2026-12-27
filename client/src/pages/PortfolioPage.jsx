@@ -173,7 +173,7 @@ class PortfolioPage extends React.Component {
       <div style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", background: "#FFFFFF", overflowX: "clip" }}>
         {' '}
         <section style={{ background: "linear-gradient(180deg, #011B3D 0%, #012552 50%, #0A3A85 78%, #012552 100%)", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 72px", display: "flex", flexDirection: "column", gap: "28px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 72px", display: "flex", flexDirection: "column", gap: "28px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Portfolio</p>
@@ -223,7 +223,7 @@ class PortfolioPage extends React.Component {
         </section>
         {' '}
         <section id="case" style={{ scrollMarginTop: "96px" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px", animation: `${v.wipe} 0.7s cubic-bezier(0.65, 0, 0.2, 1)` }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px", animation: `${v.wipe} 0.7s cubic-bezier(0.65, 0, 0.2, 1)` }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "20px 48px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "14px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>

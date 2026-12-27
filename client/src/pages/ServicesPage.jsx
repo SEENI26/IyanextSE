@@ -68,7 +68,7 @@ class ServicesPage extends React.Component {
       <div style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", background: "#FFFFFF", overflowX: "clip" }}>
         {' '}
         <section style={{ backgroundColor: "#011B3D", backgroundImage: "radial-gradient(rgba(98,217,245,0.5) 1px, transparent 1.5px), radial-gradient(rgba(214,230,251,0.35) 1px, transparent 1.5px), radial-gradient(ellipse at 38% 58%, rgba(22,119,232,0.38), rgba(1,27,61,0) 60%)", backgroundSize: "120px 120px, 76px 76px, 100% 100%", backgroundPosition: "0 0, 38px 52px, 0 0", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 88px", display: "flex", flexDirection: "column", gap: "32px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 88px", display: "flex", flexDirection: "column", gap: "32px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", gap: "20px 64px" }}>
               <div style={{ flex: "2 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
                 <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Our services</p>
@@ -397,7 +397,7 @@ class ServicesPage extends React.Component {
         <AtAGlance id="all-services" eyebrow="Services" title="All twelve services at a glance." items={v.glance} />
         {' '}
         <section>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>How the twelve connect</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>One team across the whole life of a product.</h2>

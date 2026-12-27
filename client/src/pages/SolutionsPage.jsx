@@ -73,7 +73,7 @@ class SolutionsPage extends React.Component {
       <div style={{ fontFamily: "Inter, system-ui, sans-serif", color: "#0B2545", background: "#FFFFFF", overflowX: "clip" }}>
         {' '}
         <section style={{ backgroundColor: "#012552", backgroundImage: "linear-gradient(rgba(98,217,245,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(98,217,245,0.08) 1px, transparent 1px)", backgroundSize: "48px 48px", color: "#FFFFFF", overflow: "hidden" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 72px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "80px clamp(20px, 4vw, 40px) 72px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "32px 48px" }}>
             <div style={{ flex: "1 1 380px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Industry solutions</p>
               <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(40px, 5.4vw, 80px)", lineHeight: "0.96", letterSpacing: "-0.03em" }}>Software for the way your industry works.</h1>
@@ -200,7 +200,7 @@ class SolutionsPage extends React.Component {
         </section>
         {' '}
         <section id="district" style={{ background: "#EAF3FF" }}>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "48px 72px", animation: `${v.pop} 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)` }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "48px 72px", animation: `${v.pop} 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)` }}>
             <div style={{ flex: "1 1 400px", minWidth: "0", display: "flex", flexDirection: "column", gap: "24px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
                 <span aria-hidden="true" style={{ width: "44px", height: "8px", borderRadius: "4px", background: v.cur?.acc }} />
@@ -425,7 +425,7 @@ class SolutionsPage extends React.Component {
         <IndustriesSection id="all-industries" eyebrow="Industries we serve" title="Software shaped around how your business actually runs" intro="Pick your industry to see where teams like yours usually start, and what we put in place for them." items={v.glance} />
         {' '}
         <section>
-          <div style={{ maxWidth: "1280px", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
+          <div style={{ maxWidth: "var(--page)", margin: "0 auto", boxSizing: "border-box", padding: "96px clamp(20px, 4vw, 40px)", display: "flex", flexDirection: "column", gap: "48px" }}>
             <div className="rv" style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#0F5FC2" }}>How a solution takes shape</p>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontWeight: "700", fontSize: "clamp(32px, 4vw, 52px)", lineHeight: "1.05", letterSpacing: "-0.02em", color: "#003B82" }}>We start with how your business runs day to day.</h2>

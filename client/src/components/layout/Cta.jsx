@@ -23,7 +23,7 @@ const button = { display: 'inline-flex', alignItems: 'center', minHeight: '52px'
 export default function Cta() {
   return (
     <section style={{ fontFamily: 'Inter, system-ui, sans-serif', width: '100%', boxSizing: 'border-box', background: '#FFFFFF', padding: '0 clamp(20px, 4vw, 40px) 96px' }}>
-      <div style={{ position: 'relative', overflow: 'hidden', maxWidth: '1200px', margin: '0 auto', boxSizing: 'border-box', padding: 'clamp(36px, 6vw, 80px)', borderRadius: '8px', backgroundColor: '#003B82', backgroundImage: 'linear-gradient(rgba(98,217,245,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(98,217,245,0.14) 1px, transparent 1px)', backgroundSize: '40px 40px', color: '#FFFFFF', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '40px' }}>
+      <div style={{ position: 'relative', overflow: 'hidden', maxWidth: 'calc(var(--page) - 80px)', margin: '0 auto', boxSizing: 'border-box', padding: 'clamp(36px, 6vw, 80px)', borderRadius: '8px', backgroundColor: '#003B82', backgroundImage: 'linear-gradient(rgba(98,217,245,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(98,217,245,0.14) 1px, transparent 1px)', backgroundSize: '40px 40px', color: '#FFFFFF', display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '40px' }}>
         <PixelTrail cell={8} decay={0.95} gap={1} showGrid ink="#FFFFFF" signal="#FF5A1F" style={{ zIndex: 1 }} />
         <div style={{ flex: '1 1 480px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <p style={{ margin: 0, fontSize: '13px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#62D9F5' }}>Work with us</p>

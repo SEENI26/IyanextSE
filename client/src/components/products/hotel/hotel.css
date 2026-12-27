@@ -1,4 +1,4 @@
-.ht { --blue:#004b8d; --navy:#003366; scroll-margin-top:80px; max-width:1280px; margin:auto; padding:96px clamp(20px,4vw,40px); overflow:clip; color:var(--navy) }
+.ht { --blue:#004b8d; --navy:#003366; scroll-margin-top:80px; max-width:var(--page); margin:auto; padding:96px clamp(20px,4vw,40px); overflow:clip; color:var(--navy) }
 .ht,.ht * { box-sizing:border-box }
 .ht header { max-width:800px }
 .ht header p:first-child { margin:0 0 16px; font:600 13px Inter,sans-serif; text-transform:uppercase; letter-spacing:.14em; color:#0f5fc2 }

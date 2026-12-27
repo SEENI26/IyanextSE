@@ -3,7 +3,7 @@
    the sections. */
 
 .pd{font-family:Inter,'Inter Fallback',system-ui,sans-serif;color:#0B2545;background:#FFFFFF;overflow-x:clip}
-.pd-in{max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,4vw,40px)}
+.pd-in{max-width:var(--page);margin:0 auto;box-sizing:border-box;padding:0 clamp(20px,4vw,40px)}
 .pd p,.pd li{text-wrap:pretty}
 .pd h1,.pd h2,.pd h3{text-wrap:balance}
 
