@@ -4,6 +4,7 @@ import { Icon } from '../components/products/Icon.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { CASE_STUDIES, CASE_BY_PATH, casePath } from '../content/case-studies.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
+import BrandIcon from '../components/BrandIcon.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 import '../styles/pages/case-study.css';
@@ -114,7 +115,7 @@ export default function CaseStudyPage() {
           </div>
           <div className="pl-actions">
             <Link className="pl-btn pl-btn-primary" to="/contact">Send an enquiry<Icon name="arrowRight" size={18} /></Link>
-            <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE}</a>
+            <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" />WhatsApp {PHONE}</a>
             <a className="pl-link" href={tel}>Call {PHONE}</a>
           </div>
         </div>

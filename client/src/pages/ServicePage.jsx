@@ -5,6 +5,7 @@ import FaqSection from '../components/seo/FaqSection.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import { SERVICE_PAGES, SERVICE_BY_PATH, servicePath } from '../content/service-pages.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
+import BrandIcon from '../components/BrandIcon.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 import '../styles/pages/case-study.css';
@@ -40,7 +41,7 @@ export default function ServicePage() {
             <p className="pd-lead">{s.intro}</p>
             <div className="pl-actions pd-actions">
               <Link className="pl-btn pl-btn-primary" to="/contact">Send an enquiry<Icon name="arrowRight" size={18} /></Link>
-              <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE}</a>
+              <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" />WhatsApp {PHONE}</a>
               <a className="pl-link" href={tel}>Call {PHONE}</a>
             </div>
           </div>
@@ -147,7 +148,7 @@ export default function ServicePage() {
           </div>
           <div className="pl-actions">
             <Link className="pl-btn pl-btn-primary" to="/contact">Send an enquiry<Icon name="arrowRight" size={18} /></Link>
-            <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp {PHONE}</a>
+            <a className="pl-btn pl-btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" />WhatsApp {PHONE}</a>
           </div>
         </div>
       </section>

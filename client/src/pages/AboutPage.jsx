@@ -19,7 +19,7 @@ const FOUNDER = {
     "My background is in Computer Science, with experience in software testing and technology, and what I enjoy most is turning ideas into practical digital solutions. Today I'm focused on building meaningful products and helping businesses grow through custom software, web and mobile applications, AI and digital solutions.",
   ],
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/seenivasan-i' },
+    { label: 'LinkedIn', brand: 'linkedin', href: 'https://www.linkedin.com/in/seenivasan-i' },
     { label: 'Email', href: 'mailto:hello@iyanext.com' },
   ],
   // The founder's journey, in his own words, oldest first.

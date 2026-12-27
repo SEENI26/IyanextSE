@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { startChat, sendChatMessage, sendChatLead, sendChatFeedback } from '../../lib/iyaApi.js';
+import BrandIcon from '../BrandIcon.jsx';
 import '../../styles/iya.css';
 
 // Nex, the IYANEXT AI Business Assistant: a floating chat on every page.
@@ -126,7 +127,6 @@ function Icon({ name, size = 18 }) {
     down: <path d="M7 13V4H4v9zM7 13l4 7a2 2 0 0 0 3-2l-1-4h5.5a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.3 4H7" />,
     phone: <path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.3 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.3 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></>,
-    chat: <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 20 12z" />,
     check: <path d="M20 6 9 17l-5-5" />,
   };
   return (
@@ -190,7 +190,7 @@ function ContactCard({ t, onCallback }) {
         <a key={p} className="iya-contact-row" href={`tel:${p.replace(/\s/g, '')}`}><Icon name="phone" size={16} />{t.call} {p}</a>
       ))}
       <a className="iya-contact-row" href={`mailto:${EMAIL}`}><Icon name="mail" size={16} />{EMAIL}</a>
-      <a className="iya-contact-row" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={16} />{t.whatsapp}</a>
+      <a className="iya-contact-row" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><BrandIcon name="whatsapp" size={16} />{t.whatsapp}</a>
       <button type="button" className="iya-btn iya-btn-ghost" onClick={onCallback}>{t.callback}</button>
     </div>
   );

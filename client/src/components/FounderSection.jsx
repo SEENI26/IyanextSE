@@ -1,4 +1,5 @@
 import React from 'react';
+import BrandIcon from './BrandIcon.jsx';
 
 // "Meet the founder" on the About page: the portrait with an offset gradient outline and a name
 // badge, beside the name, role, bio, skill chips and the LinkedIn and email buttons.
@@ -43,7 +44,7 @@ export default function FounderSection({ founder, headingId }) {
                 return (
                   <li key={link.label}>
                     <a className={`fd-btn ${n === 0 ? 'fd-btn-solid' : 'fd-btn-outline'}`} href={link.href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined}>
-                      {link.label}{ext ? <Arrow /> : null}
+                      {link.brand ? <BrandIcon name={link.brand} /> : null}{link.label}{ext ? <Arrow /> : null}
                     </a>
                   </li>
                 );

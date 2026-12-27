@@ -2,6 +2,7 @@ import React from 'react';
 import TextHeat from '../effects/TextHeat.jsx';
 import { Link } from 'react-router-dom';
 import Logo from './Logo.jsx';
+import BrandIcon from '../BrandIcon.jsx';
 
 // Ported from the IYANEXT design source (Footer.dc.html).
 // renderVals() computes everything the markup needs; render() is the markup.
@@ -62,7 +63,7 @@ class Footer extends React.Component {
               <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.14em", textTransform: "uppercase", color: "#62D9F5" }}>Contact</span>
               <a href="mailto:hello@iyanext.com" style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF" }}>hello@iyanext.com</a>
               <a href="tel:+917540055280" style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF" }}>+91 75400 55280</a>
-              <a href="https://wa.me/917540055280" style={{ display: "flex", alignItems: "center", minHeight: "44px", color: "#FFFFFF" }}>WhatsApp</a>
+              <a href="https://wa.me/917540055280" style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "44px", color: "#FFFFFF" }}><BrandIcon name="whatsapp" size={18} />WhatsApp</a>
               <span style={{ display: "flex", alignItems: "center", minHeight: "44px" }}>Remote</span>
             </div>
           </div>

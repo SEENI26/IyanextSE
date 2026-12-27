@@ -8,6 +8,7 @@ import RestaurantTour from '../components/products/RestaurantTour.jsx';
 import FaqSection from '../components/seo/FaqSection.jsx';
 import { PRODUCTS, PRODUCT_BY_PATH, productPath } from '../content/products.js';
 import { SITE, breadcrumbTrail } from '../seo.js';
+import BrandIcon from '../components/BrandIcon.jsx';
 import '../styles/pages/products.css';
 import '../styles/pages/product-detail.css';
 
@@ -54,6 +55,7 @@ export default function ProductDetailPage() {
                 <Icon name="arrowRight" size={18} />
               </a>
               <a className="pl-btn pl-btn-ghost" href={whatsapp(p)} target="_blank" rel="noopener noreferrer">
+                <BrandIcon name="whatsapp" />
                 WhatsApp {PHONE}
               </a>
               <a className="pl-link" href={tel}>Call {PHONE}</a>
@@ -233,7 +235,7 @@ export default function ProductDetailPage() {
             <h2 id="pd-enq-h" className="pd-h2">Ask about {p.short}</h2>
             <p>Tell us a little about your {p.slug === 'school-erp' ? 'school' : 'business'} and what you need. We will read it and reply by email.</p>
             <ul className="pd-contact">
-              <li><span className="pd-kind">WhatsApp</span><a href={whatsapp(p)} target="_blank" rel="noopener noreferrer">{PHONE}</a></li>
+              <li><span className="pd-kind pd-kind-brand"><BrandIcon name="whatsapp" size={16} />WhatsApp</span><a href={whatsapp(p)} target="_blank" rel="noopener noreferrer">{PHONE}</a></li>
               <li><span className="pd-kind">Phone</span><a href={tel}>{PHONE}</a></li>
               <li><span className="pd-kind">Email</span><a href={'mailto:' + SITE.email}>{SITE.email}</a></li>
             </ul>

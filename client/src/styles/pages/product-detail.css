@@ -10,6 +10,7 @@
 .pd-eyebrow{margin:0;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#0F5FC2}
 .pd-h2{margin:0;font-family:'Space Grotesk','Space Grotesk Fallback',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:#003B82}
 .pd-kind{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5A6F92}
+.pd-kind-brand{display:flex;align-items:center;gap:7px}
 
 /* Hero */
 .pd-hero{background-color:#EAF3FF;background-image:linear-gradient(rgba(0,59,130,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,59,130,.07) 1px,transparent 1px);background-size:32px 32px}

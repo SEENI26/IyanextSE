@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import PixelTrail from '../effects/PixelTrail.jsx';
 import { prefersReducedMotion } from '../../lib/env.js';
+import BrandIcon from '../BrandIcon.jsx';
 
 // Buttons lean a little toward the pointer.
 const magnet = {
@@ -32,7 +33,7 @@ export default function Cta() {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
           <Link to="/contact" {...magnet} style={{ ...button, background: '#62D9F5', color: '#012552', fontWeight: 700 }}>Start a project</Link>
-          <a href="https://wa.me/917540055280" {...magnet} style={{ ...button, border: '1.5px solid #FFFFFF', color: '#FFFFFF', fontWeight: 600 }}>WhatsApp us</a>
+          <a href="https://wa.me/917540055280" {...magnet} style={{ ...button, border: '1.5px solid #FFFFFF', color: '#FFFFFF', fontWeight: 600, gap: '10px' }}><BrandIcon name="whatsapp" />WhatsApp us</a>
         </div>
       </div>
     </section>

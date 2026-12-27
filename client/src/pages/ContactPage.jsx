@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sendEnquiry } from '../lib/api.js';
 import Stage3D from '../components/three/Stage3D.jsx';
+import BrandIcon from '../components/BrandIcon.jsx';
 import '../styles/pages/contact.css';
 
 const SERVICES = [
@@ -378,7 +379,7 @@ class ContactPage extends React.Component {
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                 <a href="mailto:hello@iyanext.com" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 20px", border: "1.5px solid #FFFFFF", color: "#FFFFFF", borderRadius: "4px", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>hello@iyanext.com</a>
                 <a href="https://iyanext.com/" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 20px", border: "1.5px solid #FFFFFF", color: "#FFFFFF", borderRadius: "4px", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>iyanext.com</a>
-                <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 20px", border: "1.5px solid #FFFFFF", color: "#FFFFFF", borderRadius: "4px", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>WhatsApp</a>
+                <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "52px", padding: "0 20px", border: "1.5px solid #FFFFFF", color: "#FFFFFF", borderRadius: "4px", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}><BrandIcon name="whatsapp" />WhatsApp</a>
               </div>
             </div>
             <div style={{ flex: "1 1 460px", minWidth: "0", boxSizing: "border-box", padding: "clamp(24px, 3vw, 40px)", border: "1px solid rgba(214,230,251,0.45)", borderRadius: "16px", background: "rgba(255,255,255,0.09)", WebkitBackdropFilter: "blur(20px)", backdropFilter: "blur(20px)", boxShadow: "0 40px 90px rgba(0,0,0,0.4)", display: "flex", flexDirection: "column", gap: "24px" }}>
@@ -505,7 +506,7 @@ class ContactPage extends React.Component {
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "4px 24px", padding: "20px 0" }}>
                   <span style={{ fontFamily: "'Space Grotesk', 'Space Grotesk Fallback', sans-serif", fontSize: "20px", fontWeight: "600", color: "#003B82" }}>WhatsApp</span>
-                  <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}>Chat with us on WhatsApp</a>
+                  <a href="https://wa.me/917540055280" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "44px", fontSize: "18px", fontWeight: "600" }}><BrandIcon name="whatsapp" />Chat with us on WhatsApp</a>
                 </div>
               </div>
               <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#3D5273" }}>We work with businesses in India and around the world.</p>

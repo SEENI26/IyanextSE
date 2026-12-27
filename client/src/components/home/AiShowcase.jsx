@@ -3,6 +3,7 @@ import Rise from '../motion/Rise.jsx';
 import { useInView, useReducedMotion } from '../../lib/motion.js';
 import { Link } from 'react-router-dom';
 import AnprScene from './AnprScene.jsx';
+import BrandIcon from '../BrandIcon.jsx';
 
 // Three AI builds in one bordered grid (narrow and wide cells alternate), each with a small working sample.
 // The floor plan, the call and the gate entry are illustrations, not client data.
@@ -277,7 +278,7 @@ export default function AiShowcase() {
               <p className="ai-text ai-gate-p">Every shift follows the same process, even when the guard changes. The committee can check entry records when there is a complaint, a parking dispute or a security concern.</p>
               <div className="ai-gate-cta">
                 <Link to="/contact" className="ai-btn ai-btn-solid">Book a demo</Link>
-                <a href={WA_GATE} className="ai-btn ai-btn-line">Chat on WhatsApp</a>
+                <a href={WA_GATE} className="ai-btn ai-btn-line"><BrandIcon name="whatsapp" />Chat on WhatsApp</a>
               </div>
               {/* A plain link, not a router Link: the landing page is its own HTML page, not a React route. */}
               <a href="/anpr-boom-barrier-system" className="ai-gate-link">See the ANPR boom barrier system <span aria-hidden="true">→</span></a>
