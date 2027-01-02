@@ -8,12 +8,15 @@ import { Link } from 'react-router-dom';
 const clean = (x) => (typeof x === 'string' ? x.replace(/\s*\[[^\]]*\]/g, '').trim() : '');
 const pad = (n) => String(n).padStart(2, '0');
 
-// A demo visitors can open themselves: a picture of it that is one big link.
-function DemoTile({ href, title, text, img }) {
+// Something visitors can open for themselves (a demo, a product website or a page here): a picture
+// that is one big link. `to` is a page on this site; `href` is another site and opens in a new tab.
+function DemoTile({ href, to, tag = 'Live demo', title, text, img }) {
+  const Tag = to ? Link : 'a';
+  const target = to ? { to } : { href, target: '_blank', rel: 'noopener noreferrer' };
   return (
-    <a className="ind-demo" href={href} target="_blank" rel="noopener noreferrer">
+    <Tag className="ind-demo" {...target}>
       <img className="ind-demo-img" src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async" />
-      <span className="ind-demo-tag">Live demo</span>
+      <span className="ind-demo-tag">{tag}</span>
       <span className="ind-demo-foot">
         <span className="ind-demo-text">
           <span className="ind-demo-title">{title}</span>
@@ -21,11 +24,11 @@ function DemoTile({ href, title, text, img }) {
           <span className="ind-demo-sub">{text}</span>
         </span>
         <span className="ind-demo-go" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d={to ? 'M5 12h14M13 6l6 6-6 6' : 'M7 17 17 7M8.5 7H17v8.5'} /></svg>
         </span>
       </span>
-      <span className="ind-sr"> (opens in a new tab)</span>
-    </a>
+      {to ? null : <span className="ind-sr"> (opens in a new tab)</span>}
+    </Tag>
   );
 }
 
@@ -36,8 +39,6 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
       tagline: clean(it.tagline),
       starts: clean(it.starts),
       place: clean(it.place),
-      href: it.href,
-      link: clean(it.link),
       demo: it.demo,
       builtOn: (it.builtOn || []).map(clean).filter(Boolean),
     }))
@@ -78,7 +79,6 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
                   </ul>
                 </div>
               ) : null}
-              {it.href && it.link ? <Link className="ind-link" to={it.href}>{it.link} <span aria-hidden="true">→</span></Link> : null}
             </article>
           ))}
         </div>
