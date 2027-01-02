@@ -4,6 +4,7 @@ import { Icon } from '../components/products/Icon.jsx';
 import ProductEnquiry from '../components/products/ProductEnquiry.jsx';
 import ScreenCarousel from '../components/products/ScreenCarousel.jsx';
 import HotelShowcase from '../components/products/hotel/HotelShowcase.jsx';
+import { GuideQuestions, GuideSteps } from '../components/products/ProductGuide.jsx';
 import RestaurantTour from '../components/products/RestaurantTour.jsx';
 import FaqSection from '../components/seo/FaqSection.jsx';
 import { PRODUCTS, PRODUCT_BY_PATH, productPath } from '../content/products.js';
@@ -131,23 +132,8 @@ export default function ProductDetailPage() {
             <h2 id="pd-guide-h" className="pd-h2">{p.guide.title}</h2>
             <p className="pd-answer">{p.guide.answer}</p>
             <h3 className="pd-guide-sub">{p.guide.stepsTitle}</h3>
-            <ol className="pd-steps">
-              {p.guide.steps.map((st, k) => (
-                <li className="pd-step rv" key={st.title}>
-                  <span className="pd-step-n" aria-hidden="true">{String(k + 1).padStart(2, '0')}</span>
-                  <h4>{st.title}</h4>
-                  <p>{st.text}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="pd-qa">
-              {p.guide.qa.map((x) => (
-                <div className="pd-qa-item rv" key={x.q}>
-                  <h3>{x.q}</h3>
-                  <p>{x.a}</p>
-                </div>
-              ))}
-            </div>
+            <GuideSteps steps={p.guide.steps} />
+            <GuideQuestions items={p.guide.qa} />
             <div className="pd-panel pd-guide-fit">
               <p>{p.guide.fit}</p>
               <a className="pl-btn pl-btn-primary" href="#enquire">

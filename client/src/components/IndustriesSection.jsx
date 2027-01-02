@@ -8,6 +8,27 @@ import { Link } from 'react-router-dom';
 const clean = (x) => (typeof x === 'string' ? x.replace(/\s*\[[^\]]*\]/g, '').trim() : '');
 const pad = (n) => String(n).padStart(2, '0');
 
+// A demo visitors can open themselves: a picture of it that is one big link.
+function DemoTile({ href, title, text, img }) {
+  return (
+    <a className="ind-demo" href={href} target="_blank" rel="noopener noreferrer">
+      <img className="ind-demo-img" src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async" />
+      <span className="ind-demo-tag">Live demo</span>
+      <span className="ind-demo-foot">
+        <span className="ind-demo-text">
+          <span className="ind-demo-title">{title}</span>
+          {' '}
+          <span className="ind-demo-sub">{text}</span>
+        </span>
+        <span className="ind-demo-go" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5" /></svg>
+        </span>
+      </span>
+      <span className="ind-sr"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
 export default function IndustriesSection({ id, eyebrow, title, intro, items }) {
   const list = items
     .map((it) => ({
@@ -17,6 +38,7 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
       place: clean(it.place),
       href: it.href,
       link: clean(it.link),
+      demo: it.demo,
       builtOn: (it.builtOn || []).map(clean).filter(Boolean),
     }))
     .filter((it) => it.title);
@@ -47,6 +69,7 @@ export default function IndustriesSection({ id, eyebrow, title, intro, items }) 
                   <p className="ind-body">{it.place}</p>
                 </div>
               ) : null}
+              {it.demo ? <DemoTile {...it.demo} /> : null}
               {it.builtOn.length ? (
                 <div className="ind-row ind-built">
                   <p className="ind-label">Built on</p>
