@@ -68,8 +68,7 @@ export default function ProductDetailPage() {
             <dl>
               {p.facts.map((x) => (
                 <div className="pl-fact" key={x.label}>
-                  <span className="pl-fact-ico"><Icon name={x.icon} size={18} /></span>
-                  <dt>{x.label}</dt>
+                  <dt><span className="pl-fact-ico"><Icon name={x.icon} size={18} /></span>{x.label}</dt>
                   <dd>{x.value}</dd>
                 </div>
               ))}
